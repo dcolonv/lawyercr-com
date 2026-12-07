@@ -47,19 +47,19 @@ Research inputs (outside the repository, in the session scratchpad while the run
 - [x] Commit: launch content
 
 ## M4 · Monetization plumbing
-- [ ] Affiliate registry and `AffiliateLink`; disclosure component on pages with links
-- [ ] `AdSlot` in the agreed positions, rendering nothing while unconfigured; `ads.txt` route
-- [ ] Sponsored-listing support in the directory (label, `rel`, ordering), off for every firm
-- [ ] `/advertise`
-- [ ] Commit: monetization ready, switched off
+- [x] Affiliate registry and `AffiliateLink`; disclosure component on pages with links
+- [x] `AdSlot` in the agreed positions, rendering nothing while unconfigured; `ads.txt` route
+- [x] Sponsored-listing support in the directory (label, `rel`, ordering), off for every firm
+- [x] `/advertise`
+- [x] Commit: monetization ready, switched off
 
 ## M5 · Trust and search
-- [ ] About, How we work (listing criteria, corrections and removal, editorial policy), Contact, Privacy, Terms, Disclosure
-- [ ] `seo` and `seo-geo` companion skills read; per-page titles, descriptions, canonicals and share image; sitemap, robots, RSS, JSON-LD, `llms.txt`
-- [ ] Redirects from the four old URLs
-- [ ] Unknown addresses return 404, including unknown slugs under `/lawyers/` and `/guides/`
-- [ ] Analytics component
-- [ ] Commit: trust pages and search plumbing
+- [x] About, How we work (listing criteria, corrections and removal, editorial policy), Contact, Privacy, Terms, Disclosure
+- [x] `seo` and `seo-geo` companion skills read; per-page titles, descriptions, canonicals and share image; sitemap, robots, RSS, JSON-LD, `llms.txt`
+- [x] Redirects from the four old URLs
+- [x] Unknown addresses return 404, including unknown slugs under `/lawyers/` and `/guides/`
+- [x] Analytics component
+- [x] Commit: trust pages and search plumbing
 
 ## M6 · Verify
 - [ ] `lint`, tests, `build` pass; route table has no unintended dynamic pages

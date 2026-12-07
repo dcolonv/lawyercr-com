@@ -22,6 +22,9 @@ A directory of Costa Rican law firms for foreigners, a notary fee and closing co
 | Text of each practice-area and region page | `src/content/list-pages.tsx` |
 | Guides: metadata / body | `src/content/guides/registry.ts` / `src/content/guides/<slug>.mdx` |
 | Official source addresses cited on more than one page | `src/data/sources.ts` |
+| Every indexable page (feeds the sitemap and `llms.txt`) | `src/lib/site-pages.ts` |
+| AI crawler names for `robots.txt`, with the vendor page each came from | `src/data/crawlers.ts` |
+| Trust pages (about, how we work, contact, privacy, terms, disclosure, advertise) | `src/app/<name>/page.tsx`, laid out by `src/components/TextPage.tsx` |
 | Embassy lists of lawyers | `src/data/official-lists.ts` |
 | Slugs the router accepts under `/lawyers/` and `/guides/` | `src/data/route-slugs.json` |
 | Notary fee scale and calculation | `src/lib/notary-fee.ts` |
@@ -49,6 +52,10 @@ To recheck a firm, reread its `sources`, fix what changed and update `lastVerifi
 2. Write `src/content/guides/<slug>.mdx`. Start with the answer. Link every legal fact to its source. No em dashes, no filler.
 3. Commercial links go through `<AffiliateLink id="...">`. List the ids in the guide's `affiliates` field: the template then prints the disclosure above the text, and `guides.test.ts` fails if the two disagree.
 4. `pnpm test && pnpm build`.
+
+## Adding a page
+
+Add its folder under `src/app`, set its metadata with `pageMetadata()`, and add it to `sitePages()` in `src/lib/site-pages.ts`. `site-pages.test.ts` fails if a page exists that the list does not have. The privacy and disclosure pages read `site.config.ts` and the firm data, so they change by themselves when an ad ID, an affiliate ID or a sponsored listing is switched on; read them again after switching anything on.
 
 ## Framework notes (Next.js 16, Cache Components on)
 

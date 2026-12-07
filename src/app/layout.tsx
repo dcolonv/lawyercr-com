@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Literata } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AdScript } from "@/components/AdSlot";
 import { siteConfig } from "@/site.config";
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <AdScript />
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
