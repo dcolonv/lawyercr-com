@@ -6,15 +6,16 @@ The idea and the reasons for it are in [IDEA.md](IDEA.md). This document says ex
 
 ## 1. Identity
 
-- **Name and wordmark:** "LawyerCR", written as one word with "CR" set apart by weight and colour. Tagline: "Find a lawyer in Costa Rica. Check them before you hire."
-- **Voice:** plain, exact, unhurried. Example: "A notary in Costa Rica is always a lawyer, but most lawyers are not notaries. Only a notary can sign the deed that transfers your property."
-- **Look:** a public register crossed with a field guide: paper, ink and one stamp colour. No scales of justice, no navy and gold, no stock photos.
-  - Paper `#FBF8F1` (page background), Card `#FFFFFF` (panels), Line `#E3DCCB` (hairlines)
-  - Ink `#14231C` (text), Muted `#55635B` (secondary text)
-  - Forest `#1F5A44` (links, buttons, primary actions)
-  - Seal `#B5402A` (the "checked on" stamp and the few things that must be noticed)
-  - Headings in Fraunces, body in Public Sans, dates and register-style labels in IBM Plex Mono, all through `next/font`.
-  - Signature element: every listing carries a small stamp with the date it was last checked, and listings are laid out as ledger rows with hairlines, not as generic cards.
+- **Name and wordmark:** "LawyerCR", written as one word with "CR" set inside a violet stamp frame. Tagline: "Find a lawyer in Costa Rica. Check them before you hire."
+- **Voice:** plain, exact, unhurried. American spelling. Example: "A notary in Costa Rica is always a lawyer, but most lawyers are not notaries. Only a notary can sign the deed that transfers your property."
+- **Look:** Costa Rican notarial paperwork: security paper, registry ink and the violet of a rubber stamp. No scales of justice, no navy and gold, no stock photos, no cream-and-serif editorial look.
+  - Paper `#F2F5F1` (page background, a green-white), Sheet `#FFFFFF` (panels), Wash `#E4EBE6` (footer, table heads), Rule `#C3CEC7` (lines)
+  - Ink `#141E33` (text and buttons, a blue-black), Muted `#4A5665` (secondary text)
+  - Stamp `#5A3DB0` and Stamp deep `#40298A` (links, the stamps, the one accent)
+  - Alert `#9C2318` (errors and warnings only)
+  - Headings and labels in Archivo, set narrow through its width axis; body in Literata. Both through `next/font`. No monospace face.
+  - Bold element, used once: the home page hero is a fill-in-the-blank sentence that continues the heading ("Find a lawyer in Costa Rica for ___ in ___ who works in ___") and is a real form that opens the directory.
+  - Quiet recurring details: every listing carries a stamp with the date it was last checked; a guilloche strip (the braided line from security paper) runs under the header; listings are register entries with labelled fields, not cards.
 
 ## 2. Pages
 
@@ -22,10 +23,10 @@ Every URL the site launches with.
 
 | URL | Page | Purpose | Rendering |
 |---|---|---|---|
-| `/` | Home | Says what the site is in one line, lets the visitor pick a legal matter or region and go straight to matching firms, and points to the licence check and the fee calculator | static |
+| `/` | Home | Says what the site is in one line, lets the visitor pick a legal matter or region and go straight to matching firms, and points to the license check and the fee calculator | static |
 | `/lawyers` | Directory | All listed firms with filters for matter, region and language | static shell + client filters |
 | `/lawyers/[slug]` | Practice-area and region lists | One page per practice area and per region that has at least three listed firms (for example `/lawyers/real-estate`, `/lawyers/guanacaste`): what that kind of lawyer does for a foreigner, what to check, and the matching firms | static |
-| `/verify-a-lawyer` | Licence check guide | Step by step through the bar association and notary authority lookups, with the Spanish field labels translated | static |
+| `/verify-a-lawyer` | License check guide | Step by step through the bar association and notary authority lookups, with the Spanish field labels translated | static |
 | `/notary-fee-calculator` | Calculator | Minimum notary fee for a transaction value under the fee decree, with the working shown | static shell + client tool |
 | `/official-lists` | Embassy lists | The lawyer lists embassies publish for their citizens, what each is, and what a listing does and does not mean | static |
 | `/guides` | Guide hub | All guides grouped by task | static |
@@ -58,7 +59,7 @@ Every URL the site launches with.
   - `summary`: one neutral sentence in our words
   - `sources`: the URLs the facts were read at; `lastVerified`: ISO date
   - `sponsored` (optional): `{ from, until }`; absent for every firm at launch
-- **Practice areas:** real-estate (Real estate and property), immigration (Immigration and residency), corporate (Companies and business), tax (Tax), family (Family), estate (Wills and estates), litigation (Disputes and litigation), criminal (Criminal defence), labor (Employment), ip (Intellectual property), banking (Banking and finance), notary (Notary services).
+- **Practice areas:** real-estate (Real estate and property), immigration (Immigration and residency), corporate (Companies and business), tax (Tax), family (Family), estate (Wills and estates), litigation (Disputes and litigation), criminal (Criminal defense), labor (Employment), ip (Intellectual property), banking (Banking and finance), notary (Notary services).
 - **Regions:** central-valley (San José and the Central Valley), guanacaste (Guanacaste and the Nicoya coast), central-pacific (Central Pacific), south-pacific (South Pacific), caribbean (Caribbean), northern (Northern zone).
 - **Logic:** a firm matches when it lists the chosen matter, has an office in the chosen region, and satisfies the chosen language. Order is alphabetical by name, ignoring case and accents. A sponsored firm, when one exists, is shown first within the results it matches, labelled "Sponsored", and is otherwise identical. The page states the ordering rule.
 - **Outputs:** per firm: name, a stamp "Checked <date>", office cities, practice areas as plain labels, languages (worded as "Website in English and Spanish" or "States it works in German"), independent listings as links, the one-sentence summary, a "Visit website" link, and "Sources" (the pages the facts were read on). Above the list: the count of matching firms and the ordering rule. Below: how firms get listed, and the reminder to verify.

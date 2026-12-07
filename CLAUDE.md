@@ -1,0 +1,75 @@
+@AGENTS.md
+
+# LawyerCR (lawyercr.com)
+
+A directory of Costa Rican law firms for foreigners, a notary fee and closing cost calculator, a guide to verifying a lawyer, and guides. English, American spelling. The spec is `docs/SPEC.md`; the plan and its state are `docs/PLAN.md`; what to do after launch is `docs/LAUNCH.md`.
+
+## Rules that are not negotiable
+
+- **Nothing invented.** Every fact about a firm was read on the firm's own website. Every legal fact and amount comes from a statute, decree or official page, linked on the page that uses it. If it cannot be verified, leave it out.
+- **No praise, no ratings, no rankings.** A listing states facts. `src/lib/firms.test.ts` rejects advertising words in a summary.
+- **Entries are firms, not people.** Do not add names, emails or phone numbers of individual lawyers.
+- **Paid placement is labeled.** A firm with a `sponsored` block is shown first with a "Sponsored" stamp and `rel="sponsored nofollow"`. Never sell leads, take a share of fees, or sell position without the label: the bar's ethics code and the fee decree forbid the first two.
+- **Not legal advice.** Guides and tools carry the `NotLegalAdvice` line and a date.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Site name, URL, nav, monetization IDs, crawler switch | `src/site.config.ts` |
+| Firms | `src/data/firms.ts` (type in `firm-types.ts`) |
+| Practice areas, regions, language names | `src/data/taxonomy.ts` |
+| Text of each practice-area and region page | `src/content/list-pages.tsx` |
+| Guides: metadata / body | `src/content/guides/registry.ts` / `src/content/guides/<slug>.mdx` |
+| Slugs the router accepts under `/lawyers/` and `/guides/` | `src/data/route-slugs.json` |
+| Notary fee scale and calculation | `src/lib/notary-fee.ts` |
+| Transfer tax, registry fee and stamps | `src/lib/transfer-costs.ts` |
+| Directory filtering and ordering | `src/lib/directory.ts` |
+| Affiliate links | `src/data/affiliates.ts`, rendered only by `src/components/AffiliateLink.tsx` |
+| Ad positions | `src/components/AdSlot.tsx` |
+| Page metadata helper (title, canonical, share image) | `src/lib/metadata.ts` |
+| JSON-LD builders | `src/lib/structured-data.ts` |
+| Design tokens and component classes | `src/app/globals.css` |
+
+## Adding or changing a firm
+
+1. Open the firm's own website. Record only what it states: name as written, office towns in Costa Rica, the practice areas it lists (mapped to ids in `taxonomy.ts`), the languages the site is published in, and languages it says it works in.
+2. Write one neutral sentence for `summary`. Put the pages you read in `sources` and today's date in `lastVerified`.
+3. Add `listedIn` only when the firm's web address appears in an embassy's published list.
+4. Keep the array in id order. Run `pnpm test`.
+5. If the change makes a practice area or region reach three firms (or drop below), `route-slugs.test.ts` fails and prints the list to put in `src/data/route-slugs.json`. A new page also needs its text in `src/content/list-pages.tsx`.
+
+To recheck a firm, reread its `sources`, fix what changed and update `lastVerified`. To remove one, delete its entry.
+
+## Adding a guide
+
+1. Add its metadata to `src/content/guides/registry.ts` and its slug to `src/data/route-slugs.json` (same order).
+2. Write `src/content/guides/<slug>.mdx`. Start with the answer. Link every legal fact to its source. No em dashes, no filler.
+3. Commercial links go through `<AffiliateLink id="...">` with `<Disclosure />` above the first one.
+4. `pnpm test && pnpm build`.
+
+## Framework notes (Next.js 16, Cache Components on)
+
+- Read `node_modules/next/dist/docs/` before using an API from memory.
+- Pages are static. Do not read the clock, cookies or headers in a server component. A client component that calls `useSearchParams` sits inside `<Suspense>` with a fallback that is real content (see `/lawyers` and the calculator).
+- `params` and `searchParams` are promises.
+- Unknown slugs under `/lawyers/` and `/guides/` are rewritten to `/not-found-page` in `next.config.ts`, which answers 404. Never rewrite to `/_not-found`.
+- `next.config.ts` cannot import the data files; it reads `src/data/route-slugs.json`.
+- Every page sets its metadata through `pageMetadata()` so the canonical and share image are always present. There is no canonical in the root layout.
+- Design: `globals.css` holds the tokens. Headings and labels are Archivo set narrow, body is Literata, the only accent is the violet stamp color. No monospace, no card grids, no arrows on links.
+
+## Commands
+
+```bash
+pnpm dev            # development server (pick a free port: pnpm exec next dev --port 4321)
+pnpm test           # vitest: fee math, transfer costs, directory logic, firm data, route slugs
+pnpm lint
+pnpm typecheck
+pnpm build && pnpm start
+```
+
+Never free a port by killing whatever is listening on it. Other projects run on this machine; choose another port.
+
+Companion agent skills are listed in `skills-lock.json` and installed into `.claude/skills/`, which is git-ignored. On a fresh clone restore them with `npx skills experimental_install`.
+
+After any change to content or routes, run the site checker from the `domain-to-site` skill against a production build before pushing.

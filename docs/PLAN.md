@@ -5,30 +5,30 @@ Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a com
 Research inputs (outside the repository, in the session scratchpad while the run is live): verified firm entries in three JSON files, and three fact sheets with sources for the guides. Everything used from them ends up in `src/data/` and in the guides with its source link.
 
 ## M0 · Scaffold
-- [ ] Scaffold with `npx create-next-app@latest` into the repository; untouched scaffold builds
-- [ ] Install the companion skills (`install_skills.py`); `skills-lock.json` present
-- [ ] Read the bundled framework docs listed in the build guide, then the React companion skills
-- [ ] `agent-browser` CLI available; `next dev` running and `next-dev-loop` preflight passes
-- [ ] `src/site.config.ts` with name, `https://lawyercr.com`, language, nav, empty monetization IDs
-- [ ] Remove scaffold leftovers; `CLAUDE.md` with project conventions
-- [ ] Commit: scaffold
+- [x] Scaffold with `npx create-next-app@latest` into the repository; untouched scaffold builds
+- [x] Install the companion skills (`install_skills.py`); `skills-lock.json` present
+- [x] Read the bundled framework docs listed in the build guide, then the React companion skills
+- [x] `agent-browser` CLI available; `next dev` running and `next-dev-loop` preflight passes
+- [x] `src/site.config.ts` with name, `https://lawyercr.com`, language, nav, empty monetization IDs
+- [x] Remove scaffold leftovers; `CLAUDE.md` with project conventions
+- [x] Commit: scaffold
 
 ## M1 · Identity and layout
-- [ ] Theme tokens (paper, ink, forest, seal; Fraunces, Public Sans, IBM Plex Mono) in `globals.css`
-- [ ] Header with wordmark and nav, footer with the not-a-law-firm line, page container, article layout
-- [ ] Favicon, app icon, Open Graph image
-- [ ] Commit: layout and identity
+- [x] Theme tokens (paper, ink, stamp violet; Archivo and Literata) in `globals.css`
+- [x] Header with wordmark and nav, footer with the not-a-law-firm line, page container, article layout
+- [x] Favicon, app icon, Open Graph image
+- [x] Commit: layout and identity
 
 ## M2 · Core features
-- [ ] `src/data/taxonomy.ts` (practice areas, regions, languages) and `src/data/firms.ts` from the verified research files, spot-checked against the firms' sites
-- [ ] `src/lib/directory.ts` (filter, order, counts) with tests; data integrity test
-- [ ] `/lawyers` with client filters, URL state and the full list as the server-rendered fallback
-- [ ] `/lawyers/[slug]` practice and region pages with their own explanations
-- [ ] `src/lib/notary-fee.ts` with tests covering every worked example and edge case in the spec
-- [ ] `/notary-fee-calculator` UI, explanation, worked examples and questions
-- [ ] Home page: matter and region entry points, licence check and calculator
-- [ ] Verified in the running app with `next-dev-loop`, and by hand against a worked example
-- [ ] Commit: directory and calculator work
+- [x] `src/data/taxonomy.ts` (practice areas, regions, languages) and `src/data/firms.ts` from the verified research files, spot-checked against the firms' sites
+- [x] `src/lib/directory.ts` (filter, order, counts) with tests; data integrity test
+- [x] `/lawyers` with client filters, URL state and the full list as the server-rendered fallback
+- [x] `/lawyers/[slug]` practice and region pages with their own explanations
+- [x] `src/lib/notary-fee.ts` with tests covering every worked example and edge case in the spec
+- [x] `/notary-fee-calculator` UI, explanation, worked examples and questions; property transfer tax, registry fee and stamps added (`src/lib/transfer-costs.ts`, tested)
+- [x] Home page: the fill-in-the-blank search sentence, license check and calculator
+- [x] Verified in the running app with `next-dev-loop`, and by hand against a worked example
+- [x] Commit: directory and calculator work
 
 ## M3 · Content
 - [ ] Guide loading, guide template, `/guides` hub

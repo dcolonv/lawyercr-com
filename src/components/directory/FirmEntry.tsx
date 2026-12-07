@@ -1,0 +1,109 @@
+import type { Firm } from "@/data/firm-types";
+import { languageNames, practiceAreaById } from "@/data/taxonomy";
+import { isSponsored, officeCities } from "@/lib/directory";
+import { joinList } from "@/lib/format";
+import { CheckedStamp, SponsoredStamp } from "@/components/Stamp";
+
+const names = (codes: readonly string[]) => codes.map((code) => languageNames[code] ?? code);
+
+/** "https://www.example.com/en/offices/" -> "example.com/en/offices" */
+export function displayUrl(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
+
+/** Short lists are named; long ones are counted, so one entry does not fill the page. */
+function abroad(countries: readonly string[] | undefined): string {
+  if (!countries || countries.length === 0) return "";
+  if (countries.length > 6) return `. Part of a firm with offices in ${countries.length} other countries.`;
+  return `. Also has offices in ${joinList(countries)}.`;
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-x-6 sm:grid-cols-[9.5rem_1fr]">
+      <dt className="label pt-[0.2em]">{label}</dt>
+      <dd className="min-w-0 break-words">{children}</dd>
+    </div>
+  );
+}
+
+/**
+ * One firm as a register entry: labelled facts, each read on the firm's own
+ * site. No "use client": rendered on the server for static lists and inside
+ * the client-side filter alike.
+ */
+export function FirmEntry({ firm }: { firm: Firm }) {
+  const sponsored = isSponsored(firm);
+  return (
+    <li id={firm.id} className="border-t border-rule py-7 first:border-t-0 first:pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <h3 className="text-[1.625rem]">{firm.name}</h3>
+        <div className="flex flex-wrap items-center gap-4 pr-1">
+          {sponsored ? <SponsoredStamp /> : null}
+          <CheckedStamp date={firm.lastVerified} />
+        </div>
+      </div>
+      <p className="mt-3 max-w-text">{firm.summary}</p>
+      <dl className="mt-4 space-y-1.5 text-[1.0625rem] leading-[1.5]">
+        <Field label="Offices">
+          {joinList(officeCities(firm))}
+          {abroad(firm.otherCountries)}
+        </Field>
+        <Field label="Works on">
+          {firm.practiceAreas.map((id) => practiceAreaById.get(id)?.short ?? id).join(", ")}
+        </Field>
+        <Field label="Languages">
+          {firm.siteLanguages.length > 0
+            ? `Website in ${joinList(names(firm.siteLanguages))}.`
+            : ""}
+          {firm.statedLanguages.length > 0
+            ? ` Says it works in ${joinList(names(firm.statedLanguages))}.`
+            : ""}
+        </Field>
+        {firm.founded ? <Field label="Founded">{firm.founded}, according to the firm.</Field> : null}
+        {firm.listedIn && firm.listedIn.length > 0 ? (
+          <Field label="Also listed in">
+            {firm.listedIn.map((listing, index) => (
+              <span key={listing.url}>
+                {index > 0 ? ", " : ""}
+                <a href={listing.url} target="_blank" rel="noopener">
+                  {listing.label}
+                </a>
+              </span>
+            ))}
+          </Field>
+        ) : null}
+        <Field label="Website">
+          <a
+            href={firm.website}
+            target="_blank"
+            rel={sponsored ? "sponsored nofollow noopener" : "noopener"}
+            className="font-display font-bold [font-stretch:90%]"
+          >
+            {displayUrl(firm.website)}
+          </a>
+        </Field>
+        <Field label="Facts read at">
+          {firm.sources.map((source, index) => (
+            <span key={source}>
+              {index > 0 ? ", " : ""}
+              <a href={source} target="_blank" rel="nofollow noopener" className="text-muted">
+                {displayUrl(source)}
+              </a>
+            </span>
+          ))}
+        </Field>
+      </dl>
+    </li>
+  );
+}
+
+export function FirmList({ firms }: { firms: readonly Firm[] }) {
+  return (
+    <ul>
+      {firms.map((firm) => (
+        <FirmEntry key={firm.id} firm={firm} />
+      ))}
+    </ul>
+  );
+}
