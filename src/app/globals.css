@@ -205,6 +205,80 @@
     background-color: var(--color-wash);
   }
 
+  /*
+   * The blank is set at headline size, and a browser draws the opened list at
+   * the select's own size, so on a desktop the list came out giant. The list
+   * is set at reading size instead. Firefox and Safari take the size from the
+   * options; Chromium on a desktop only does so for a list it draws in the
+   * page (base-select), which is switched on below. Phones keep their own
+   * picker.
+   */
+  .blank option {
+    font-family: var(--font-display);
+    font-stretch: 92%;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    background-color: var(--color-sheet);
+  }
+
+  @supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) {
+      .blank,
+      .blank::picker(select) {
+        appearance: base-select;
+      }
+
+      /* The blank keeps its own arrow. */
+      .blank::picker-icon {
+        display: none;
+      }
+
+      .blank::picker(select) {
+        margin-block: 0.4rem;
+        padding: 0.3rem 0;
+        min-inline-size: 15rem;
+        font-family: var(--font-display);
+        font-stretch: 92%;
+        font-size: 1.125rem;
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: 0;
+        color: var(--color-ink);
+        background: var(--color-sheet);
+        border: 1.5px solid var(--color-ink);
+        border-radius: 3px;
+        box-shadow: 0 10px 28px rgb(20 30 51 / 0.16);
+      }
+
+      .blank option {
+        gap: 0.6rem;
+        padding: 0.5rem 1rem 0.5rem 0.75rem;
+        cursor: pointer;
+      }
+
+      .blank option:hover,
+      .blank option:focus-visible {
+        background-color: var(--color-wash);
+      }
+
+      /* Keyboard focus inside the list: a bar in the stamp color instead of a ring that the frame would clip. */
+      .blank option:focus-visible {
+        outline: none;
+        box-shadow: inset 4px 0 0 var(--color-stamp);
+      }
+
+      .blank option:checked {
+        font-weight: 700;
+        color: var(--color-stamp);
+      }
+
+      .blank option::checkmark {
+        color: var(--color-stamp);
+      }
+    }
+  }
+
   .field {
     width: 100%;
     min-height: 2.75rem;
