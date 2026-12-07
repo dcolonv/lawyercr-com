@@ -1,7 +1,7 @@
 /**
  * Directory logic: filtering, ordering and which list pages exist.
  * Pure functions over the firm data. Relative imports only, so tests and
- * tooling can load this file without the bundler's "@/" alias.
+ * tooling can load this file without the bundler’s "@/" alias.
  */
 import type { Firm } from "../data/firm-types";
 import {

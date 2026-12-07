@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { absoluteUrl, siteConfig } from "@/site.config";
 
 type PageMeta = {
-  /** Without the site name; the root layout's template appends it. */
+  /** Without the site name; the root layout’s template appends it. */
   title: string;
   description: string;
   /** Path on this site, starting with "/". */
@@ -16,7 +16,7 @@ type PageMeta = {
 
 /**
  * Metadata for one page: its own title, description and canonical, plus the
- * share image. A page that sets `openGraph` replaces the root layout's block
+ * share image. A page that sets `openGraph` replaces the root layout’s block
  * entirely, so every page goes through here to keep the image.
  */
 export function pageMetadata({

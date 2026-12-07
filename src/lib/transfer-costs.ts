@@ -1,7 +1,7 @@
 /**
  * Taxes, registry fee and stamps charged when a deed transfers real estate in
  * Costa Rica. Each rate was read in the consolidated text of its statute on
- * SINALEVI (the State's legal database) on TRANSFER_CHARGES.checkedOn.
+ * SINALEVI (the State’s legal database) on TRANSFER_CHARGES.checkedOn.
  *
  * Not included, because we could not confirm them at a primary source: any
  * fiscal stamp (the Código Fiscal articles behind it were repealed by Ley
@@ -93,7 +93,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 const thousands = (value: number) => Math.ceil(round2(value) / 1000);
 
 /**
- * The bar association stamp for a deed of this value. The decree's bands for
+ * The bar association stamp for a deed of this value. The decree’s bands for
  * ₡50 to ₡100 million and ₡100 to ₡500 million both name ₡100 million; we
  * follow the pattern of the lower bands, where the top of a band belongs to it.
  */

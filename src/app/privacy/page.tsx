@@ -73,7 +73,7 @@ export default function PrivacyPage() {
 
       <h2>Links to other sites</h2>
       <p>
-        Listings link to law firms&apos; own websites, and guides link to official sources. Those
+        Listings link to law firms&rsquo; own websites, and guides link to official sources. Those
         sites have their own privacy practices.
       </p>
       {affiliateOn ? (
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
       ) : (
         <p>
           A few guides link to commercial services. Today those are plain links with no tracking
-          identifier. If the site joins a company&apos;s affiliate program, its links will carry
+          identifier. If the site joins a company&rsquo;s affiliate program, its links will carry
           an identifier that tells the company you came from {siteConfig.name}, and this page will
           say so. <Link href="/disclosure">How this site earns money</Link>.
         </p>

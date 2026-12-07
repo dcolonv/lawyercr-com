@@ -1,5 +1,5 @@
 /**
- * Minimum notary fee under Costa Rica's fee schedule for lawyers and notaries.
+ * Minimum notary fee under Costa Rica’s fee schedule for lawyers and notaries.
  *
  * Source: Decreto Ejecutivo N.º 41457-JP, "Arancel de Honorarios por Servicios
  * Profesionales de Abogacía y Notariado", articles 74 to 76, as published by
@@ -11,9 +11,9 @@
 export const NOTARY_TARIFF = {
   decree: "Decreto Ejecutivo N.º 41457-JP",
   decreeTitle: "Arancel de Honorarios por Servicios Profesionales de Abogacía y Notariado",
-  /** The decree as first published, on the bar association's site. Articles 74 to 76 are unchanged since. */
+  /** The decree as first published, on the bar association’s site. Articles 74 to 76 are unchanged since. */
   sourceUrl: "https://www.abogados.or.cr/normativaCAB/arancel2019.pdf",
-  /** The consolidated text in force, on SINALEVI, the State's legal database. */
+  /** The consolidated text in force, on SINALEVI, the State’s legal database. */
   consolidatedUrl:
     "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=88156&param2=145178&param3=1",
   /** Date the figures below were read at the source. */
@@ -56,7 +56,7 @@ export const ACT_KINDS: Record<
     factor: 0.25,
     article: "art. 76",
     label: "Acts charged at a quarter of the tariff",
-    examples: "Correcting the registered characteristics of a property, or segregating lots in the owner's own name. The floor applies per property.",
+    examples: "Correcting the registered characteristics of a property, or segregating lots in the owner’s own name. The floor applies per property.",
   },
 };
 
@@ -76,7 +76,7 @@ export type FeeResult = {
   rows: FeeRow[];
   /** Sum of the brackets at the general tariff. */
   scaleFee: number;
-  /** scaleFee times the act's factor (1, 0.5 or 0.25), before the floor. */
+  /** scaleFee times the act’s factor (1, 0.5 or 0.25), before the floor. */
   adjustedFee: number;
   minimumApplied: boolean;
   /** The minimum fee the decree sets for this act, before VAT. */
@@ -172,10 +172,10 @@ export type CalculatorOutcome =
 export const MESSAGES = {
   value: "Enter the value of the transaction as a number greater than zero.",
   tooLarge: "That value is larger than this calculator handles. Enter a value up to one trillion colones.",
-  rate: "Enter today's exchange rate in colones per dollar. The Central Bank publishes it.",
+  rate: "Enter today’s exchange rate in colones per dollar. The Central Bank publishes it.",
 } as const;
 
-/** Validates the form's text inputs and runs the calculation. */
+/** Validates the form’s text inputs and runs the calculation. */
 export function calculate(input: CalculatorInput): CalculatorOutcome {
   const amount = parseAmount(input.value);
   if (amount === null || amount <= 0) {

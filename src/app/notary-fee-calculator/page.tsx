@@ -56,11 +56,11 @@ const QUESTIONS: { q: string; a: string }[] = [
   },
   {
     q: "Is VAT charged on the price of the property?",
-    a: "No. A transfer of real estate that pays the transfer tax is outside value added tax (Ley 6826, article 9). The 13% VAT applies to the notary's fee, as it does to professional services in general. The law lists no exemption or reduced rate for legal or notarial fees.",
+    a: "No. A transfer of real estate that pays the transfer tax is outside value added tax (Ley 6826, article 9). The 13% VAT applies to the notary’s fee, as it does to professional services in general. The law lists no exemption or reduced rate for legal or notarial fees.",
   },
   {
     q: "Does the notary fee cover the title check and other legal work?",
-    a: "Not necessarily. The fee in the schedule is for the deed. Work that follows from it is paid separately (article 73), and so is advice from a lawyer acting for you alone. The schedule's minimum for a registry study is ₡18,150 per study (article 93), and time billed by the hour may not be charged below ₡90,750 an hour (article 63).",
+    a: "Not necessarily. The fee in the schedule is for the deed. Work that follows from it is paid separately (article 73), and so is advice from a lawyer acting for you alone. The schedule’s minimum for a registry study is ₡18,150 per study (article 93), and time billed by the hour may not be charged below ₡90,750 an hour (article 63).",
   },
   {
     q: "What if the deal falls through after the deed is drafted?",
@@ -134,7 +134,7 @@ export default function CalculatorPage() {
             No act with a value pays less than {formatColones(NOTARY_TARIFF.minimumFee)}. On a
             ₡100,000,000 sale the slices give ₡220,000, ₡82,500, ₡206,250 and ₡670,000, which add
             up to {formatColones(example.fee)}, or {formatRate(Number(example.shareOfValue.toFixed(5)))}{" "}
-            of the price. With 13% VAT the notary&apos;s bill is at least{" "}
+            of the price. With 13% VAT the notary&rsquo;s bill is at least{" "}
             {formatColones(example.total)}.
           </p>
 
@@ -190,7 +190,7 @@ export default function CalculatorPage() {
             </li>
             <li>
               <strong>A quarter of the tariff (article 76):</strong> correcting the registered
-              characteristics of a property, and segregating lots in the owner&apos;s own name. Here
+              characteristics of a property, and segregating lots in the owner&rsquo;s own name. Here
               the floor applies to each property.
             </li>
           </ul>
@@ -218,7 +218,7 @@ export default function CalculatorPage() {
             </li>
             <li>
               <strong>National Registry fee, ₡5 per ₡1,000 (0.5%).</strong> Worked out on the
-              higher of the value the parties state and the value in the Registry&apos;s own
+              higher of the value the parties state and the value in the Registry&rsquo;s own
               records.
             </li>
             <li>
@@ -231,14 +231,14 @@ export default function CalculatorPage() {
             </li>
           </ul>
           <p>
-            The four percentage charges add up to 2.35% of the value. With the notary&apos;s
+            The four percentage charges add up to 2.35% of the value. With the notary&rsquo;s
             minimum fee and its VAT, a ₡100,000,000 purchase carries about{" "}
             {formatColones(exampleCharges.total + example.total)} in statutory closing costs, or{" "}
             {formatRate(Number(((exampleCharges.total + example.total) / 100_000_000).toFixed(4)))}.
             Each statute is linked in the result table above.
           </p>
           <p>
-            Two things we could not confirm at an official source are left out. The Registry&apos;s
+            Two things we could not confirm at an official source are left out. The Registry&rsquo;s
             fee law allows a 6% discount on taxes and stamps paid when the deed is presented, and
             we did not verify how it is applied today. And the articles of the Código Fiscal that
             created the general fiscal stamp were repealed in December 2024, so we show no fiscal
@@ -247,11 +247,11 @@ export default function CalculatorPage() {
 
           <h2>Is this scale still in force?</h2>
           <p>
-            Yes. {NOTARY_TARIFF.decree} took effect on 1 February 2019 and the State&apos;s legal
+            Yes. {NOTARY_TARIFF.decree} took effect on 1 February 2019 and the State&rsquo;s legal
             database lists it as in force. In October 2022 a new decree turned the minimum fees
             into optional reference amounts. A court suspended it within days, the Tribunal
             Contencioso Administrativo annulled it in full on 16 February 2024, and on 27 February
-            2025 the Sala Primera of the Supreme Court rejected the State&apos;s appeal, which made
+            2025 the Sala Primera of the Supreme Court rejected the State&rsquo;s appeal, which made
             the annulment final. The minimums are binding again, as they were before.
           </p>
           <p>
@@ -281,7 +281,7 @@ export default function CalculatorPage() {
               <a href={sinalevi.decree} target="_blank" rel="noopener">
                 consolidated text on SINALEVI
               </a>
-              , the State&apos;s legal database. Articles 62 to 76 and 93 to 97.
+              , the State&rsquo;s legal database. Articles 62 to 76 and 93 to 97.
             </li>
             <li>
               <a href={sinalevi.notarialCode} target="_blank" rel="noopener">
@@ -335,7 +335,7 @@ export default function CalculatorPage() {
             Need someone to do the work? See{" "}
             <Link href="/lawyers/real-estate">real estate lawyers</Link> and{" "}
             <Link href="/lawyers/notary">firms with notary services</Link>, and{" "}
-            <Link href="/verify-a-lawyer">check the notary&apos;s registration</Link> before you sign.
+            <Link href="/verify-a-lawyer">check the notary&rsquo;s registration</Link> before you sign.
           </p>
         </div>
         <AdSlot name="calculator-end" />

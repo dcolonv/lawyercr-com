@@ -115,7 +115,7 @@ export default function DisclosurePage() {
           <a href={sources.feeDecreePdf} target="_blank" rel="noopener">
             Decreto 41457-JP
           </a>
-          , article 4), and the bar&apos;s{" "}
+          , article 4), and the bar&rsquo;s{" "}
           <a href={sources.ethicsCode} target="_blank" rel="noopener">
             code of duties
           </a>{" "}

@@ -30,6 +30,24 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-padding-top: 1rem;
+    /* The site has one, light theme: native controls and scrollbars follow it. */
+    color-scheme: light;
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--color-stamp) 18%, transparent);
+  }
+
+  /* No double-tap zoom delay on things people tap. */
+  a,
+  button,
+  select,
+  input,
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  /* A heading reached by an anchor link does not sit against the top edge. */
+  [id] {
+    scroll-margin-top: 1rem;
   }
 
   body {
@@ -309,6 +327,33 @@
     font-weight: 700;
     background: var(--color-wash);
     white-space: nowrap;
+  }
+
+  /* On a phone the last column holds the amounts and has to stay in view. */
+  @media (max-width: 30rem) {
+    .table-wrap table {
+      font-size: 0.9375rem;
+    }
+
+    .table-wrap th,
+    .table-wrap td {
+      padding: 0.5rem 0.45rem;
+    }
+
+    .table-wrap th {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .table-wrap table {
+      font-size: 0.875rem;
+    }
+
+    .table-wrap th,
+    .table-wrap td {
+      padding: 0.45rem 0.35rem;
+    }
   }
 
   .num {

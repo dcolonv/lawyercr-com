@@ -5,7 +5,7 @@
  * this list (a robots file cannot carry comments, so the notes live here).
  *
  * purpose:
- *   search    the vendor's index for AI search answers that link to sources
+ *   search    the vendor’s index for AI search answers that link to sources
  *   user      fetches a page because a person asked the assistant to
  *   training  collects content that may be used to train models
  *
@@ -22,7 +22,7 @@ export type Crawler = {
   token: string;
   vendor: string;
   purpose: CrawlerPurpose;
-  /** The vendor's page that documents it. */
+  /** The vendor’s page that documents it. */
   source: string;
   /** An example user-agent string from that page, used when testing what the crawler receives. */
   userAgent?: string;

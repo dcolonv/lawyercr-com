@@ -33,9 +33,9 @@ export default function TermsPage() {
 
       <h2>Listings are not recommendations</h2>
       <p>
-        A firm&apos;s entry records what the firm says about itself on its own website, on the date
+        A firm&rsquo;s entry records what the firm says about itself on its own website, on the date
         shown. We do not rate, endorse or vouch for any firm, we have not checked the license of
-        the lawyers who work there, and we are not responsible for a firm&apos;s work, fees or
+        the lawyers who work there, and we are not responsible for a firm&rsquo;s work, fees or
         conduct. Any agreement you make with a firm is between you and that firm.{" "}
         <Link href="/how-we-work">How listings work</Link>.
       </p>

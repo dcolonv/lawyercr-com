@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   title: `Contact ${siteConfig.name}`,
   absoluteTitle: true,
   description:
-    "Write to LawyerCR to report an error, correct or remove a firm's listing, suggest a firm, or ask about a sponsored listing. We cannot give legal advice.",
+    "Write to LawyerCR to report an error, correct or remove a firm’s listing, suggest a firm, or ask about a sponsored listing. We cannot give legal advice.",
   path,
 });
 
@@ -33,8 +33,8 @@ export default function ContactPage() {
           <strong>An error.</strong> Tell us the page and what is wrong. A link to the source helps.
         </li>
         <li>
-          <strong>Your firm&apos;s listing.</strong> To correct or remove it, write from an address
-          at the firm&apos;s own domain. <Link href="/how-we-work">How listings work</Link>.
+          <strong>Your firm&rsquo;s listing.</strong> To correct or remove it, write from an address
+          at the firm&rsquo;s own domain. <Link href="/how-we-work">How listings work</Link>.
         </li>
         <li>
           <strong>A firm we have missed.</strong> Send its website. Listing is free, and the rule
@@ -69,7 +69,7 @@ export default function ContactPage() {
           .
         </li>
         <li>
-          <strong>Pass a message to a firm.</strong> Each listing links to the firm&apos;s own
+          <strong>Pass a message to a firm.</strong> Each listing links to the firm&rsquo;s own
           website.
         </li>
       </ul>

@@ -43,7 +43,7 @@ export default function HowWeWorkPage() {
 
       <h2>What we record</h2>
       <ul>
-        <li>The firm&apos;s name, as it writes it, and its web address.</li>
+        <li>The firm&rsquo;s name, as it writes it, and its web address.</li>
         <li>The towns in Costa Rica where its website says it has an office.</li>
         <li>The kinds of legal work its website lists, sorted into twelve plain categories.</li>
         <li>
@@ -57,8 +57,8 @@ export default function HowWeWorkPage() {
       <h2>What we leave out</h2>
       <ul>
         <li>
-          <strong>Praise.</strong> No &quot;leading&quot;, &quot;top&quot; or &quot;trusted&quot;,
-          whoever said it. The bar&apos;s own{" "}
+          <strong>Praise.</strong> No &ldquo;leading&rdquo;, &ldquo;top&rdquo; or &ldquo;trusted&rdquo;,
+          whoever said it. The bar&rsquo;s own{" "}
           <a href={sources.ethicsCode} target="_blank" rel="noopener">
             code of duties
           </a>{" "}
@@ -91,13 +91,13 @@ export default function HowWeWorkPage() {
       <p>
         Firms appear in alphabetical order by name. If a firm pays for a sponsored listing, it is
         shown first among the results it matches, with a Sponsored stamp, and its entry holds the
-        same facts as everyone else&apos;s. There are no sponsored listings today unless you see
+        same facts as everyone else&rsquo;s. There are no sponsored listings today unless you see
         that stamp.
       </p>
 
-      <h2>&quot;Also listed in&quot;</h2>
+      <h2>&ldquo;Also listed in&rdquo;</h2>
       <p>
-        This line appears when a firm&apos;s web address is in a list of lawyers published by an
+        This line appears when a firm&rsquo;s web address is in a list of lawyers published by an
         embassy. We compared the directory with the current U.S. and German lists. Embassies say
         their lists are not endorsements. <Link href="/official-lists">See the embassy lists</Link>.
       </p>
@@ -105,10 +105,10 @@ export default function HowWeWorkPage() {
       <h2>Corrections and removal</h2>
       <p>
         If you represent a listed firm, write to <Mail subject="Listing" /> from an address at the
-        firm&apos;s own domain and we will:
+        firm&rsquo;s own domain and we will:
       </p>
       <ul>
-        <li>correct anything that is wrong or out of date, against the firm&apos;s website;</li>
+        <li>correct anything that is wrong or out of date, against the firm&rsquo;s website;</li>
         <li>remove the entry, if you ask us to. You do not need to give a reason.</li>
       </ul>
       <p>We also remove a firm on our own when:</p>
@@ -119,14 +119,14 @@ export default function HowWeWorkPage() {
       </ul>
       <p>
         Anyone can report an error. Tell us the firm and what is wrong, and we will read the
-        firm&apos;s site again.
+        firm&rsquo;s site again.
       </p>
 
       <h2>How the guides and tools are researched</h2>
       <ul>
         <li>
           <strong>Sources first.</strong> Legal facts come from statutes and decrees as published
-          in SINALEVI, the State&apos;s legal database, from court decisions, and from the official
+          in SINALEVI, the State&rsquo;s legal database, from court decisions, and from the official
           pages of the bar association, the notary regulator, the immigration authority and
           embassies. The source is linked on the page that uses it.
         </li>
@@ -142,7 +142,7 @@ export default function HowWeWorkPage() {
         <li>
           <strong>Written with AI assistance.</strong> The research and the text were produced
           with the help of AI and checked against the sources cited. No Costa Rican lawyer has
-          reviewed them. The site&apos;s editor answers for them.
+          reviewed them. The site&rsquo;s editor answers for them.
         </li>
         <li>
           <strong>Corrected in the open.</strong> When we fix an error, we change the text and the
@@ -164,8 +164,10 @@ export default function HowWeWorkPage() {
       </p>
       <p>
         What we do sell, or plan to, is described in{" "}
-        <Link href="/disclosure">how this site earns money</Link>. {siteConfig.name} gives no legal
-        advice: <Link href="/terms">terms of use</Link>.
+        <Link href="/disclosure">how this site earns money</Link>. Who is behind the site is on the{" "}
+        <Link href="/about">about page</Link>. {siteConfig.name} gives no legal advice:{" "}
+        <Link href="/terms">terms of use</Link>, and what it collects is in the{" "}
+        <Link href="/privacy">privacy page</Link>.
       </p>
     </TextPage>
   );

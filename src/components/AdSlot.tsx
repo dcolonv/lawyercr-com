@@ -20,7 +20,7 @@ export function AdScript() {
 
 /**
  * A position where an ad may appear. Renders nothing at all until both the
- * publisher ID and this position's ad unit ID are set in site.config.ts.
+ * publisher ID and this position’s ad unit ID are set in site.config.ts.
  * The container reserves its height so the page does not jump when an ad loads.
  */
 export function AdSlot({ name }: { name: AdSlotName }) {

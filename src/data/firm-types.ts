@@ -1,7 +1,7 @@
 import type { PracticeAreaId, RegionId } from "./taxonomy";
 
 /**
- * One listed law firm or law office. Every field was read on the firm's own
+ * One listed law firm or law office. Every field was read on the firm’s own
  * website on `lastVerified`; nothing here is an opinion about the firm.
  */
 export type Firm = {
@@ -9,13 +9,13 @@ export type Firm = {
   id: string;
   /** The name as the firm writes it. */
   name: string;
-  /** The firm's home page, https. */
+  /** The firm’s home page, https. */
   website: string;
-  /** Offices in Costa Rica, as stated on the firm's site. */
+  /** Offices in Costa Rica, as stated on the firm’s site. */
   offices: { city: string; region: RegionId }[];
-  /** Only the practice areas the firm's site lists. */
+  /** Only the practice areas the firm’s site lists. */
   practiceAreas: PracticeAreaId[];
-  /** Languages the firm's website is published in (ISO 639-1). */
+  /** Languages the firm’s website is published in (ISO 639-1). */
   siteLanguages: string[];
   /** Languages the firm says it works in, when it says (ISO 639-1). */
   statedLanguages: string[];
@@ -27,7 +27,7 @@ export type Firm = {
   listedIn?: { label: string; url: string }[];
   /** One neutral sentence in our own words. No praise. */
   summary: string;
-  /** The pages on the firm's site where the facts above were read. */
+  /** The pages on the firm’s site where the facts above were read. */
   sources: string[];
   /** ISO date the entry was last checked against the sources. */
   lastVerified: string;

@@ -11,7 +11,7 @@ import { absoluteUrl, siteConfig } from "@/site.config";
 const path = "/verify-a-lawyer";
 const title = "How to verify a lawyer or notary in Costa Rica";
 const description =
-  "Check a Costa Rican lawyer's bar membership and a notary's registration yourself, free, in two official lookups. What each screen shows and what the words mean.";
+  "Check a Costa Rican lawyer’s bar membership and a notary’s registration yourself, free, in two official lookups. What each screen shows and what the words mean.";
 const checked = "2026-12-07";
 const published = "2026-12-07";
 const trail = [
@@ -25,6 +25,15 @@ export const metadata = pageMetadata({
   path,
   article: { published, updated: checked },
 });
+
+/** A label as it appears on the Spanish screen: read as Spanish, and left alone by page translators. */
+function Es({ children }: { children: React.ReactNode }) {
+  return (
+    <strong lang="es" translate="no">
+      {children}
+    </strong>
+  );
+}
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -55,11 +64,11 @@ export default function VerifyPage() {
               Colegio de Abogados y Abogadas de Costa Rica
             </p>
             <p className="mt-2 text-[1.0625rem] leading-[1.5]">
-              The bar association&apos;s member lookup. Search by name, bar number or ID number.
+              The bar association&rsquo;s member lookup. Search by name, bar number or ID number.
             </p>
             <p className="mt-4">
               <a href={sources.barLookup} target="_blank" rel="noopener" className="btn">
-                Open the bar&apos;s lookup
+                Open the bar&rsquo;s lookup
               </a>
             </p>
           </div>
@@ -69,7 +78,7 @@ export default function VerifyPage() {
               Dirección Nacional de Notariado
             </p>
             <p className="mt-2 text-[1.0625rem] leading-[1.5]">
-              The notary regulator&apos;s register. Shows whether a notary is authorized today.
+              The notary regulator&rsquo;s register. Shows whether a notary is authorized today.
             </p>
             <p className="mt-4">
               <a href={sources.dnnLookup} target="_blank" rel="noopener" className="btn">
@@ -104,32 +113,32 @@ export default function VerifyPage() {
           <h2>Check the lawyer with the bar</h2>
           <ol>
             <li>
-              Open the bar&apos;s page <Ext href={sources.barLookup}>Consulta Agremiados(as)</Ext>.
-              &quot;Agremiado&quot; means member.
+              Open the bar&rsquo;s page <Ext href={sources.barLookup}>Consulta Agremiados(as)</Ext>.
+              &ldquo;Agremiado&rdquo; means member.
             </li>
             <li>
-              Pick a tab. <strong>Nombre</strong> searches by name and has three boxes: Nombre
+              Pick a tab. <Es>Nombre</Es> searches by name and has three boxes: Nombre
               (given name), Primer Apellido (first surname) and Segundo Apellido (second surname).
-              Costa Ricans use two surnames, so ask for both. <strong>Número de Carné</strong>{" "}
-              searches by bar membership number, and <strong>Cédula</strong> by national ID
+              Costa Ricans use two surnames, so ask for both. <Es>Número de Carné</Es>{" "}
+              searches by bar membership number, and <Es>Cédula</Es> by national ID
               number. A number is the surest search, because names repeat. Any lawyer can tell you
               their carné number, and it is often printed on their letterhead or stamp.
             </li>
             <li>
-              Press <strong>Buscar</strong>. The result shows the date and time of your query and a
-              table with the member&apos;s name, carné, date of admission, professional status
+              Press <Es>Buscar</Es>. The result shows the date and time of your query and a
+              table with the member&rsquo;s name, carné, date of admission, professional status
               (Condición Profesional), type of suspension (Tipo Suspensión) and dues status
               (Colegiatura), among other columns.
             </li>
             <li>
               Read the status columns. When we tested the lookup, a record with no suspension
-              showed &quot;NO APLICA&quot; under Tipo Suspensión, and paid-up dues showed as
-              &quot;Al día&quot; under Colegiatura. We have not seen every value the site can
+              showed &ldquo;NO APLICA&rdquo; under Tipo Suspensión, and paid-up dues showed as
+              &ldquo;Al día&rdquo; under Colegiatura. We have not seen every value the site can
               display. If a word is unclear, take a screenshot and ask the Colegio what it means
               before you rely on it.
             </li>
             <li>
-              Open the fourth tab, <strong>Suspendidos</strong>. It is a table of suspended
+              Open the fourth tab, <Es>Suspendidos</Es>. It is a table of suspended
               lawyers that you can filter by name or carné. Each row gives the board resolution,
               the length of the suspension and the dates it runs from and to.
             </li>
@@ -138,7 +147,7 @@ export default function VerifyPage() {
             The bar says in its <Ext href={sources.barFaq}>questions and answers</Ext> that member
             information is public and free to consult on its website. A lawyer who is suspended,
             or who has voluntarily retired from practice, must not practice (
-            <Ext href={sources.ethicsCode}>the bar&apos;s code of duties</Ext>, article 24).
+            <Ext href={sources.ethicsCode}>the bar&rsquo;s code of duties</Ext>, article 24).
             Suspensions happen for discipline and also for money: a member six months behind on
             dues is warned, given a month to pay and then suspended until the debt is cleared (Ley
             Orgánica del Colegio de Abogados, article 33).
@@ -148,22 +157,22 @@ export default function VerifyPage() {
           <ol>
             <li>
               Open <Ext href={sources.dnnLookup}>consulta.dnn.go.cr</Ext> and stay on the tab{" "}
-              <strong>Búsqueda por Notario</strong>.
+              <Es>Búsqueda por Notario</Es>.
             </li>
             <li>
-              In the dropdown <strong>Filtros</strong> choose what you will search by: Nombre
+              In the dropdown <Es>Filtros</Es> choose what you will search by: Nombre
               Completo (full name), Identificación (ID number) or Carné Abogado (the bar number).
               Type it in the box and press the magnifier button.
             </li>
             <li>
-              Find the column <strong>Estado</strong> in the results. HABILITADO means the notary
+              Find the column <Es>Estado</Es> in the results. HABILITADO means the notary
               is authorized to act now. INHABILITADO means they are not. The register also uses
               Fallecido (deceased) and Inscrito sin habilitación (registered but not authorized).
             </li>
             <li>
               Click the name to open the profile. The header repeats the status and shows a badge
-              for the notary&apos;s liability insurance. The tab <strong>Eventos</strong> lists the
-              notary&apos;s history with dates: appointments and authorizations, and also
+              for the notary&rsquo;s liability insurance. The tab <Es>Eventos</Es> lists the
+              notary&rsquo;s history with dates: appointments and authorizations, and also
               suspensions and periods without authorization.
             </li>
           </ol>
@@ -187,18 +196,18 @@ export default function VerifyPage() {
               Notaries used to pay into a guarantee fund. Since November 2021 that fund has been
               replaced by compulsory professional liability insurance: every practicing notary
               must hold a policy, and one who falls behind on the premium is taken off the active
-              list (Código Notarial, articles 9 and 13). The profile shows the policy&apos;s
-              status, or &quot;No Registra Póliza&quot; when there is none on record.
+              list (Código Notarial, articles 9 and 13). The profile shows the policy&rsquo;s
+              status, or &ldquo;No Registra Póliza&rdquo; when there is none on record.
             </p>
           </Callout>
 
           <h2>Check a notarized document</h2>
           <p>
             Notaries issue documents on numbered security paper, and the DNN lets anyone trace a
-            sheet. On the same site choose the tab <strong>Búsqueda por Folio</strong> and type
-            the sheet&apos;s consecutive number, which the DNN says is{" "}
+            sheet. On the same site choose the tab <Es>Búsqueda por Folio</Es> and type
+            the sheet&rsquo;s consecutive number, which the DNN says is{" "}
             <Ext href={sources.dnnFolioFaq}>printed at the bottom right of the paper</Ext>. The
-            printed code joins the notary&apos;s carné, a hyphen and the consecutive number; only
+            printed code joins the notary&rsquo;s carné, a hyphen and the consecutive number; only
             the last part goes in the box. The result names the notary the sheet belongs to and
             the date it was collected.
           </p>
@@ -213,19 +222,19 @@ export default function VerifyPage() {
           <ul>
             <li>
               <strong>Whether the lawyer is good at your kind of case.</strong> Costa Rica has no
-              official system of legal specialties. A lawyer&apos;s field is a matter of their own
+              official system of legal specialties. A lawyer&rsquo;s field is a matter of their own
               choice and experience, so ask how often they handle matters like yours.
             </li>
             <li>
               <strong>Whether a firm stands behind the person.</strong> Responsibility for the work
               falls on the professional who was hired or who signs, even when they act in a
-              firm&apos;s name (<Ext href={sources.feeDecreePdf}>fee schedule</Ext>, article 5).
+              firm&rsquo;s name (<Ext href={sources.feeDecreePdf}>fee schedule</Ext>, article 5).
               Verify the individual who will sign your documents, not just the firm on the door.
             </li>
             <li>
               <strong>Whether someone who is not a lawyer is doing the work.</strong> Relocation
               advisers, real estate agents and residency services are not lawyers unless the
-              person appears in the bar&apos;s lookup. A lawyer may not lend their name or
+              person appears in the bar&rsquo;s lookup. A lawyer may not lend their name or
               signature so that someone without a license practices law (code of duties, article
               18).
             </li>
@@ -260,7 +269,7 @@ export default function VerifyPage() {
 
           <h2>If the check turns up a problem</h2>
           <p>
-            If a person holding themselves out as a lawyer does not appear in the bar&apos;s
+            If a person holding themselves out as a lawyer does not appear in the bar&rsquo;s
             lookup, or appears as suspended, do not hire them, and consider telling the Colegio.
             If you have already paid a lawyer or notary and something has gone wrong, read{" "}
             <Link href="/guides/complaint-against-lawyer-costa-rica">
@@ -287,7 +296,7 @@ export default function VerifyPage() {
             </li>
             <li>
               Dirección Nacional de Notariado: <Ext href={sources.dnnLookup}>public register</Ext>{" "}
-              and its answers on <Ext href={sources.dnnEventsFaq}>a notary&apos;s history</Ext>,{" "}
+              and its answers on <Ext href={sources.dnnEventsFaq}>a notary&rsquo;s history</Ext>,{" "}
               <Ext href={sources.dnnFolioFaq}>security paper</Ext> and{" "}
               <Ext href={sources.dnnObsoletePaperFaq}>obsolete paper</Ext>.
             </li>

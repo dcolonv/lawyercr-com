@@ -20,7 +20,7 @@ export function NotFoundContent() {
           <Link href="/lawyers">The directory of law firms in Costa Rica</Link>
         </li>
         <li>
-          <Link href="/verify-a-lawyer">How to verify a lawyer&apos;s license</Link>
+          <Link href="/verify-a-lawyer">How to verify a lawyer&rsquo;s license</Link>
         </li>
         <li>
           <Link href="/notary-fee-calculator">The notary fee calculator</Link>

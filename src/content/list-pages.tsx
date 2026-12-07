@@ -43,7 +43,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           and, near the coast, whether the land is titled or a concession in the maritime zone.
         </p>
         <p>
-          The notary&apos;s fee is not open to bargaining downward. The fee schedule sets a minimum
+          The notary&rsquo;s fee is not open to bargaining downward. The fee schedule sets a minimum
           that starts at 2% of the value and falls to 1% above ₡33 million, with a floor of
           ₡60,500 (article 74). A purchase option pays half that scale (article 75). On top come a
           1.5% transfer tax, a 0.5% registry fee and smaller stamps. The{" "}
@@ -52,7 +52,7 @@ export const listPageContent: Record<string, ListPageContent> = {
         </p>
         <p>
           The firms below name real estate among their practice areas on their own websites. Before
-          you sign anything, <Link href="/verify-a-lawyer">check the lawyer&apos;s license</Link>{" "}
+          you sign anything, <Link href="/verify-a-lawyer">check the lawyer&rsquo;s license</Link>{" "}
           and, if they will also act as notary, their notary registration.
         </p>
       </>
@@ -116,13 +116,13 @@ export const listPageContent: Record<string, ListPageContent> = {
           least ₡181,500 in notary fees (article 95). A capital increase, a dissolution, or a
           change of by-laws or officers costs at least ₡90,750 each. Reviewing a share transfer
           as a study that supports a deed starts at ₡242,000 (article 79), and drafting a private
-          contract is charged at half the general lawyers&apos; scale, with a floor of ₡60,500
+          contract is charged at half the general lawyers&rsquo; scale, with a floor of ₡60,500
           (article 57). Registry fees and the yearly tax on companies are separate.
         </p>
         <p>
           The firms below list corporate, commercial or company work on their own websites. Some
           advise multinationals and some set up a single company for a house purchase, so read
-          each firm&apos;s own description before you write to it.
+          each firm&rsquo;s own description before you write to it.
         </p>
       </>
     ),
@@ -144,7 +144,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           tax is 1.5% of the value, and it also applies to an indirect transfer, meaning a deal
           that hands over control of the company that owns the property (Ley del Impuesto sobre
           Traspasos de Bienes Inmuebles, articles 2 and 8). And professional fees, including the
-          lawyer&apos;s own, carry 13% value added tax (Ley 6826, article 10).
+          lawyer&rsquo;s own, carry 13% value added tax (Ley 6826, article 10).
         </p>
         <p>
           The fee schedule has no flat price for tax advice, so it is billed by the hour, with a
@@ -177,7 +177,7 @@ export const listPageContent: Record<string, ListPageContent> = {
         </p>
         <p>
           The fee schedule sets these minimums. A divorce or separation by mutual consent costs at
-          least ₡181,500 for the court process (article 48), plus the notary&apos;s fee for the
+          least ₡181,500 for the court process (article 48), plus the notary&rsquo;s fee for the
           agreement itself, which starts at ₡121,000 when there is no marital property to divide
           (article 94). A contested divorce, a paternity case or an adoption starts at ₡181,500,
           and at ₡242,000 when marital property is in dispute (article 49). Child support
@@ -207,7 +207,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           Estate work has two halves. Planning is done while you are alive: a will, and sometimes a
           company or trust that holds the assets. Probate comes after a death: a proceeding, in
           court or before a notary, that identifies the heirs, settles debts and ends with the
-          assets being registered in the heirs&apos; names.
+          assets being registered in the heirs&rsquo; names.
         </p>
         <p>
           One point catches families out. A power of attorney is not a substitute for a will,
@@ -217,14 +217,14 @@ export const listPageContent: Record<string, ListPageContent> = {
         </p>
         <p>
           The fee schedule sets a minimum of ₡121,000 for drawing up a will (article 97). For
-          probate the lawyer&apos;s minimum is half the general litigation scale, worked out on
+          probate the lawyer&rsquo;s minimum is half the general litigation scale, worked out on
           the value of all the assets, and never less than ₡242,000 (article 28). The deed that
           finally transfers each asset to an heir is charged separately.
         </p>
         <p>
           The firms below list wills, estates, succession or probate on their own websites. Bring
           a list of what you own in Costa Rica and how each asset is held, in your name or in a
-          company&apos;s, to the first meeting.
+          company&rsquo;s, to the first meeting.
         </p>
       </>
     ),
@@ -276,7 +276,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           Criminal defense covers the investigation stage, the preliminary hearing and the trial,
           and also representing a victim who joins the case as a private accuser. Some of the
           firms below defend individuals. Others focus on business and financial offenses, so
-          read each firm&apos;s own description.
+          read each firm&rsquo;s own description.
         </p>
         <p>
           The fee schedule sets a minimum for the whole defense that depends on the court: ₡484,000
@@ -341,16 +341,16 @@ export const listPageContent: Record<string, ListPageContent> = {
         <p>
           Intellectual property work is mostly registration: trademarks and trade names for a
           business, patents and designs for an invention or a product, and copyright. It also
-          covers licenses and assignments, and opposing someone else&apos;s application or
+          covers licenses and assignments, and opposing someone else&rsquo;s application or
           defending your own.
         </p>
         <p>
-          The fee schedule lists a minimum lawyer&apos;s fee for each filing (article 13).
+          The fee schedule lists a minimum lawyer&rsquo;s fee for each filing (article 13).
           Registering or renewing a trademark, a trade name or an advertising slogan costs at least
           ₡181,500. A patent is at least ₡484,000. A design or utility model is at least ₡242,000.
           An assignment, a change of owner name, a license or a cancellation costs at least
           ₡181,500, and so does a copyright registration. Oppositions and appeals are charged under
-          the rule for administrative proceedings (article 11). The registry&apos;s own filing
+          the rule for administrative proceedings (article 11). The registry&rsquo;s own filing
           fees come on top.
         </p>
         <p>
@@ -387,7 +387,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           Público, article 2).
         </p>
         <p>
-          The <Link href="/notary-fee-calculator">calculator</Link> gives the notary&apos;s minimum
+          The <Link href="/notary-fee-calculator">calculator</Link> gives the notary&rsquo;s minimum
           for a mortgage or its cancellation. The firms below list banking, finance or capital
           markets on their own websites.
         </p>
@@ -424,7 +424,7 @@ export const listPageContent: Record<string, ListPageContent> = {
         <p>
           The firms below say on their own websites that they offer notary services. Not every
           lawyer in a firm is a notary, so{" "}
-          <Link href="/verify-a-lawyer">check the notary&apos;s registration</Link> by name before
+          <Link href="/verify-a-lawyer">check the notary&rsquo;s registration</Link> by name before
           you sign.
         </p>
       </>
@@ -445,13 +445,13 @@ export const listPageContent: Record<string, ListPageContent> = {
           The firms on this page state an office in the Central Valley on their own websites. In
           practice that means the capital itself, the western suburbs of Escazú and Santa Ana,
           where many business firms sit, the eastern side around San Pedro and Curridabat, and
-          Heredia and Atenas farther out. Where a firm calls its office &quot;San José&quot; but
+          Heredia and Atenas farther out. Where a firm calls its office &ldquo;San José&rdquo; but
           gives an address in Escazú or Santa Ana, we list the town in the address.
         </p>
         <p>
           You do not need a lawyer in the town where your matter is. The offices that most legal
           work passes through are national ones based in the capital area: the National Registry
-          for property and companies, the immigration office&apos;s headquarters, the bar
+          for property and companies, the immigration office&rsquo;s headquarters, the bar
           association and the notary regulator. A property on the coast is registered in the same
           national registry as one in San José. What a local office adds is someone who can visit
           the land, the municipality and the local court.
@@ -459,7 +459,7 @@ export const listPageContent: Record<string, ListPageContent> = {
         <p>
           The list mixes large regional firms, whose websites describe corporate clients, with
           small offices that work mainly with individuals and families. The summary under each
-          name says which is which in the firm&apos;s own terms. Use the{" "}
+          name says which is which in the firm&rsquo;s own terms. Use the{" "}
           <Link href="/lawyers">full directory</Link> to narrow the list by legal matter or
           language.
         </p>
@@ -495,7 +495,7 @@ export const listPageContent: Record<string, ListPageContent> = {
         <p>
           Ask any lawyer you speak to which of the two a property is, titled or concession, and
           ask to see it in the registry record. Then{" "}
-          <Link href="/verify-a-lawyer">check the lawyer&apos;s license</Link>.
+          <Link href="/verify-a-lawyer">check the lawyer&rsquo;s license</Link>.
         </p>
       </>
     ),
@@ -506,14 +506,14 @@ export const listPageContent: Record<string, ListPageContent> = {
   },
   "central-pacific": {
     description:
-      "Law firms with offices on Costa Rica's Central Pacific coast: Jacó, Herradura, Quepos, Manuel Antonio and Santa Teresa. Practice areas, languages, dates checked.",
+      "Law firms with offices on Costa Rica’s Central Pacific coast: Jacó, Herradura, Quepos, Manuel Antonio and Santa Teresa. Practice areas, languages, dates checked.",
     lead: "On the Central Pacific coast, law offices cluster in Jacó and Herradura, with a few in Quepos and Manuel Antonio and in Santa Teresa on the Nicoya Peninsula.",
     body: (
       <>
         <p>
           The firms on this page state an office in this region on their own websites. Several are
           branches of firms based in Escazú or San José, and the listing names all of a
-          firm&apos;s offices so you can see where its main one is. We group Santa Teresa here
+          firm&rsquo;s offices so you can see where its main one is. We group Santa Teresa here
           because it belongs to Puntarenas province, although it is reached by a different road
           than Jacó and Quepos.
         </p>
@@ -540,14 +540,14 @@ export const listPageContent: Record<string, ListPageContent> = {
   },
   "south-pacific": {
     description:
-      "Law firms with offices on Costa Rica's South Pacific coast: Dominical, Uvita and the Golfito area. Practice areas, languages and the date each listing was checked.",
+      "Law firms with offices on Costa Rica’s South Pacific coast: Dominical, Uvita and the Golfito area. Practice areas, languages and the date each listing was checked.",
     lead: "The South Pacific coast has few law offices. We found firms that state an office in Dominical, Uvita and Río Claro, near Golfito.",
     body: (
       <>
         <p>
           The list is short because it holds only firms whose own websites state an office in this
           region and whose details we could read there. Other offices exist in these towns without
-          a working website, and we do not list a firm from someone else&apos;s description of it.
+          a working website, and we do not list a firm from someone else&rsquo;s description of it.
         </p>
         <p>
           A short list is less of a limit than it looks. A lawyer licensed in Costa Rica can act

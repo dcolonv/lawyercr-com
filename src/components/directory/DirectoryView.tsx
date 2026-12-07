@@ -104,6 +104,7 @@ export function DirectoryView({ all, results, filter, onChange, empty }: Props) 
       </p>
 
       <div className="mt-4 [--stamp-gap:var(--color-paper)]">
+        <h2 className="sr-only">Listed firms</h2>
         {results.length > 0 ? <FirmList firms={results} /> : empty}
       </div>
     </div>

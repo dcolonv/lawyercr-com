@@ -81,10 +81,10 @@ export default function OfficialListsPage() {
           <p>
             We looked for a list from ten governments whose citizens often live in or visit Costa
             Rica. Five publish one. We link to each list at its source and do not copy names from
-            it, because the lists change and the embassy&apos;s own page is the current version.
+            it, because the lists change and the embassy&rsquo;s own page is the current version.
           </p>
           <p>
-            A lawyer does not need to be on your embassy&apos;s list to act for you, and you do
+            A lawyer does not need to be on your embassy&rsquo;s list to act for you, and you do
             not need to be a citizen of a country to read its list. Whoever you find, on a list or
             anywhere else, <Link href="/verify-a-lawyer">check their license yourself</Link>.
           </p>
@@ -104,7 +104,7 @@ export default function OfficialListsPage() {
           <h2>How to use an embassy list</h2>
           <ul>
             <li>
-              <strong>Read the embassy&apos;s own note first.</strong> Every list says the
+              <strong>Read the embassy&rsquo;s own note first.</strong> Every list says the
               information comes from the lawyers themselves and that the embassy does not vouch
               for it.
             </li>
@@ -125,16 +125,16 @@ export default function OfficialListsPage() {
           </ul>
           <h2>Embassy lists and this directory</h2>
           <p>
-            In <Link href="/lawyers">the directory</Link>, the line &quot;Also listed in&quot;
-            appears on {listedHere} firms. We add it only when the firm&apos;s own web address
+            In <Link href="/lawyers">the directory</Link>, the line &ldquo;Also listed in&rdquo;
+            appears on {listedHere} firms. We add it only when the firm&rsquo;s own web address
             appears in the current U.S. or German embassy list, the two lists we compared the
             directory against. It is a fact about the list, not a rating.
           </p>
           <p>
             The pages above were read on {formatDate(officialListsCheckedOn, "long")}. Embassies
             move and replace these documents often. If a link no longer works,{" "}
-            <Link href="/contact">tell us</Link> and search the embassy&apos;s site for
-            &quot;lawyers&quot; or &quot;legal assistance&quot;.
+            <Link href="/contact">tell us</Link> and search the embassy&rsquo;s site for
+            &ldquo;lawyers&rdquo; or &ldquo;legal assistance&rdquo;.
           </p>
           <NotLegalAdvice />
         </div>

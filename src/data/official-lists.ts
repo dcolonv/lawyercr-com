@@ -1,7 +1,7 @@
 /**
  * Lists of lawyers in Costa Rica published by embassies, and what each
  * embassy says about its list. Read at the addresses below on `checkedOn`.
- * No lawyer's name is copied from any list: we link to the list itself.
+ * No lawyer’s name is copied from any list: we link to the list itself.
  */
 export const officialListsCheckedOn = "2026-12-07";
 
@@ -22,7 +22,7 @@ export const officialLists: OfficialList[] = [
     country: "United States",
     publisher: "U.S. Embassy in San José, Consular Section",
     status: "list",
-    what: "A 15-page PDF in English, marked \"Last updated 2026\", with 32 entries. Each entry gives languages, areas of practice and the part of the country covered. Every entry lists Spanish and English.",
+    what: "A 15-page PDF in English, marked “Last updated 2026”, with 32 entries. Each entry gives languages, areas of practice and the part of the country covered. Every entry lists Spanish and English.",
     caveat:
       "The Embassy says inclusion is in no way an endorsement, that the details are supplied by the lawyers themselves, and that repeated, well-founded complaints can get a lawyer removed. It advises asking for a written fee estimate before hiring.",
     links: [
@@ -70,7 +70,7 @@ export const officialLists: OfficialList[] = [
       "The Embassy says the lists are for information only and do not make it responsible for the quality of the service or the fees.",
     links: [
       {
-        label: "Avocats, notaires et médecins connus de l'ambassade",
+        label: "Avocats, notaires et médecins connus de l’ambassade",
         url: "https://cr.diplomatie.gouv.fr/fr/presence-francaise/liste-des-avocatsnotaires-et-medecins-connus-de-lambassade",
       },
     ],
@@ -81,7 +81,7 @@ export const officialLists: OfficialList[] = [
     status: "list",
     what: "A web page in Italian with four reference lawyers and no date. To be included a lawyer must know Italian, be licensed and enrolled in Costa Rica, and know Italian law or have ties to Italian firms.",
     caveat:
-      "The Embassy says it does not answer for the lawyers' service or fees and that inclusion is not a recommendation.",
+      "The Embassy says it does not answer for the lawyers’ service or fees and that inclusion is not a recommendation.",
     links: [
       {
         label: "Lista dei legali di riferimento",
@@ -93,7 +93,7 @@ export const officialLists: OfficialList[] = [
     country: "Spain",
     publisher: "Spanish Embassy in San José",
     status: "on-request",
-    what: "We found no list on the embassy's website. Its page for detained Spaniards says the consular officer hands over a list of private lawyers practicing in the country, for information only.",
+    what: "We found no list on the embassy’s website. Its page for detained Spaniards says the consular officer hands over a list of private lawyers practicing in the country, for information only.",
     links: [
       {
         label: "Consular help for detainees",
@@ -117,7 +117,7 @@ export const officialLists: OfficialList[] = [
     country: "Canada",
     publisher: "Embassy of Canada to Costa Rica",
     status: "none",
-    what: "We found no list. The embassy's services page says consular officials do not give legal advice. Canada's travel advice for Costa Rica tells property buyers to seek legal advice in both countries and to avoid hiring a lawyer recommended by the seller.",
+    what: "We found no list. The embassy’s services page says consular officials do not give legal advice. Canada’s travel advice for Costa Rica tells property buyers to seek legal advice in both countries and to avoid hiring a lawyer recommended by the seller.",
     links: [
       { label: "Travel advice for Costa Rica", url: "https://travel.gc.ca/destinations/costa-rica" },
     ],
@@ -126,7 +126,7 @@ export const officialLists: OfficialList[] = [
     country: "Netherlands",
     publisher: "Government of the Netherlands",
     status: "none",
-    what: "We found no list. The government's page for Dutch citizens arrested abroad tells them to find a local lawyer themselves.",
+    what: "We found no list. The government’s page for Dutch citizens arrested abroad tells them to find a local lawyer themselves.",
     links: [
       {
         label: "Arrested abroad",

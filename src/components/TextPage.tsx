@@ -5,7 +5,7 @@ import { formatDate } from "@/lib/format";
 import { breadcrumbs, graph } from "@/lib/structured-data";
 import { siteConfig } from "@/site.config";
 
-/** The site's contact address as a mail link. */
+/** The site’s contact address as a mail link. */
 export function Mail({ subject }: { subject?: string }) {
   const query = subject ? `?subject=${encodeURIComponent(subject)}` : "";
   return <a href={`mailto:${siteConfig.contactEmail}${query}`}>{siteConfig.contactEmail}</a>;

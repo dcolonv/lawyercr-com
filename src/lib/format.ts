@@ -1,18 +1,16 @@
 /** Formatting helpers. Pure functions, no React, no clock. */
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const MONTHS_LONG = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
+const dateFormats = {
+  short: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
+  long: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+};
 
-/** "2026-12-07" -> "7 Dec 2026". Parsed by hand so no timezone can shift the day. */
+/** "2026-12-07" -> "7 Dec 2026". Read and printed in UTC, so no timezone can shift the day. */
 export function formatDate(iso: string, style: "short" | "long" = "short"): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!match) return iso;
-  const [, year, month, day] = match;
-  const names = style === "long" ? MONTHS_LONG : MONTHS;
-  return `${Number(day)} ${names[Number(month) - 1]} ${year}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return dateFormats[style].format(date);
 }
 
 /** "a", "a and b", "a, b and c". */

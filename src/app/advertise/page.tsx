@@ -39,7 +39,7 @@ export default function AdvertisePage() {
       <h2>What a sponsored listing is</h2>
       <ul>
         <li>
-          Your firm&apos;s entry appears first on <Link href="/lawyers">the directory</Link> and on
+          Your firm&rsquo;s entry appears first on <Link href="/lawyers">the directory</Link> and on
           the practice-area and region pages it matches, above the alphabetical list.
         </li>
         <li>
@@ -68,7 +68,7 @@ export default function AdvertisePage() {
         </li>
       </ul>
       <p>
-        These limits follow the rules your profession works under. The bar&apos;s{" "}
+        These limits follow the rules your profession works under. The bar&rsquo;s{" "}
         <a href={sources.ethicsCode} target="_blank" rel="noopener">
           code of duties
         </a>{" "}
@@ -91,8 +91,8 @@ export default function AdvertisePage() {
 
       <h2>How to ask</h2>
       <p>
-        Write to <Mail subject="Sponsored listing" /> from an address at your firm&apos;s domain,
-        with the firm&apos;s name and the pages you are interested in. We will reply with the
+        Write to <Mail subject="Sponsored listing" /> from an address at your firm&rsquo;s domain,
+        with the firm&rsquo;s name and the pages you are interested in. We will reply with the
         current rate and the dates available.
       </p>
       <p>

@@ -33,7 +33,7 @@ export default function AboutPage() {
           read it.
         </li>
         <li>
-          <Link href="/verify-a-lawyer">Check a lawyer&apos;s or notary&apos;s license</Link>{" "}
+          <Link href="/verify-a-lawyer">Check a lawyer&rsquo;s or notary&rsquo;s license</Link>{" "}
           yourself, in the two official registers, with the Spanish screens explained.
         </li>
         <li>
@@ -68,7 +68,7 @@ export default function AboutPage() {
         </li>
         <li>
           <strong>Not a referral service.</strong> We do not pass your details to firms and we take
-          no share of anyone&apos;s fees.
+          no share of anyone&rsquo;s fees.
         </li>
         <li>
           <strong>Not official.</strong> The site is not affiliated with any firm listed, with the
@@ -79,13 +79,13 @@ export default function AboutPage() {
 
       <h2>How it is made</h2>
       <p>
-        The firm entries were collected in December 2026 by reading each firm&apos;s own website.
+        The firm entries were collected in December 2026 by reading each firm&rsquo;s own website.
         The pages we read are linked under each entry. We have not visited the firms, spoken to
         them or hired them.
       </p>
       <p>
         The guides and the calculator were researched and written with the help of AI, and checked
-        against the sources they cite: statutes and decrees in the State&apos;s legal database,
+        against the sources they cite: statutes and decrees in the State&rsquo;s legal database,
         the pages of the bar association and the notary regulator, and embassy pages. Where we
         could not confirm something, the page says so instead of guessing.
       </p>
@@ -99,7 +99,7 @@ export default function AboutPage() {
       <h2>Who is behind it</h2>
       <p>
         {siteConfig.name} is an independent publication. It is not owned by a law firm and has no
-        business relationship with any firm it lists. The site&apos;s editor answers for what is
+        business relationship with any firm it lists. The site&rsquo;s editor answers for what is
         published here and can be reached at <Mail />.
       </p>
       <p>

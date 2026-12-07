@@ -7,7 +7,7 @@ const groups: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Find and check",
     links: [
       { href: "/lawyers", label: "All listed law firms" },
-      { href: "/verify-a-lawyer", label: "Verify a lawyer's license" },
+      { href: "/verify-a-lawyer", label: "Verify a lawyer’s license" },
       { href: "/notary-fee-calculator", label: "Notary fee calculator" },
       { href: "/official-lists", label: "Embassy lawyer lists" },
       { href: "/guides", label: "Guides" },

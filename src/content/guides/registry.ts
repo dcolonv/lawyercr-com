@@ -1,5 +1,5 @@
 /**
- * Every guide's metadata. The body of each guide is the MDX file with the
+ * Every guide’s metadata. The body of each guide is the MDX file with the
  * same slug in this folder. A guide exists on the site once it has an entry
  * here, an MDX file, and its slug in src/data/route-slugs.json (the test in
  * src/lib/route-slugs.test.ts fails if they disagree).
@@ -10,7 +10,7 @@ export type GuideCategory = "hiring" | "property" | "residency" | "business" | "
 
 export type GuideMeta = {
   slug: string;
-  /** The page's h1 and title tag. */
+  /** The page’s h1 and title tag. */
   title: string;
   /** A few words for the breadcrumb. */
   short: string;
@@ -44,7 +44,7 @@ export const guides: GuideMeta[] = [
     title: "How to choose a lawyer in Costa Rica",
     short: "Choosing a lawyer",
     description: "A step-by-step way to pick a lawyer in Costa Rica: build a shortlist, verify the license, ask about fees and conflicts in writing, and know when to walk away.",
-    answer: "Decide exactly what you need done, shortlist three firms from sources that do not depend on each other, verify each lawyer's license, and compare their written answers on who does the work and what it costs.",
+    answer: "Decide exactly what you need done, shortlist three firms from sources that do not depend on each other, verify each lawyer’s license, and compare their written answers on who does the work and what it costs.",
     category: "hiring",
     published: "2026-12-07",
     updated: "2026-12-07",
@@ -91,7 +91,7 @@ export const guides: GuideMeta[] = [
     title: "How to complain about a lawyer in Costa Rica",
     short: "Complaints",
     description: "Where to complain about a lawyer or a notary in Costa Rica, what to include, the two-year time limits, and what the bar and the notarial courts can order.",
-    answer: "Complaints about a lawyer go to the Fiscalía of the Colegio de Abogados y Abogadas, in Spanish, within two years of learning of the problem. Complaints about a notary's work go to the notarial courts or the Dirección Nacional de Notariado, within two years of the act.",
+    answer: "Complaints about a lawyer go to the Fiscalía of the Colegio de Abogados y Abogadas, in Spanish, within two years of learning of the problem. Complaints about a notary’s work go to the notarial courts or the Dirección Nacional de Notariado, within two years of the act.",
     category: "hiring",
     published: "2026-12-07",
     updated: "2026-12-07",
@@ -136,9 +136,9 @@ export const guides: GuideMeta[] = [
   },
   {
     slug: "company-formation-costa-rica-lawyer",
-    title: "Forming a company in Costa Rica: the lawyer's role",
+    title: "Forming a company in Costa Rica: the lawyer’s role",
     short: "Forming a company",
-    description: "A Costa Rican company is formed by a notary's deed. S.A. versus S.R.L., the end of the resident agent rule, and the yearly tax and filings owners must keep up.",
+    description: "A Costa Rican company is formed by a notary’s deed. S.A. versus S.R.L., the end of the resident agent rule, and the yearly tax and filings owners must keep up.",
     answer: "A company is formed by a public deed before a notary, published and registered, so a notary is required and the legal minimum fee is ₡181,500. A resident agent is no longer required. The yearly tax and filings matter more than the formation.",
     category: "business",
     published: "2026-12-07",

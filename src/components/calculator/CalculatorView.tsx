@@ -23,7 +23,8 @@ function Money({ colones, rate }: { colones: number; rate: number | null }) {
   return (
     <>
       {formatColones(colones)}
-      {rate ? <span className="text-muted"> ({formatDollars(colones / rate)})</span> : null}
+      {/* On a phone the dollar figure goes on its own line, so the column stays in view. */}
+      {rate ? <span className="block text-muted sm:inline"> ({formatDollars(colones / rate)})</span> : null}
     </>
   );
 }
@@ -48,7 +49,7 @@ function Result({ input, outcome }: { input: CalculatorInput; outcome: Calculato
         {formatColones(payable)}
       </p>
       {rate ? (
-        <p className="num mt-1 text-[1.25rem] text-muted">
+        <p className="num mt-1 whitespace-normal text-[1.25rem] text-muted">
           about {formatDollars(payable / rate)} at ₡{rate} per dollar
         </p>
       ) : null}
@@ -141,7 +142,8 @@ function TransferTable({ value, fee, rate }: { value: number; fee: number; rate:
   const all = charges.total + fee;
   return (
     <div className="mt-8">
-      <h3>If the deed transfers a property</h3>
+      {/* An h2 in the outline (the result has no heading above it), set at h3 size. */}
+      <h2 className="text-[1.375rem] leading-[1.2]">If the deed transfers a property</h2>
       <p className="mt-2 text-[1.0625rem] leading-[1.5]">
         A sale also pays these taxes, registry fee and stamps, worked out on the same value. By
         law they are owed in equal parts by buyer and seller unless the contract says otherwise.
@@ -203,7 +205,7 @@ function TransferTable({ value, fee, rate }: { value: number; fee: number; rate:
 }
 
 /**
- * The calculator's form and result. Shared by the server-rendered fallback
+ * The calculator’s form and result. Shared by the server-rendered fallback
  * (the default example, worked out by the same function) and the client
  * component that recalculates as you type.
  */

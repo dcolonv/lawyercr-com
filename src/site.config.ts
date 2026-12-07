@@ -14,7 +14,7 @@ export const siteConfig = {
   locale: "en_US",
   tagline: "Find a lawyer in Costa Rica. Check them before you hire.",
   description:
-    "An independent directory of law firms in Costa Rica for foreigners, with every listing checked against the firm's own website, a guide to verifying a lawyer's license, and a notary fee calculator.",
+    "An independent directory of law firms in Costa Rica for foreigners, with a guide to checking a lawyer’s license and a calculator for notary fees and closing costs.",
   /** Mailbox for corrections, removals and advertising. Create it or change it. */
   contactEmail: "hello@lawyercr.com",
   /** Leave empty to describe the site as an independent publication. */

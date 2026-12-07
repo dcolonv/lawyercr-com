@@ -20,7 +20,7 @@ export type SitePage = {
   title: string;
   /** One line on what a reader gets from it. */
   summary: string;
-  /** ISO date the page's facts were last checked or its text last changed. */
+  /** ISO date the page’s facts were last checked or its text last changed. */
   lastModified: string;
   section: "tools" | "directory" | "guides" | "site";
 };
@@ -38,7 +38,7 @@ export function sitePages(): SitePage[] {
     {
       path: "/lawyers",
       title: "Directory of law firms in Costa Rica",
-      summary: `${firms.length} law firms with offices in Costa Rica, filterable by legal matter, region and language. Each entry states only what the firm's own website says, with the date it was read.`,
+      summary: `${firms.length} law firms with offices in Costa Rica, filterable by legal matter, region and language. Each entry states only what the firm’s own website says, with the date it was read.`,
       lastModified: directoryDate,
       section: "tools",
     },
@@ -46,7 +46,7 @@ export function sitePages(): SitePage[] {
       path: "/verify-a-lawyer",
       title: "How to verify a lawyer or notary in Costa Rica",
       summary:
-        "Step by step through the bar association's member lookup and the notary regulator's register, with the Spanish screen labels explained.",
+        "Step by step through the bar association’s member lookup and the notary regulator’s register, with the Spanish screen labels explained.",
       lastModified: VERIFY_PAGE_UPDATED,
       section: "tools",
     },
@@ -136,7 +136,7 @@ export function sitePages(): SitePage[] {
   const home: SitePage = {
     path: "/",
     title: "LawyerCR",
-    summary: "Find a law firm in Costa Rica by legal matter, region and language, and check a lawyer's license before you hire.",
+    summary: "Find a law firm in Costa Rica by legal matter, region and language, and check a lawyer’s license before you hire.",
     lastModified: latestDate(all.map((page) => page.lastModified)),
     section: "tools",
   };

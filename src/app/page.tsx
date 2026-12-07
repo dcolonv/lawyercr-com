@@ -97,7 +97,7 @@ export default function HomePage() {
           <div className="mt-12 flex max-w-text flex-wrap items-center gap-x-5 gap-y-3">
             <CheckedStamp date={checked} />
             <p className="label min-w-[16rem] flex-1">
-              Every listing is read on the firm&apos;s own website and dated. No ratings, no paid
+              Every listing is read on the firm&rsquo;s own website and dated. No ratings, no paid
               rankings, and a listing is not a recommendation.
             </p>
           </div>
@@ -124,11 +124,11 @@ export default function HomePage() {
             {[
               {
                 term: "Is this person a lawyer?",
-                body: "Search the bar association's member lookup by name, bar number or ID number. It also has a list of suspended members.",
+                body: "Search the bar association’s member lookup by name, bar number or ID number. It also has a list of suspended members.",
               },
               {
                 term: "Can they act as a notary?",
-                body: "Search the notary regulator's register. A notary who may sign deeds today is shown as HABILITADO.",
+                body: "Search the notary regulator’s register. A notary who may sign deeds today is shown as HABILITADO.",
               },
               {
                 term: "Is the fee quote plausible?",
@@ -148,7 +148,7 @@ export default function HomePage() {
 
       <Container className="grid gap-x-16 gap-y-8 py-14 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          <SectionHeading id="fees">Know the notary&apos;s fee before the quote arrives</SectionHeading>
+          <SectionHeading id="fees">Know the notary&rsquo;s fee before the quote arrives</SectionHeading>
           <p className="mt-4 max-w-text">
             A notary in Costa Rica may not charge less than a scale set by law: 2% of the value at
             the bottom, falling to 1% above ₡33 million. A property purchase also pays a 1.5%
@@ -235,7 +235,8 @@ export default function HomePage() {
               work they do, and every entry shows the date we last read those pages.
             </p>
             <p>
-              <Link href="/how-we-work">How we choose and check firms</Link>, and{" "}
+              <Link href="/about">About {siteConfig.name}</Link>,{" "}
+              <Link href="/how-we-work">how we choose and check firms</Link>, and{" "}
               <Link href="/disclosure">how the site earns money</Link>. Lawyers:{" "}
               <Link href="/contact">correct, add or remove a listing</Link>.
             </p>

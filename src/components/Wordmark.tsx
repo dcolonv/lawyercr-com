@@ -2,6 +2,7 @@
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span
+      translate="no"
       className={`inline-flex items-center gap-1.5 font-display text-[1.5rem] font-extrabold leading-none tracking-tight text-ink [font-stretch:82%] ${className}`}
     >
       <span>Lawyer</span>

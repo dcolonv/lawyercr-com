@@ -28,7 +28,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 /**
- * One firm as a register entry: labelled facts, each read on the firm's own
+ * One firm as a register entry: labelled facts, each read on the firm’s own
  * site. No "use client": rendered on the server for static lists and inside
  * the client-side filter alike.
  */

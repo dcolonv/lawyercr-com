@@ -1,7 +1,7 @@
 /**
  * Official sources the site cites more than once, so a changed address is
  * fixed in one place. All are in Spanish unless noted. SINALEVI is the
- * State's legal database (Sistema Nacional de Legislación Vigente); its
+ * State’s legal database (Sistema Nacional de Legislación Vigente); its
  * pages show the consolidated text in force.
  */
 const sinalevi = (norm: number, version: number) =>

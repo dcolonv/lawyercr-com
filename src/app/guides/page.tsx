@@ -16,7 +16,7 @@ const trail = [
 export const metadata = pageMetadata({
   title: "Guides to hiring a lawyer in Costa Rica",
   description:
-    "Plain guides for foreigners: what lawyers and notaries do in Costa Rica, what the law lets them charge, and where a lawyer is needed for property, residency and companies.",
+    "Plain guides for foreigners: what lawyers and notaries do in Costa Rica, what the law lets them charge, and when you need one for property, residency or a company.",
   path,
 });
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
-/** Page-width container with the site's side padding. */
+/** Page-width container with the site’s side padding. */
 export function Container({
   children,
   className = "",

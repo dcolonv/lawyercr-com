@@ -1,13 +1,13 @@
 import type { Firm } from "./firm-types";
 
 /**
- * The listed firms, in id order. Every fact was read on the firm's own website
+ * The listed firms, in id order. Every fact was read on the firm’s own website
  * (the `sources` pages) on `lastVerified`. `listedIn` is set only when the
- * firm's own web address appears in that embassy's published list.
+ * firm’s own web address appears in that embassy’s published list.
  *
  * To add a firm: read docs in CLAUDE.md ("Adding a firm"), then add an entry
  * here. To correct or remove one, edit or delete its entry. Tests in
- * src/lib/firms.test.ts check every entry's shape.
+ * src/lib/firms.test.ts check every entry’s shape.
  */
 export const firms: Firm[] = [
   {

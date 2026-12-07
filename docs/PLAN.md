@@ -62,14 +62,14 @@ Research inputs (outside the repository, in the session scratchpad while the run
 - [x] Commit: trust pages and search plumbing
 
 ## M6 · Verify
-- [ ] `lint`, tests, `build` pass; route table has no unintended dynamic pages
-- [ ] `site_check.py` against the local production server: no errors, warnings resolved or explained
-- [ ] Lighthouse `seo` and `agentic-browsing` run on home, directory, a practice page and a guide; `seo-audit` worked through; defects fixed, not-measured items moved to LAUNCH.md
-- [ ] AI crawlers get status 200 and the main content in the HTML; `/llms.txt` answers and lists real pages
-- [ ] Interface code reviewed with `web-design-guidelines`; findings fixed
-- [ ] Site opened with `agent-browser`: directory filtered and calculator used with real input, desktop and phone sizes, screenshots reviewed, no console errors
-- [ ] README rewritten for this project
-- [ ] Commit and push: ready to deploy
+- [x] `lint`, tests, `build` pass; route table has no unintended dynamic pages
+- [x] `site_check.py` against the local production server: no errors, warnings resolved or explained
+- [x] Lighthouse `seo` and `agentic-browsing` run on home, directory, a practice page and a guide; `seo-audit` worked through; defects fixed, not-measured items moved to LAUNCH.md
+- [x] AI crawlers get status 200 and the main content in the HTML; `/llms.txt` answers and lists real pages
+- [x] Interface code reviewed with `web-design-guidelines`; findings fixed
+- [x] Site opened with `agent-browser`: directory filtered and calculator used with real input, desktop and phone sizes, screenshots reviewed, no console errors
+- [x] README rewritten for this project
+- [x] Commit and push: ready to deploy
 
 ## M7 · Publish
 - [ ] Vercel project created and linked; repository connected
