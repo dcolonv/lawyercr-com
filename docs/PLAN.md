@@ -31,20 +31,20 @@ Research inputs (outside the repository, in the session scratchpad while the run
 - [x] Commit: directory and calculator work
 
 ## M3 · Content
-- [ ] Guide loading, guide template, `/guides` hub
-- [ ] `/verify-a-lawyer`
-- [ ] `/official-lists`
-- [ ] Guide: Lawyer or notary in Costa Rica: who does what
-- [ ] Guide: How lawyer fees work in Costa Rica
-- [ ] Guide: Do you need a lawyer to buy property in Costa Rica?
-- [ ] Guide: Do you need a lawyer for Costa Rica residency?
-- [ ] Guide: Setting up a company in Costa Rica: where a lawyer comes in
-- [ ] Guide: Power of attorney in Costa Rica
-- [ ] Guide: Apostilles and official translations for Costa Rica
-- [ ] Guide: How to choose a lawyer in Costa Rica
-- [ ] Guide: How to complain about a lawyer or notary in Costa Rica
-- [ ] Internal links between guides, the directory and the tools
-- [ ] Commit: launch content
+- [x] Guide loading, guide template, `/guides` hub
+- [x] `/verify-a-lawyer`
+- [x] `/official-lists`
+- [x] Guide: Lawyer or notary in Costa Rica: who does what
+- [x] Guide: How lawyer fees work in Costa Rica
+- [x] Guide: Do you need a lawyer to buy property in Costa Rica?
+- [x] Guide: Do you need a lawyer for Costa Rica residency?
+- [x] Guide: Setting up a company in Costa Rica: where a lawyer comes in
+- [x] Guide: Power of attorney in Costa Rica
+- [x] Guide: Apostilles and official translations for Costa Rica
+- [x] Guide: How to choose a lawyer in Costa Rica
+- [x] Guide: How to complain about a lawyer or notary in Costa Rica
+- [x] Internal links between guides, the directory and the tools
+- [x] Commit: launch content
 
 ## M4 · Monetization plumbing
 - [ ] Affiliate registry and `AffiliateLink`; disclosure component on pages with links

@@ -21,6 +21,8 @@ A directory of Costa Rican law firms for foreigners, a notary fee and closing co
 | Practice areas, regions, language names | `src/data/taxonomy.ts` |
 | Text of each practice-area and region page | `src/content/list-pages.tsx` |
 | Guides: metadata / body | `src/content/guides/registry.ts` / `src/content/guides/<slug>.mdx` |
+| Official source addresses cited on more than one page | `src/data/sources.ts` |
+| Embassy lists of lawyers | `src/data/official-lists.ts` |
 | Slugs the router accepts under `/lawyers/` and `/guides/` | `src/data/route-slugs.json` |
 | Notary fee scale and calculation | `src/lib/notary-fee.ts` |
 | Transfer tax, registry fee and stamps | `src/lib/transfer-costs.ts` |
@@ -45,7 +47,7 @@ To recheck a firm, reread its `sources`, fix what changed and update `lastVerifi
 
 1. Add its metadata to `src/content/guides/registry.ts` and its slug to `src/data/route-slugs.json` (same order).
 2. Write `src/content/guides/<slug>.mdx`. Start with the answer. Link every legal fact to its source. No em dashes, no filler.
-3. Commercial links go through `<AffiliateLink id="...">` with `<Disclosure />` above the first one.
+3. Commercial links go through `<AffiliateLink id="...">`. List the ids in the guide's `affiliates` field: the template then prints the disclosure above the text, and `guides.test.ts` fails if the two disagree.
 4. `pnpm test && pnpm build`.
 
 ## Framework notes (Next.js 16, Cache Components on)
@@ -54,7 +56,7 @@ To recheck a firm, reread its `sources`, fix what changed and update `lastVerifi
 - Pages are static. Do not read the clock, cookies or headers in a server component. A client component that calls `useSearchParams` sits inside `<Suspense>` with a fallback that is real content (see `/lawyers` and the calculator).
 - `params` and `searchParams` are promises.
 - Unknown slugs under `/lawyers/` and `/guides/` are rewritten to `/not-found-page` in `next.config.ts`, which answers 404. Never rewrite to `/_not-found`.
-- `next.config.ts` cannot import the data files; it reads `src/data/route-slugs.json`.
+- `next.config.ts` cannot import the data files; it reads `src/data/route-slugs.json`. The dev server reads it once at start, so after adding a slug, save `next.config.ts` (or restart) before opening the new page.
 - Every page sets its metadata through `pageMetadata()` so the canonical and share image are always present. There is no canonical in the root layout.
 - Design: `globals.css` holds the tokens. Headings and labels are Archivo set narrow, body is Literata, the only accent is the violet stamp color. No monospace, no card grids, no arrows on links.
 
