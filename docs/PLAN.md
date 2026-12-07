@@ -1,0 +1,84 @@
+# LawyerCR: execution plan
+
+Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a commit, and a push. Tick items as they are finished; this file is how an interrupted run knows where to pick up.
+
+Research inputs (outside the repository, in the session scratchpad while the run is live): verified firm entries in three JSON files, and three fact sheets with sources for the guides. Everything used from them ends up in `src/data/` and in the guides with its source link.
+
+## M0 · Scaffold
+- [ ] Scaffold with `npx create-next-app@latest` into the repository; untouched scaffold builds
+- [ ] Install the companion skills (`install_skills.py`); `skills-lock.json` present
+- [ ] Read the bundled framework docs listed in the build guide, then the React companion skills
+- [ ] `agent-browser` CLI available; `next dev` running and `next-dev-loop` preflight passes
+- [ ] `src/site.config.ts` with name, `https://lawyercr.com`, language, nav, empty monetization IDs
+- [ ] Remove scaffold leftovers; `CLAUDE.md` with project conventions
+- [ ] Commit: scaffold
+
+## M1 · Identity and layout
+- [ ] Theme tokens (paper, ink, forest, seal; Fraunces, Public Sans, IBM Plex Mono) in `globals.css`
+- [ ] Header with wordmark and nav, footer with the not-a-law-firm line, page container, article layout
+- [ ] Favicon, app icon, Open Graph image
+- [ ] Commit: layout and identity
+
+## M2 · Core features
+- [ ] `src/data/taxonomy.ts` (practice areas, regions, languages) and `src/data/firms.ts` from the verified research files, spot-checked against the firms' sites
+- [ ] `src/lib/directory.ts` (filter, order, counts) with tests; data integrity test
+- [ ] `/lawyers` with client filters, URL state and the full list as the server-rendered fallback
+- [ ] `/lawyers/[slug]` practice and region pages with their own explanations
+- [ ] `src/lib/notary-fee.ts` with tests covering every worked example and edge case in the spec
+- [ ] `/notary-fee-calculator` UI, explanation, worked examples and questions
+- [ ] Home page: matter and region entry points, licence check and calculator
+- [ ] Verified in the running app with `next-dev-loop`, and by hand against a worked example
+- [ ] Commit: directory and calculator work
+
+## M3 · Content
+- [ ] Guide loading, guide template, `/guides` hub
+- [ ] `/verify-a-lawyer`
+- [ ] `/official-lists`
+- [ ] Guide: Lawyer or notary in Costa Rica: who does what
+- [ ] Guide: How lawyer fees work in Costa Rica
+- [ ] Guide: Do you need a lawyer to buy property in Costa Rica?
+- [ ] Guide: Do you need a lawyer for Costa Rica residency?
+- [ ] Guide: Setting up a company in Costa Rica: where a lawyer comes in
+- [ ] Guide: Power of attorney in Costa Rica
+- [ ] Guide: Apostilles and official translations for Costa Rica
+- [ ] Guide: How to choose a lawyer in Costa Rica
+- [ ] Guide: How to complain about a lawyer or notary in Costa Rica
+- [ ] Internal links between guides, the directory and the tools
+- [ ] Commit: launch content
+
+## M4 · Monetization plumbing
+- [ ] Affiliate registry and `AffiliateLink`; disclosure component on pages with links
+- [ ] `AdSlot` in the agreed positions, rendering nothing while unconfigured; `ads.txt` route
+- [ ] Sponsored-listing support in the directory (label, `rel`, ordering), off for every firm
+- [ ] `/advertise`
+- [ ] Commit: monetization ready, switched off
+
+## M5 · Trust and search
+- [ ] About, How we work (listing criteria, corrections and removal, editorial policy), Contact, Privacy, Terms, Disclosure
+- [ ] `seo` and `seo-geo` companion skills read; per-page titles, descriptions, canonicals and share image; sitemap, robots, RSS, JSON-LD, `llms.txt`
+- [ ] Redirects from the four old URLs
+- [ ] Unknown addresses return 404, including unknown slugs under `/lawyers/` and `/guides/`
+- [ ] Analytics component
+- [ ] Commit: trust pages and search plumbing
+
+## M6 · Verify
+- [ ] `lint`, tests, `build` pass; route table has no unintended dynamic pages
+- [ ] `site_check.py` against the local production server: no errors, warnings resolved or explained
+- [ ] Lighthouse `seo` and `agentic-browsing` run on home, directory, a practice page and a guide; `seo-audit` worked through; defects fixed, not-measured items moved to LAUNCH.md
+- [ ] AI crawlers get status 200 and the main content in the HTML; `/llms.txt` answers and lists real pages
+- [ ] Interface code reviewed with `web-design-guidelines`; findings fixed
+- [ ] Site opened with `agent-browser`: directory filtered and calculator used with real input, desktop and phone sizes, screenshots reviewed, no console errors
+- [ ] README rewritten for this project
+- [ ] Commit and push: ready to deploy
+
+## M7 · Publish
+- [ ] Vercel project created and linked; repository connected
+- [ ] Production deployment succeeded
+- [ ] `site_check.py` against the production alias: no errors
+- [ ] Domain and `www` attached; DNS records obtained
+- [ ] Web Analytics enabled
+
+## M8 · Hand off
+- [ ] `docs/MONETIZATION.md`
+- [ ] `docs/LAUNCH.md` with live URL, DNS records, what to do next, content roadmap
+- [ ] Final commit pushed; Git-triggered deployment confirmed
