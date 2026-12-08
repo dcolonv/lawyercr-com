@@ -1,3 +1,10 @@
+"use client";
+
+// A client module on purpose, though nothing here keeps state. A server page
+// that renders <FirmList> then sends the firms as data and this file draws
+// them, in the HTML and again in the browser. Without the boundary the page
+// carried every drawn entry twice (once as HTML, once in the payload React
+// starts from), which made the directory about twice as heavy.
 import { memo } from "react";
 import type { Firm } from "@/data/firm-types";
 import { languageNames, practiceAreaById } from "@/data/taxonomy";
@@ -26,10 +33,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 /**
  * One firm as a register entry: labelled facts, each read on the firm’s own
- * site. No "use client": rendered on the server for static lists and inside
- * the client-side filter alike. Memoized: while a name is typed into the
- * filter the list is redrawn on every key, and an entry that stays in it has
- * nothing to redo.
+ * site. Used by the static lists and by the filter alike. Memoized: while a
+ * name is typed into the filter the list is redrawn on every key, and an
+ * entry that stays in it has nothing to redo.
  */
 export const FirmEntry = memo(function FirmEntry({ firm, scope }: { firm: Firm; scope: string }) {
   const sponsored = isSponsored(firm);

@@ -49,8 +49,8 @@ function Breakable({ text }: { text: string }) {
 /**
  * The Contact button on a listing and the menu it opens. The menu is a
  * popover, so it opens, closes on Escape or a tap outside, and reports its
- * state to assistive technology with no script: this renders on the server
- * for the static lists and inside the client-side filter alike. Where it is
+ * state to assistive technology with no script of ours: it keeps no state,
+ * so the button works in the HTML before anything loads. Where it is
  * drawn (a sheet on a phone, a menu under the button on a wide screen) is in
  * `globals.css` under `.contact-menu`.
  *

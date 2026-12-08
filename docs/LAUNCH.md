@@ -48,7 +48,7 @@ A directory of law firms in Costa Rica for foreigners, with the tools a foreigne
 ## 4. After DNS is live
 
 - [ ] Open https://lawyercr.com and https://www.lawyercr.com and confirm both work
-- [ ] Create the mailbox `hello@lawyercr.com` (see section 5)
+- [x] Create the mailbox `hello@lawyercr.com` (done, confirmed by the owner on 8 December 2026)
 - [ ] Add the site to Google Search Console (choose "Domain", verify with the DNS record it gives you) and submit `https://lawyercr.com/sitemap.xml`
 - [ ] Do the same in Bing Webmaster Tools; it can import from Search Console
 - [ ] Request indexing of the home page, `/lawyers` and `/notary-fee-calculator` once in Search Console; asking again does not speed it up
@@ -73,13 +73,13 @@ A directory of law firms in Costa Rica for foreigners, with the tools a foreigne
 
 **Needs you**
 
-- **Create `hello@lawyercr.com`.** The address is on the trust pages and is how a firm asks for a correction or removal. It does not exist yet. To use another address, change `contactEmail` in `src/site.config.ts`.
+- **`hello@lawyercr.com` exists** (set up by the owner, confirmed 8 December 2026). The address is on the trust pages and is how a firm asks for a correction or removal, so read it regularly. To use another address, change `contactEmail` in `src/site.config.ts`.
 - **No Costa Rican lawyer has reviewed the content,** and the site says so on `/about` and `/how-we-work`. The guides were researched and written with the help of AI from statutes, decrees and official pages, which are linked. Read them before promoting the site, ideally with a lawyer admitted in Costa Rica. Readers act on legal information.
 - **Privacy, Terms and Disclosure are starting points,** not reviewed by a lawyer. The terms name no governing law.
 - **The site calls itself an independent publication** and names no person or company, because no publisher was set. To name one, fill `publisherName` in `src/site.config.ts` and read `/about` again.
 - **Firms were not contacted.** Each is listed from its own public website. A firm may object; the published answer is removal on request, so act on those emails promptly.
 - **Contact details (added 8 December 2026).** Each listing has a Contact button with the phone, WhatsApp line, email and contact page the firm's own site gives for its office: 47 of 48 firms have at least one (43 phone, 16 WhatsApp, 39 email, 38 contact page). BLP has none because its site refuses automated readers and the test browser alike; it shows a plain Website button. Two values were left out because the firm's own page states them two ways: Aguilar Castillo Love's email (the link says info@, the text says inf@) and Kelso.Legal's phone (the text says 2665-0463, the link dials 2666-0463). No number was dialed and no message was sent, so a line that is published but out of service would not have been caught. A one-lawyer office's published address sometimes carries the lawyer's name; that is what the listing shows, and `/how-we-work` says so.
-- **Page weight of `/lawyers`.** The page holds the list twice (the HTML and the data the filter takes over with) and is 591,494 bytes uncompressed (about 55 KB compressed) with 48 firms, roughly 12 KB a firm. The checker warns above 600,000 bytes, so the next firm added will cross it. That is a warning, not a fault. When it shows, the next step is paging the list or a lighter first render, not trimming entries.
+- **Page weight of `/lawyers`.** 296,757 bytes uncompressed with 48 firms, about 6 KB a firm; the checker warns above 600,000. It was 591,605 until 8 December 2026, when the firm list became a client boundary (`FirmEntry.tsx`): the page used to carry every drawn entry twice, once as HTML and once in the data React starts from. The practice-area and region pages halved the same way. If the list ever approaches the limit again, the next step is paging it.
 
 **Not confirmed, and said so on the page**
 

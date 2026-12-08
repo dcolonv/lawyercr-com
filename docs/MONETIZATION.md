@@ -10,7 +10,7 @@ Costa Rican lawyers may not obtain clients through third parties (bar ethics cod
 
 ## Before switching anything on
 
-- [ ] Create the mailbox `hello@lawyercr.com`, or change `contactEmail` in `src/site.config.ts`. It is printed on the trust pages, and it is where firms will write to correct or remove a listing.
+- [x] Create the mailbox `hello@lawyercr.com`, or change `contactEmail` in `src/site.config.ts`. It is printed on the trust pages, and it is where firms will write to correct or remove a listing.
 - [ ] Read the Privacy, Terms and Disclosure pages and adjust them to your situation. They are sensible starting points, not legal advice. The terms name no governing law; add one if you want it.
 - [ ] Read the guides before promoting the site, ideally with a Costa Rican lawyer. The site says plainly that no lawyer has reviewed it; if one does, change that sentence on `/about` and `/how-we-work`.
 - The Vercel team is on the Pro plan, so commercial use is covered.
