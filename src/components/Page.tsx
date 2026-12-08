@@ -39,24 +39,37 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   );
 }
 
-/** The top of every inner page: optional breadcrumb, the h1, and a lead paragraph. */
+/**
+ * The top of every inner page: optional breadcrumb, the h1, and a lead paragraph.
+ * `corner` sits at the far end of the breadcrumb line, where a received stamp
+ * goes on a paper form; it takes no line of its own unless the two do not fit.
+ */
 export function PageHeader({
   title,
   lead,
   trail,
+  corner,
   children,
 }: {
   title: string;
   lead?: ReactNode;
   trail?: Crumb[];
+  corner?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <Container className="pb-8 pt-10 sm:pt-14">
-      {trail ? <Breadcrumbs trail={trail} /> : null}
+    <Container className="pb-8 pt-8 sm:pt-14">
+      {trail && corner ? (
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <Breadcrumbs trail={trail} />
+          <div className="pr-1">{corner}</div>
+        </div>
+      ) : trail ? (
+        <Breadcrumbs trail={trail} />
+      ) : null}
       <h1 className={`max-w-[20ch] ${trail ? "mt-4" : ""}`}>{title}</h1>
       {lead ? (
-        <p className="mt-5 max-w-text text-[1.3125rem] leading-[1.5] text-ink">{lead}</p>
+        <p className="mt-5 max-w-text text-pretty text-[1.3125rem] leading-[1.5] text-ink">{lead}</p>
       ) : null}
       {children}
     </Container>

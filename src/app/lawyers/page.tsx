@@ -30,15 +30,13 @@ export default function LawyersPage() {
   const all = sortFirms(firms);
   return (
     <>
+      {/* Kept short: on a phone everything above the list is a scroll before the first firm. */}
       <PageHeader
         title={title}
         trail={trail}
-        lead={`${firms.length} law firms and law offices, each read on its own website and stamped with the date we last checked it. Choose a legal matter, a region or a language to narrow the list.`}
-      >
-        <p className="mt-5">
-          <CheckedStamp date={latestDate(firms.map((firm) => firm.lastVerified))} />
-        </p>
-      </PageHeader>
+        corner={<CheckedStamp date={latestDate(firms.map((firm) => firm.lastVerified))} />}
+        lead={`${firms.length} law firms and law offices, each read on its own website and dated.`}
+      />
       <Container className="pb-6">
         {/* The filter reads the URL in the browser. Until it loads, and for
             anything that does not run scripts, the full list is the page. */}

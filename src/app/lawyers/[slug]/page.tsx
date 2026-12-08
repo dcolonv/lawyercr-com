@@ -61,10 +61,8 @@ export default async function ListPage({ params }: PageProps<"/lawyers/[slug]">)
   return (
     <>
       <PageHeader title={taxon.listTitle} trail={trail} lead={content.lead} />
+      {/* The list comes straight after the answer; the longer explanation follows it. */}
       <Container>
-        <div className="prose">{content.body}</div>
-      </Container>
-      <Container className="pt-12">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-2 border-ink pb-3">
           <h2>
             {list.length} {page.kind === "practice" ? "firms that list this work" : "firms with an office here"}
@@ -72,8 +70,7 @@ export default async function ListPage({ params }: PageProps<"/lawyers/[slug]">)
           <CheckedStamp date={checked} />
         </div>
         <p className="label mt-3">
-          In alphabetical order
-          {list.some((firm) => firm.sponsored) ? ", after any listing marked Sponsored" : ""}. A
+          A to Z{list.some((firm) => firm.sponsored) ? " after any marked Sponsored" : ""}. A
           listing is not a recommendation.{" "}
           <Link href={`/lawyers?${query}`}>
             Narrow this list by {page.kind === "practice" ? "region" : "legal matter"} or language
@@ -83,6 +80,15 @@ export default async function ListPage({ params }: PageProps<"/lawyers/[slug]">)
         <div className="mt-2">
           <FirmList firms={list} />
         </div>
+      </Container>
+      <Container className="pt-12">
+        <section aria-labelledby="before-you-hire">
+          <h2 id="before-you-hire" className="max-w-[24ch]">
+            Before you hire a lawyer{" "}
+            {"need" in taxon ? `for ${taxon.need}` : taxon.listTitle.replace(/^Lawyers /, "")}
+          </h2>
+          <div className="prose mt-5">{content.body}</div>
+        </section>
       </Container>
       <Container className="space-y-14 py-12">
         <section aria-labelledby="related">

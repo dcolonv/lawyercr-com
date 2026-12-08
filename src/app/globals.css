@@ -127,6 +127,59 @@
     background-size: 40px 14px;
   }
 
+  /*
+   * The header's list of sections. Below 40rem it is a popover the Menu button
+   * opens: a sheet across the page, under the header row. From 40rem up it is
+   * always shown, in the row. The first rule undoes the browser's popover box.
+   */
+  .site-menu {
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+    background: transparent;
+    border: 0;
+  }
+
+  .site-menu:popover-open {
+    position: absolute;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    padding: 0.25rem 1.25rem 0.5rem;
+    background: var(--color-paper);
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 2px solid var(--color-ink);
+    box-shadow: 0 14px 28px rgb(20 30 51 / 0.16);
+  }
+
+  @media (min-width: 40rem) {
+    .site-menu {
+      display: block;
+    }
+  }
+
+  .menu-button {
+    padding-inline: 1rem;
+  }
+
+  /* Filled while its menu is open, so the same button reads as the way to close it. */
+  header:has(.site-menu:popover-open) .menu-button {
+    color: var(--color-sheet);
+    background: var(--color-ink);
+  }
+
+  /* No popovers: the list is always shown, so there is nothing for the button to open. */
+  @supports not selector(:popover-open) {
+    .menu-button {
+      display: none;
+    }
+  }
+
   /* A rubber-stamp impression: the date an entry was last checked. */
   .stamp {
     display: inline-flex;

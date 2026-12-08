@@ -15,6 +15,7 @@ export type ListPageContent = {
   description: string;
   /** The answer under the h1. */
   lead: string;
+  /** Shown after the list of firms, so it must not say where on the page the firms are. */
   body: ReactNode;
   /** Shown under the list. */
   related: { href: string; label: string }[];
@@ -51,7 +52,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           a given price.
         </p>
         <p>
-          The firms below name real estate among their practice areas on their own websites. Before
+          The firms on this page name real estate among their practice areas on their own websites. Before
           you sign anything, <Link href="/verify-a-lawyer">check the lawyer&rsquo;s license</Link>{" "}
           and, if they will also act as notary, their notary registration.
         </p>
@@ -86,7 +87,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           apostilles are extra.
         </p>
         <p>
-          The firms below list immigration or residency among their services on their own
+          The firms on this page list immigration or residency among their services on their own
           websites. Ask for the fee in writing, ask what it leaves out, and{" "}
           <Link href="/verify-a-lawyer">check the license</Link> of the lawyer who will sign your
           filing.
@@ -120,7 +121,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           (article 57). Registry fees and the yearly tax on companies are separate.
         </p>
         <p>
-          The firms below list corporate, commercial or company work on their own websites. Some
+          The firms on this page list corporate, commercial or company work on their own websites. Some
           advise multinationals and some set up a single company for a house purchase, so read
           each firm&rsquo;s own description before you write to it.
         </p>
@@ -154,7 +155,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           administrative office is charged at half that scale, or at least ₡242,000 when no amount
           can be put on it (article 11).
         </p>
-        <p>The firms below list tax among their practice areas on their own websites.</p>
+        <p>The firms on this page list tax among their practice areas on their own websites.</p>
       </>
     ),
     related: [
@@ -185,7 +186,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           procedure called exequátur, starts at ₡302,500 (article 52).
         </p>
         <p>
-          The firms below list family law on their own websites. A few work only in this field;
+          The firms on this page list family law on their own websites. A few work only in this field;
           most offer it alongside other work. No firm we checked advertises international child
           abduction cases as a practice of its own, so ask about that experience directly if you
           need it.
@@ -222,7 +223,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           finally transfers each asset to an heir is charged separately.
         </p>
         <p>
-          The firms below list wills, estates, succession or probate on their own websites. Bring
+          The firms on this page list wills, estates, succession or probate on their own websites. Bring
           a list of what you own in Costa Rica and how each asset is held, in your name or in a
           company&rsquo;s, to the first meeting.
         </p>
@@ -258,7 +259,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           written contract is the proper way to fix the scope of the work and the fee. Ask for
           one.
         </p>
-        <p>The firms below list litigation, dispute resolution or arbitration on their own websites.</p>
+        <p>The firms on this page list litigation, dispute resolution or arbitration on their own websites.</p>
       </>
     ),
     related: [
@@ -275,7 +276,7 @@ export const listPageContent: Record<string, ListPageContent> = {
         <p>
           Criminal defense covers the investigation stage, the preliminary hearing and the trial,
           and also representing a victim who joins the case as a private accuser. Some of the
-          firms below defend individuals. Others focus on business and financial offenses, so
+          firms on this page defend individuals. Others focus on business and financial offenses, so
           read each firm&rsquo;s own description.
         </p>
         <p>
@@ -324,7 +325,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           to 25% of the compensation, with the same ₡121,000 floor. Advice outside court is billed
           by the hour, at no less than ₡90,750 an hour (article 7), or under a written agreement.
         </p>
-        <p>The firms below list labor or employment law on their own websites.</p>
+        <p>The firms on this page list labor or employment law on their own websites.</p>
       </>
     ),
     related: [
@@ -354,7 +355,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           fees come on top.
         </p>
         <p>
-          The firms below list intellectual property on their own websites. If all you need is one
+          The firms on this page list intellectual property on their own websites. If all you need is one
           trademark, ask for a fixed price that names the official fees separately and says what
           happens if the application is opposed.
         </p>
@@ -373,7 +374,7 @@ export const listPageContent: Record<string, ListPageContent> = {
       <>
         <p>
           The work covers loan agreements, mortgages and other guarantees, project finance, and
-          the regulation of banks and other financial companies. Most of the firms below are
+          the regulation of banks and other financial companies. Most of the firms on this page are
           business law firms whose clients are companies.
         </p>
         <p>
@@ -388,7 +389,7 @@ export const listPageContent: Record<string, ListPageContent> = {
         </p>
         <p>
           The <Link href="/notary-fee-calculator">calculator</Link> gives the notary&rsquo;s minimum
-          for a mortgage or its cancellation. The firms below list banking, finance or capital
+          for a mortgage or its cancellation. The firms on this page list banking, finance or capital
           markets on their own websites.
         </p>
       </>
@@ -422,7 +423,7 @@ export const listPageContent: Record<string, ListPageContent> = {
           the fee before doing the work (article 61).
         </p>
         <p>
-          The firms below say on their own websites that they offer notary services. Not every
+          The firms on this page say on their own websites that they offer notary services. Not every
           lawyer in a firm is a notary, so{" "}
           <Link href="/verify-a-lawyer">check the notary&rsquo;s registration</Link> by name before
           you sign.

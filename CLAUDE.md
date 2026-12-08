@@ -68,6 +68,8 @@ Add its folder under `src/app`, set its metadata with `pageMetadata()`, and add 
 - Design: `globals.css` holds the tokens. Headings and labels are Archivo set narrow, body is Literata, the only accent is the violet stamp color. No monospace, no card grids, no arrows on links.
 - The hero's selects (`.blank`) are set larger than body text. A browser draws a select's opened list at the select's own font size, so the list is sized separately in `globals.css` (`base-select` plus a size on `option`). After changing them, open each list at desktop width and look.
 - The menu is `src/components/SiteNav.tsx`, a client component that marks the current section with `aria-current`. It sits in `<Suspense>` in the header because it reads the address.
+- Below 640px the header is one row: the list of sections is a `popover` that the Menu button opens (`.site-menu` in `globals.css`), so it works before scripts load. `SiteNav` closes it when a link is followed, because the header stays in place between pages.
+- Phones come first on list pages: everything above the first firm is a scroll. On `/lawyers` the selects sit behind a bar below 768px (`DirectoryView`; a button in the browser, a checkbox and label in the server-rendered fallback, same height in both). On practice-area and region pages the list comes before the explanation, so the text in `list-pages.tsx` must not say where on the page the firms are ("the firms on this page", never "below").
 - Form controls are at least 44px tall; links that stand alone are at least 24px tall (`inline-block py-1`).
 
 ## Commands
