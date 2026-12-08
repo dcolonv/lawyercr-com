@@ -4,7 +4,7 @@
  * shown to a visitor cannot drift from the address the site serves.
  *
  * Every step and snippet below was read in the vendor's own documentation on
- * `CONNECT_CHECKED_ON`; the `source` is the page it came from. Menus change:
+ * `CONNECT_CHECKED_ON`; `sources` are the pages it came from. Menus change:
  * when rechecking, reread each source and change only what it says. Do not add
  * a client from memory.
  *
@@ -34,7 +34,8 @@ export type ConnectGuide = {
   availability?: string;
   steps?: string[];
   snippets?: Snippet[];
-  source: { label: string; url: string };
+  /** Every vendor page a step or snippet was read on. */
+  sources: { label: string; url: string }[];
 };
 
 const json = (value: unknown) => JSON.stringify(value, null, 2);
@@ -53,10 +54,12 @@ export const connectGuides: ConnectGuide[] = [
       "Click “Add”.",
       "In a chat, open the “+” button, then “Connectors”, and switch it on.",
     ],
-    source: {
-      label: "Anthropic: Get started with custom connectors using remote MCP",
-      url: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
-    },
+    sources: [
+      {
+        label: "Anthropic: Get started with custom connectors using remote MCP",
+        url: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+      },
+    ],
   },
   {
     id: "claude-code",
@@ -65,7 +68,7 @@ export const connectGuides: ConnectGuide[] = [
       { label: "Run in a terminal", text: `claude mcp add --transport http ${SERVER_KEY} ${MCP_URL}` },
       { label: "Check that it connected", text: "claude mcp list" },
     ],
-    source: { label: "Claude Code: Connect to tools via MCP", url: "https://code.claude.com/docs/en/mcp" },
+    sources: [{ label: "Claude Code: Connect to tools via MCP", url: "https://code.claude.com/docs/en/mcp" }],
   },
   {
     id: "chatgpt",
@@ -81,10 +84,17 @@ export const connectGuides: ConnectGuide[] = [
       "Tick “I understand and want to continue”.",
       "Select “Create as a plugin”.",
     ],
-    source: {
-      label: "OpenAI: Connecting custom MCP servers in ChatGPT",
-      url: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
-    },
+    sources: [
+      {
+        label: "OpenAI Help Center: Connecting custom MCP servers in ChatGPT",
+        url: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+      },
+      // The authentication options, "No authentication" among them, are listed on this one.
+      {
+        label: "OpenAI developers: Add custom MCP server",
+        url: "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+      },
+    ],
   },
   {
     id: "vs-code",
@@ -101,10 +111,18 @@ export const connectGuides: ConnectGuide[] = [
         text: json({ mcpServers: { [SERVER_KEY]: { type: "http", url: MCP_URL, tools: ["*"] } } }),
       },
     ],
-    source: {
-      label: "Visual Studio Code: MCP configuration reference",
-      url: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
-    },
+    sources: [
+      // The steps.
+      {
+        label: "Visual Studio Code: Add and use MCP servers in VS Code",
+        url: "https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+      },
+      // The file.
+      {
+        label: "Visual Studio Code: MCP configuration reference",
+        url: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
+      },
+    ],
   },
   {
     id: "cursor",
@@ -117,7 +135,7 @@ export const connectGuides: ConnectGuide[] = [
         text: json({ mcpServers: { [SERVER_KEY]: { url: MCP_URL } } }),
       },
     ],
-    source: { label: "Grok Build: Model Context Protocol", url: "https://docs.grok.com/build/agents-window/mcp" },
+    sources: [{ label: "Grok Build: Model Context Protocol", url: "https://docs.grok.com/build/agents-window/mcp" }],
   },
   {
     id: "gemini-cli",
@@ -129,10 +147,12 @@ export const connectGuides: ConnectGuide[] = [
         text: json({ mcpServers: { [SERVER_KEY]: { httpUrl: MCP_URL } } }),
       },
     ],
-    source: {
-      label: "Gemini CLI: MCP servers",
-      url: "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md",
-    },
+    sources: [
+      {
+        label: "Gemini CLI: MCP servers with Gemini CLI",
+        url: "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md",
+      },
+    ],
   },
 ];
 

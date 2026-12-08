@@ -76,8 +76,11 @@ describe("the ways to connect", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const guide of connectGuides) {
       expect((guide.steps?.length ?? 0) + (guide.snippets?.length ?? 0), guide.id).toBeGreaterThan(0);
-      expect(guide.source.url, guide.id).toMatch(/^https:\/\//);
-      expect(guide.source.label.length, guide.id).toBeGreaterThan(8);
+      expect(guide.sources.length, guide.id).toBeGreaterThan(0);
+      for (const source of guide.sources) {
+        expect(source.url, guide.id).toMatch(/^https:\/\//);
+        expect(source.label.length, guide.id).toBeGreaterThan(8);
+      }
     }
   });
 

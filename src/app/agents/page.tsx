@@ -97,7 +97,7 @@ export default function AgentsPage() {
           <h2>How to connect</h2>
           <p>
             Each set of steps comes from the maker&rsquo;s own instructions, read on{" "}
-            {formatDate(CONNECT_CHECKED_ON, "long")}. Menus move, so each one links to the page it
+            {formatDate(CONNECT_CHECKED_ON, "long")}. Menus move, so each one links to the pages it
             was read on.
           </p>
         </div>
@@ -121,11 +121,15 @@ export default function AgentsPage() {
                 {(guide.snippets ?? []).map((snippet) => (
                   <CopyBlock key={snippet.label} snippet={snippet} />
                 ))}
-                <p className="text-[1rem]">
-                  <a href={guide.source.url} target="_blank" rel="noopener" className="inline-block py-1">
-                    {guide.source.label}
-                  </a>
-                </p>
+                <ul className="text-[1rem]">
+                  {guide.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} target="_blank" rel="noopener" className="inline-block py-1">
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </details>
           ))}
