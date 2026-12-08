@@ -1684,7 +1684,8 @@ export const firms: Firm[] = [
     founded: 1974,
     listedIn: [
       // The German list names Dr. Walter Niehaus, who the site says directs the firm, with an email
-      // address at ninclaw.com, an earlier address of the firm that forwards to this site.
+      // address at ninclaw.com, an earlier address of the firm that redirects to
+      // niehausabogados.com (without www, which does not load; the site is at www).
       {
         label: "German Embassy list of lawyers and notaries (July 2026)",
         url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
