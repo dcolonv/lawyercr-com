@@ -1210,7 +1210,7 @@ export const firms: Firm[] = [
       { city: "Playas del Coco", region: "guanacaste" },
     ],
     practiceAreas: ["real-estate", "immigration", "banking", "litigation", "corporate"],
-    siteLanguages: ["en", "es"],
+    siteLanguages: ["en"],
     statedLanguages: [],
     summary:
       "Law firm, in full Investment Law Associates, with offices in San José and Playas del Coco, listing real estate, immigration, investment and banking transactions, litigation and dispute resolution, and corporate law.",
