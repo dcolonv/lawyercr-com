@@ -20,8 +20,16 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
       <ol className="flex flex-wrap gap-x-2">
         {trail.map((crumb, index) => (
           <li key={crumb.href} className="flex gap-x-2">
-            {index > 0 ? <span aria-hidden="true">/</span> : null}
-            <Link href={crumb.href} className="text-muted hover:text-stamp-deep">
+            {index > 0 ? (
+              <span aria-hidden="true" className="py-1">
+                /
+              </span>
+            ) : null}
+            <Link
+              href={crumb.href}
+              aria-current={index === trail.length - 1 ? "page" : undefined}
+              className="inline-block py-1 text-muted hover:text-stamp-deep"
+            >
               {crumb.label}
             </Link>
           </li>

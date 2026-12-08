@@ -305,9 +305,9 @@ export function CalculatorView({ input, outcome, onChange, actions }: Props) {
 
         <fieldset>
           <legend className="label">Kind of act</legend>
-          <div className="mt-1.5 space-y-2">
+          <div className="mt-1.5 space-y-2 pointer-coarse:space-y-0">
             {(Object.keys(ACT_KINDS) as ActKind[]).map((kind) => (
-              <label key={kind} className="flex cursor-pointer gap-3 text-[1.0625rem] leading-[1.4]">
+              <label key={kind} className="flex cursor-pointer gap-3 text-[1.0625rem] leading-[1.4] pointer-coarse:py-2.5">
                 <input
                   type="radio"
                   name="act"
@@ -329,7 +329,7 @@ export function CalculatorView({ input, outcome, onChange, actions }: Props) {
           </p>
         </fieldset>
 
-        <label className="flex cursor-pointer items-center gap-3 text-[1.0625rem]">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[1.0625rem]">
           <input
             type="checkbox"
             name="vat"

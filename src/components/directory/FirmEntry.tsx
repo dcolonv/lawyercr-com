@@ -78,7 +78,7 @@ export function FirmEntry({ firm }: { firm: Firm }) {
             href={firm.website}
             target="_blank"
             rel={sponsored ? "sponsored nofollow noopener" : "noopener"}
-            className="font-display font-bold [font-stretch:90%]"
+            className="-my-1 inline-block py-1 font-display font-bold [font-stretch:90%]"
           >
             {displayUrl(firm.website)}
           </a>

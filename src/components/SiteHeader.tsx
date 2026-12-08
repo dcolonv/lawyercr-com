@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { siteConfig } from "@/site.config";
+import { NavList, SiteNav } from "./SiteNav";
 import { Wordmark } from "./Wordmark";
 
 export function SiteHeader() {
@@ -10,18 +12,10 @@ export function SiteHeader() {
           <Wordmark />
         </Link>
         <nav aria-label="Main">
-          <ul className="flex flex-wrap gap-x-6 gap-y-1 font-display text-[1.0625rem] font-semibold [font-stretch:90%]">
-            {siteConfig.nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-block py-1 text-ink no-underline hover:text-stamp-deep hover:underline"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* The menu reads the address in the browser; the plain list stands in where the server cannot know it. */}
+          <Suspense fallback={<NavList items={siteConfig.nav} />}>
+            <SiteNav items={siteConfig.nav} />
+          </Suspense>
         </nav>
       </div>
       <div className="guilloche" aria-hidden="true" />

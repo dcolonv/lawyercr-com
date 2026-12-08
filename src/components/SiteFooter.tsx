@@ -52,16 +52,16 @@ export function SiteFooter() {
           {groups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h2 className="text-[1.0625rem] font-bold">{group.title}</h2>
-              <ul className="mt-3 space-y-1.5 text-[1rem] leading-[1.45]">
+              <ul className="mt-2 text-[1rem] leading-[1.45]">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     {/\.(xml|txt)$/.test(link.href) ? (
                       // A file, not a page: a plain link, so the router does not try to load it.
-                      <a href={link.href} className="text-ink hover:text-stamp-deep">
+                      <a href={link.href} className="inline-block py-1 text-ink hover:text-stamp-deep">
                         {link.label}
                       </a>
                     ) : (
-                      <Link href={link.href} className="text-ink hover:text-stamp-deep">
+                      <Link href={link.href} className="inline-block py-1 text-ink hover:text-stamp-deep">
                         {link.label}
                       </Link>
                     )}

@@ -66,6 +66,9 @@ Add its folder under `src/app`, set its metadata with `pageMetadata()`, and add 
 - `next.config.ts` cannot import the data files; it reads `src/data/route-slugs.json`. The dev server reads it once at start, so after adding a slug, save `next.config.ts` (or restart) before opening the new page.
 - Every page sets its metadata through `pageMetadata()` so the canonical and share image are always present. There is no canonical in the root layout.
 - Design: `globals.css` holds the tokens. Headings and labels are Archivo set narrow, body is Literata, the only accent is the violet stamp color. No monospace, no card grids, no arrows on links.
+- The hero's selects (`.blank`) are set larger than body text. A browser draws a select's opened list at the select's own font size, so the list is sized separately in `globals.css` (`base-select` plus a size on `option`). After changing them, open each list at desktop width and look.
+- The menu is `src/components/SiteNav.tsx`, a client component that marks the current section with `aria-current`. It sits in `<Suspense>` in the header because it reads the address.
+- Form controls are at least 44px tall; links that stand alone are at least 24px tall (`inline-block py-1`).
 
 ## Commands
 

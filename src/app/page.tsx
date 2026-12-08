@@ -55,35 +55,42 @@ export default function HomePage() {
             <h1 id="find" className="max-w-none text-[clamp(2.5rem,1.1rem+6.2vw,5.25rem)]">
               Find a lawyer in Costa Rica
             </h1>
-            <p className="mt-4 max-w-[46ch] font-display text-[clamp(1.5rem,0.9rem+2.7vw,2.875rem)] font-semibold leading-[1.4] [font-stretch:82%]">
-              for{" "}
-              <select name="matter" aria-label="Legal matter" className="blank" defaultValue="">
-                <option value="">any legal matter</option>
-                {practiceAreas.map((area) => (
-                  <option key={area.id} value={area.id}>
-                    {area.need}
-                  </option>
-                ))}
-              </select>{" "}
-              in{" "}
-              <select name="region" aria-label="Region" className="blank" defaultValue="">
-                <option value="">any part of the country</option>
-                {regions.map((region) => (
-                  <option key={region.id} value={region.id}>
-                    {REGION_IN_SENTENCE[region.id]}
-                  </option>
-                ))}
-              </select>{" "}
-              who works in{" "}
-              <select name="lang" aria-label="Language" className="blank" defaultValue="en">
-                <option value="">any language</option>
-                {languages.map((code) => (
-                  <option key={code} value={code}>
-                    {languageNames[code]}
-                  </option>
-                ))}
-              </select>
-              .
+            <p className="mt-4 max-w-[46ch] font-display text-[clamp(1.5rem,1.25rem+1vw,2rem)] font-semibold leading-[1.75] [font-stretch:82%]">
+              {/* Each clause moves to the next line as one piece, so a line never ends on a stray word. */}
+              <span className="inline-block max-w-full">
+                for{" "}
+                <select name="matter" aria-label="Legal matter" className="blank" defaultValue="">
+                  <option value="">any legal matter</option>
+                  {practiceAreas.map((area) => (
+                    <option key={area.id} value={area.id}>
+                      {area.need}
+                    </option>
+                  ))}
+                </select>
+              </span>{" "}
+              <span className="inline-block max-w-full">
+                in{" "}
+                <select name="region" aria-label="Region" className="blank" defaultValue="">
+                  <option value="">any part of the country</option>
+                  {regions.map((region) => (
+                    <option key={region.id} value={region.id}>
+                      {REGION_IN_SENTENCE[region.id]}
+                    </option>
+                  ))}
+                </select>
+              </span>{" "}
+              <span className="inline-block max-w-full">
+                who works in{" "}
+                <select name="lang" aria-label="Language" className="blank" defaultValue="en">
+                  <option value="">any language</option>
+                  {languages.map((code) => (
+                    <option key={code} value={code}>
+                      {languageNames[code]}
+                    </option>
+                  ))}
+                </select>
+                .
+              </span>
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <button type="submit" className="btn px-7 text-[1.1875rem]">
@@ -216,7 +223,7 @@ export default function HomePage() {
               ))}
             </ul>
             <p className="mt-9">
-              <Link href="/guides" className="font-display font-semibold [font-stretch:90%]">
+              <Link href="/guides" className="inline-block py-1 font-display font-semibold [font-stretch:90%]">
                 All {guides.length} guides
               </Link>
             </p>
