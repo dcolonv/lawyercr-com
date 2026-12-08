@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 
 type NavItem = { href: string; label: string };
 
-function isCurrent(pathname: string | null, href: string): boolean {
-  if (!pathname) return false;
-  return pathname === href || pathname.startsWith(`${href}/`);
+/** "page" for the page itself, "true" for the section a deeper page belongs to. */
+function currentState(pathname: string | null, href: string): "page" | "true" | undefined {
+  if (!pathname) return undefined;
+  if (pathname === href) return "page";
+  return pathname.startsWith(`${href}/`) ? "true" : undefined;
 }
 
 /**
@@ -28,11 +30,11 @@ export function NavList({
         <li key={item.href}>
           <Link
             href={item.href}
-            aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+            aria-current={currentState(pathname, item.href)}
             // An unknown address is answered with the prerendered not-found page, whose
             // HTML was made for another path, so this one attribute may differ on arrival.
             suppressHydrationWarning
-            className="inline-block py-1 text-ink no-underline decoration-stamp decoration-2 underline-offset-[0.4em] hover:text-stamp-deep hover:underline aria-[current=page]:underline"
+            className="inline-block py-1 text-ink no-underline decoration-stamp decoration-2 underline-offset-[0.4em] hover:text-stamp-deep hover:underline aria-[current]:underline"
           >
             {item.label}
           </Link>
