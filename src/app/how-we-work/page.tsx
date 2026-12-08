@@ -105,7 +105,8 @@ export default function HowWeWorkPage() {
       <h2>&ldquo;Also listed in&rdquo;</h2>
       <p>
         This line appears when a firm&rsquo;s web address is in a list of lawyers published by an
-        embassy. We compared the directory with the current U.S. and German lists. Embassies say
+        embassy. We compared the directory with the U.S., U.K., German, French and Italian lists.
+        An email address alone does not count. Embassies say
         their lists are not endorsements. <Link href="/official-lists">See the embassy lists</Link>.
       </p>
 

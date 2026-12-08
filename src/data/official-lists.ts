@@ -3,7 +3,7 @@
  * embassy says about its list. Read at the addresses below on `checkedOn`.
  * No lawyer’s name is copied from any list: we link to the list itself.
  */
-export const officialListsCheckedOn = "2026-12-07";
+export const officialListsCheckedOn = "2026-12-08";
 
 export type OfficialList = {
   country: string;
@@ -37,7 +37,7 @@ export const officialLists: OfficialList[] = [
     country: "United Kingdom",
     publisher: "Foreign, Commonwealth & Development Office",
     status: "tool",
-    what: "A search tool, not a document. Choose Costa Rica, then filter by the kind of legal help you need. It shows no date of last update.",
+    what: "A search tool, not a document. Choose Costa Rica, then filter by the kind of legal help you need. With every kind chosen it returned 23 entries on the day we checked. It shows no date of last update.",
     caveat:
       "The FCDO says the lists are not recommendations and accepts no liability for loss suffered through using the providers.",
     links: [
@@ -65,7 +65,7 @@ export const officialLists: OfficialList[] = [
     country: "France",
     publisher: "French Embassy in Costa Rica",
     status: "list",
-    what: "A one-page PDF in French of lawyers known to the embassy, linked from a page published on 16 December 2025. The document says most of them speak French.",
+    what: "A one-page PDF in French of 12 lawyers known to the embassy, linked from a page published on 16 December 2025. The document says most of them speak French.",
     caveat:
       "The Embassy says the lists are for information only and do not make it responsible for the quality of the service or the fees.",
     links: [

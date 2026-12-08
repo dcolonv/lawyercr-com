@@ -11,6 +11,41 @@ import type { Firm } from "./firm-types";
  */
 export const firms: Firm[] = [
   {
+    id: "acs-abogados",
+    name: "ACS Abogados",
+    website: "https://www.acsabogados.net/",
+    offices: [
+      { city: "San José", region: "central-valley" },
+    ],
+    practiceAreas: ["labor", "corporate", "litigation", "notary", "immigration", "criminal"],
+    siteLanguages: ["es", "en"],
+    statedLanguages: [],
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
+    summary:
+      "San José law firm in Sabana Sur listing labor, corporate, civil, agrarian, notarial, commercial, immigration and criminal law, litigation and advice to foreign investors.",
+    sources: [
+      "https://www.acsabogados.net/contacto.html",
+      "https://www.acsabogados.net/areas_practica.html",
+      "https://www.acsabogados.net/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50622315252",
+      email: "info@acsabogados.net",
+      page: "https://www.acsabogados.net/contacto.html",
+      read: "2026-12-08",
+    },
+  },
+  {
     id: "ag-legal",
     name: "AG Legal",
     website: "https://aglegal.com/",
@@ -25,6 +60,10 @@ export const firms: Firm[] = [
       {
         label: "U.S. Embassy list of attorneys (2026)",
         url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
       },
     ],
     summary:
@@ -69,6 +108,10 @@ export const firms: Firm[] = [
         label: "U.S. Embassy list of attorneys (2026)",
         url: "https://cr.usembassy.gov/services/legal-assistance/",
       },
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
     ],
     summary:
       "Latin American corporate law firm with offices in downtown San José and Escazú, listing corporate M&A, finance, tax, real estate, employment, dispute resolution, intellectual property and corporate criminal defense.",
@@ -96,6 +139,12 @@ export const firms: Firm[] = [
     siteLanguages: ["es", "en"],
     statedLanguages: [],
     otherCountries: ["Guatemala", "El Salvador", "Honduras"],
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
     summary:
       "Regional business law firm with a San José office, listing corporate and transactional, banking, tax, real estate, labor and immigration, intellectual property and dispute resolution practices.",
     sources: [
@@ -123,6 +172,12 @@ export const firms: Firm[] = [
     practiceAreas: ["real-estate", "immigration", "corporate", "estate", "litigation", "notary"],
     siteLanguages: ["en"],
     statedLanguages: ["en", "es"],
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
     summary:
       "English-speaking firm with its main office in Escazú and further offices in Heredia, Jacó and Río Claro, listing real estate, corporate, residency, notary, estate planning and dispute work.",
     sources: [
@@ -150,6 +205,12 @@ export const firms: Firm[] = [
     practiceAreas: ["real-estate", "immigration", "corporate"],
     siteLanguages: ["es", "en", "fr"],
     statedLanguages: ["fr", "en", "es"],
+    listedIn: [
+      {
+        label: "French Embassy list of lawyers (December 2025)",
+        url: "https://cr.diplomatie.gouv.fr/fr/presence-francaise/liste-des-avocatsnotaires-et-medecins-connus-de-lambassade",
+      },
+    ],
     summary:
       "Law office in Playa Sámara serving expatriates, listing immigration, business formation, real estate and legal document services in Spanish, English and French.",
     sources: ["https://guanacastelaw.com/"],
@@ -202,6 +263,12 @@ export const firms: Firm[] = [
     practiceAreas: ["real-estate", "corporate", "tax", "estate", "litigation", "ip"],
     siteLanguages: ["en", "es"],
     statedLanguages: [],
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+    ],
     summary:
       "Curridabat attorney and notary practice for personal and business clients, listing estate and probate, taxes, corporate law, real estate, collections, mediation and arbitration, and maritime-zone property.",
     sources: [
@@ -213,6 +280,65 @@ export const firms: Firm[] = [
       phone: "+50622832020",
       email: "ablanco@arturoblancolaw.com",
       page: "https://arturoblancolaw.com/contact-us/",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "av-law-firm",
+    name: "AV Law Firm",
+    website: "https://avlegalfirm.com/",
+    offices: [
+      { city: "Uvita", region: "south-pacific" },
+      { city: "San Isidro, Pérez Zeledón", region: "south-pacific" },
+    ],
+    practiceAreas: ["real-estate", "corporate", "tax", "labor", "criminal"],
+    siteLanguages: ["en"],
+    statedLanguages: [],
+    founded: 1998,
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+    ],
+    summary:
+      "Law firm with offices in Uvita and San Isidro de Pérez Zeledón, founded in 1998, listing civil, labor, real estate, tax, corporate and criminal law.",
+    sources: [
+      "https://avlegalfirm.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50627438345",
+      whatsapp: "+50688116137",
+      email: "info@avlegalfirm.com",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "bds-asesores",
+    name: "BDS Asesores",
+    website: "https://www.bdsasesores.com/",
+    offices: [
+      { city: "Tibás", region: "central-valley" },
+    ],
+    practiceAreas: ["labor", "litigation"],
+    siteLanguages: ["es", "en"],
+    statedLanguages: [],
+    otherCountries: ["El Salvador", "Panama", "Dominican Republic", "Honduras", "Guatemala", "Nicaragua"],
+    summary:
+      "Labor and employment law firm with its Costa Rica office in Colima de Tibás, advising private employers and public institutions and handling labor litigation, with offices in six other countries of the region.",
+    sources: [
+      "https://www.bdsasesores.com/contacto/",
+      "https://www.bdsasesores.com/servicios/practica-laboral-privado/",
+      "https://www.bdsasesores.com/servicios/practica-laboral-publico-bds/",
+      "https://www.bdsasesores.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50625453600",
+      whatsapp: "+50670173193",
+      email: "contactenos@bdsasesores.com",
+      page: "https://www.bdsasesores.com/contacto/",
       read: "2026-12-08",
     },
   },
@@ -260,8 +386,16 @@ export const firms: Firm[] = [
         url: "https://cr.usembassy.gov/services/legal-assistance/",
       },
       {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+      {
         label: "German Embassy list of lawyers and notaries (July 2026)",
         url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
+      },
+      {
+        label: "Italian Embassy list of reference lawyers",
+        url: "https://ambsanjose.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/lista-dei-legali-di-riferimento/",
       },
     ],
     summary:
@@ -295,6 +429,73 @@ export const firms: Firm[] = [
       whatsapp: "+50688509898",
       email: "gregoriodirector@brigliaabogados.com",
       page: "https://brigliaabogados.com/contacto/",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "bufete-alternativo",
+    name: "Bufete Alternativo",
+    website: "https://bufetealternativo.com/",
+    offices: [
+      { city: "Escazú", region: "central-valley" },
+      { city: "Liberia", region: "guanacaste" },
+    ],
+    practiceAreas: ["family", "labor", "immigration", "notary", "corporate", "tax"],
+    siteLanguages: ["es", "en"],
+    statedLanguages: [],
+    founded: 2012,
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+    ],
+    summary:
+      "Law firm founded in 2012 with offices in Escazú and Liberia, listing family, labor and administrative, immigration and relocation, notarial, corporate and tax services, and running a mediation center, Centro BA-RAC.",
+    sources: [
+      "https://bufetealternativo.com/es/contacto/",
+      "https://bufetealternativo.com/es/areas-de-servicio/",
+      "https://bufetealternativo.com/es/nosotros/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50622968539",
+      whatsapp: "+50686773971",
+      email: "rac@bufetealternativo.com",
+      page: "https://bufetealternativo.com/es/contacto/",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "bufete-carro-asociados",
+    name: "Bufete Carro y Asociados",
+    website: "https://www.bufete-carro.com/",
+    offices: [
+      { city: "Escazú", region: "central-valley" },
+    ],
+    practiceAreas: ["labor", "notary"],
+    siteLanguages: ["es", "en"],
+    statedLanguages: [],
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
+    summary:
+      "Escazú law firm devoted to labor and employment law: advice to employers, labor audits, internal rules and labor litigation, plus notarial services.",
+    sources: [
+      "https://www.bufete-carro.com/cont%C3%A1ctenos",
+      "https://www.bufete-carro.com/servicios-laborales",
+      "https://www.bufete-carro.com/servicios-corporativos",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      // One link on the contact page still points at a site-builder placeholder address;
+      // the address printed everywhere, and linked correctly beside it, is this one.
+      phone: "+50640554800",
+      email: "informacion@bufetecarro.com",
+      page: "https://www.bufete-carro.com/cont%C3%A1ctenos",
       read: "2026-12-08",
     },
   },
@@ -342,6 +543,10 @@ export const firms: Firm[] = [
         label: "U.S. Embassy list of attorneys (2026)",
         url: "https://cr.usembassy.gov/services/legal-assistance/",
       },
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
     ],
     summary:
       "Regional law firm with offices in Los Yoses, San José, and Escazú, listing corporate, tax, labor, immigration, banking, real estate, intellectual property, arbitration and litigation, and economic criminal law.",
@@ -370,6 +575,16 @@ export const firms: Firm[] = [
     siteLanguages: ["es", "en", "fr"],
     statedLanguages: ["es", "en", "fr", "pt"],
     founded: 2019,
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+      {
+        label: "French Embassy list of lawyers (December 2025)",
+        url: "https://cr.diplomatie.gouv.fr/fr/presence-francaise/liste-des-avocatsnotaires-et-medecins-connus-de-lambassade",
+      },
+    ],
     summary:
       "Law firm with offices in San José and Tamarindo listing business, real estate, tax, intellectual property, criminal, labor, family, immigration and notarial services, with a site in three languages.",
     sources: [
@@ -381,6 +596,41 @@ export const firms: Firm[] = [
       phone: "+50640520600",
       whatsapp: "+50640520600",
       email: "info@clarefacio.com",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "colbs-estudio-legal",
+    name: "COLBS Estudio Legal",
+    website: "https://www.colbs.cr/",
+    offices: [
+      { city: "San José", region: "central-valley" },
+    ],
+    practiceAreas: ["corporate", "real-estate", "immigration", "labor", "ip", "banking", "tax", "litigation", "notary"],
+    siteLanguages: ["en"],
+    statedLanguages: [],
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
+    summary:
+      "San José law firm in Sabana Norte listing corporate law and mergers, real estate, immigration, labor, intellectual property, banking and financial compliance, tax compliance, dispute resolution and notary services.",
+    sources: [
+      "https://www.colbs.cr/contacts",
+      "https://www.colbs.cr/areas-of-practice",
+      "https://www.colbs.cr/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50647006400",
+      email: "info@colbs.cr",
+      page: "https://www.colbs.cr/contacts",
       read: "2026-12-08",
     },
   },
@@ -478,12 +728,6 @@ export const firms: Firm[] = [
     siteLanguages: ["es", "de"],
     statedLanguages: ["es", "de", "en"],
     founded: 1983,
-    listedIn: [
-      {
-        label: "German Embassy list of lawyers and notaries (July 2026)",
-        url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
-      },
-    ],
     summary:
       "Small San José law office devoted mainly to criminal law, including defense, private prosecutions, appeals, extradition and prison matters, with a Spanish and German website.",
     sources: [
@@ -556,6 +800,12 @@ export const firms: Firm[] = [
     practiceAreas: ["real-estate", "immigration", "corporate", "family", "estate", "labor", "ip", "notary"],
     siteLanguages: ["es", "en", "fr"],
     statedLanguages: [],
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
     summary:
       "Law firm with offices in San José and Jacó listing commercial, labor, real estate, notarial, family, immigration and succession law for companies and individuals.",
     sources: [
@@ -585,6 +835,12 @@ export const firms: Firm[] = [
     siteLanguages: ["en", "es"],
     statedLanguages: [],
     founded: 1942,
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
     summary:
       "Costa Rican law firm with a San José head office and offices in Santa Teresa and Playa Conchal, listing corporate, tax, banking, real estate, litigation, labor, family and notarial practices.",
     sources: [
@@ -597,6 +853,37 @@ export const firms: Firm[] = [
       phone: "+50622833030",
       email: "contacto@fayca.com",
       page: "https://www.fayca.com/contact-us",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "ferris-asociados",
+    name: "Ferris & Asociados",
+    website: "https://www.ferriscr.com/",
+    offices: [
+      { city: "Escazú", region: "central-valley" },
+    ],
+    practiceAreas: ["notary", "corporate", "tax", "real-estate", "litigation", "criminal", "banking", "estate", "labor"],
+    siteLanguages: ["es"],
+    statedLanguages: [],
+    listedIn: [
+      {
+        label: "German Embassy list of lawyers and notaries (July 2026)",
+        url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
+      },
+    ],
+    summary:
+      "San Rafael de Escazú law firm listing notarial work, corporate law, trusts, commercial contracts, tax structures, urban and condominium law, litigation and arbitration, criminal law, banking, estate planning and labor law.",
+    sources: [
+      "https://www.ferriscr.com/contacto/",
+      "https://www.ferriscr.com/servicios/",
+      "https://www.ferriscr.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50625882505",
+      email: "info@ferriscr.com",
+      page: "https://www.ferriscr.com/contacto/",
       read: "2026-12-08",
     },
   },
@@ -680,6 +967,37 @@ export const firms: Firm[] = [
     },
   },
   {
+    id: "funes-matthys",
+    name: "Funes & Matthys",
+    website: "https://www.funes-matthys.com/",
+    offices: [
+      { city: "Escazú", region: "central-valley" },
+    ],
+    practiceAreas: ["real-estate", "immigration", "estate", "corporate"],
+    siteLanguages: ["en", "es", "fr"],
+    statedLanguages: [],
+    listedIn: [
+      {
+        label: "German Embassy list of lawyers and notaries (July 2026)",
+        url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
+      },
+    ],
+    summary:
+      "Escazú law firm focused on property purchases by foreign investors: due diligence, purchase agreements and title transfers, plus asset protection, corporate structures, immigration services and wills.",
+    sources: [
+      "https://www.funes-matthys.com/en",
+      "https://www.funes-matthys.com/en/services",
+      "https://www.funes-matthys.com/en/about",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50625199630",
+      email: "notificaciones@funes-matthys.com",
+      page: "https://www.funes-matthys.com/en",
+      read: "2026-12-08",
+    },
+  },
+  {
     id: "garciabodan",
     name: "GarciaBodan",
     website: "https://garciabodan.com/",
@@ -731,6 +1049,38 @@ export const firms: Firm[] = [
       whatsapp: "+50671785533",
       email: "info@glcabogados.com",
       page: "https://glcabogados.com/solicitar-informacion/",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "global-legal-advisors",
+    name: "Global Legal Advisors",
+    website: "https://glalegal.com/",
+    offices: [
+      { city: "Escazú", region: "central-valley" },
+    ],
+    practiceAreas: ["real-estate", "notary", "litigation"],
+    siteLanguages: ["en"],
+    statedLanguages: [],
+    founded: 2000,
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+    ],
+    summary:
+      "Escazú law firm, also known as GLA, founded in 2000 and listing civil and commercial law, trust and escrow, real estate, notary services, relocation services, and litigation and conflict resolution.",
+    sources: [
+      "https://glalegal.com/contact-us/",
+      "https://glalegal.com/practice-areas/",
+      "https://glalegal.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50640100600",
+      email: "info@glalegal.com",
+      page: "https://glalegal.com/contact-us/",
       read: "2026-12-08",
     },
   },
@@ -788,6 +1138,96 @@ export const firms: Firm[] = [
     },
   },
   {
+    id: "guardia-cubero",
+    name: "Guardia & Cubero",
+    website: "https://www.guardiacubero.com/",
+    offices: [
+      { city: "Escazú", region: "central-valley" },
+    ],
+    practiceAreas: ["corporate", "ip", "litigation", "immigration", "labor", "tax"],
+    siteLanguages: ["es"],
+    statedLanguages: ["es", "en"],
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+    ],
+    summary:
+      "San Rafael de Escazú law and notary firm listing commercial and corporate law, foreign investment and free trade zones, intellectual property, administrative, constitutional and agrarian law, competition and consumer law, and litigation.",
+    sources: [
+      "https://www.guardiacubero.com/contacto.php",
+      "https://www.guardiacubero.com/areas.php",
+      "https://www.guardiacubero.com/miembros.php",
+      "https://www.guardiacubero.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50622884999",
+      email: "info@guardiacubero.com",
+      page: "https://www.guardiacubero.com/contacto.php",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "hulbert-volio-abogados",
+    name: "Hulbert Volio Abogados",
+    website: "https://hulbertvolio.com/",
+    offices: [
+      { city: "Santa Ana", region: "central-valley" },
+    ],
+    practiceAreas: ["corporate", "banking", "real-estate", "litigation", "criminal", "ip"],
+    siteLanguages: ["es", "en"],
+    statedLanguages: [],
+    founded: 2011,
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+    ],
+    summary:
+      "Santa Ana law firm founded in 2011, listing corporate law, banking and finance, real estate investment and development, litigation and arbitration, criminal law, intellectual property, energy, telecommunications and competition law.",
+    sources: [
+      "https://hulbertvolio.com/",
+      "https://hulbertvolio.com/areas-de-practica/",
+      "https://hulbertvolio.com/en/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50622055000",
+      whatsapp: "+50688202626",
+      email: "info@hulbertvolio.com",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "ila-legal",
+    name: "ILA Legal",
+    website: "https://ilacr.com/",
+    offices: [
+      { city: "San José", region: "central-valley" },
+      { city: "Playas del Coco", region: "guanacaste" },
+    ],
+    practiceAreas: ["real-estate", "immigration", "banking", "litigation", "corporate"],
+    siteLanguages: ["en", "es"],
+    statedLanguages: [],
+    summary:
+      "Law firm, in full Investment Law Associates, with offices in San José and Playas del Coco, listing real estate, immigration, investment and banking transactions, litigation and dispute resolution, and corporate law.",
+    sources: [
+      "https://ilacr.com/contact/",
+      "https://ilacr.com/services/",
+      "https://ilacr.com/about/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50626700068",
+      email: "info@ilacr.com",
+      page: "https://ilacr.com/contact/",
+      read: "2026-12-08",
+    },
+  },
+  {
     id: "invicta-legal",
     name: "Invicta Legal",
     website: "https://www.invicta.legal/",
@@ -805,6 +1245,10 @@ export const firms: Firm[] = [
       {
         label: "U.S. Embassy list of attorneys (2026)",
         url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
       },
     ],
     summary:
@@ -873,6 +1317,37 @@ export const firms: Firm[] = [
     },
   },
   {
+    id: "lam-legal",
+    name: "LAM Legal",
+    website: "https://www.lamcr.com/",
+    offices: [
+      { city: "Uvita", region: "south-pacific" },
+    ],
+    practiceAreas: ["real-estate", "corporate", "notary"],
+    siteLanguages: ["en", "es"],
+    statedLanguages: ["en"],
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+    ],
+    summary:
+      "Uvita law and notary office focused on property purchases and sales, due diligence, company formation, contracts and notarial services.",
+    sources: [
+      "https://www.lamcr.com/contact",
+      "https://www.lamcr.com/services",
+      "https://www.lamcr.com/about",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50686124000",
+      email: "info@lamcr.com",
+      page: "https://www.lamcr.com/contact",
+      read: "2026-12-08",
+    },
+  },
+  {
     id: "lang-asociados",
     name: "Lang & Asociados",
     website: "https://langcr.com/",
@@ -886,6 +1361,10 @@ export const firms: Firm[] = [
       {
         label: "U.S. Embassy list of attorneys (2026)",
         url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+      {
+        label: "French Embassy list of lawyers (December 2025)",
+        url: "https://cr.diplomatie.gouv.fr/fr/presence-francaise/liste-des-avocatsnotaires-et-medecins-connus-de-lambassade",
       },
     ],
     summary:
@@ -924,6 +1403,68 @@ export const firms: Firm[] = [
       phone: "+50683328787",
       email: "fm@law-costarica.com",
       page: "https://www.law-costarica.com/en/law-costa-rica-lawyers-notaries.php",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "lexcounsel",
+    name: "LEXCOUNSEL",
+    website: "https://lexcounsel.com/",
+    offices: [
+      { city: "Escazú", region: "central-valley" },
+    ],
+    practiceAreas: ["corporate", "real-estate", "immigration", "labor", "ip", "estate", "criminal", "litigation"],
+    siteLanguages: ["en"],
+    statedLanguages: [],
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
+    summary:
+      "Escazú law firm listing corporate and commercial law, mergers and acquisitions, real estate, immigration, labor, intellectual property, estate planning, criminal law, free trade zone work, and litigation, mediation and arbitration.",
+    sources: [
+      "https://lexcounsel.com/contact-us/",
+      "https://lexcounsel.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50622010300",
+      email: "info@lexcounsel.com",
+      page: "https://lexcounsel.com/contact-us/",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "lexincorp",
+    name: "Lexincorp",
+    website: "https://lexincorp.com/",
+    offices: [
+      { city: "San José", region: "central-valley" },
+    ],
+    practiceAreas: ["corporate", "banking", "tax", "real-estate", "labor", "immigration", "ip", "litigation"],
+    siteLanguages: ["es", "en"],
+    statedLanguages: [],
+    otherCountries: ["Guatemala", "El Salvador", "Honduras", "Nicaragua"],
+    listedIn: [
+      {
+        label: "German Embassy list of lawyers and notaries (July 2026)",
+        url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
+      },
+    ],
+    summary:
+      "Central American law firm with a San José office in Barrio Los Yoses, listing corporate, banking and finance, tax, real estate, labor, immigration, intellectual property, trade and customs, and litigation.",
+    sources: [
+      "https://lexincorp.com/contacto/",
+      "https://lexincorp.com/nuestras-soluciones/",
+      "https://lexincorp.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50622833070",
+      email: "info@lexincorp.com",
+      page: "https://lexincorp.com/contacto/",
       read: "2026-12-08",
     },
   },
@@ -976,6 +1517,38 @@ export const firms: Firm[] = [
       whatsapp: "+50660814545",
       email: "lawyer@costaricalawyer.com",
       page: "https://www.costaricalawyer.com/contact.html",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "morera-chahin",
+    name: "Morera & Chahín",
+    website: "https://morerach.com/",
+    offices: [
+      { city: "San José", region: "central-valley" },
+    ],
+    practiceAreas: ["ip", "litigation"],
+    siteLanguages: ["en", "es"],
+    statedLanguages: [],
+    founded: 2016,
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
+    summary:
+      "San José law firm in Los Yoses, established in 2016, working in intellectual property, including patents, plant varieties and anti-counterfeiting, and in civil and criminal litigation.",
+    sources: [
+      "https://morerach.com/contact-us",
+      "https://morerach.com/about-us",
+      "https://morerach.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50622241911",
+      email: "info@morerach.com",
+      page: "https://morerach.com/contact-us",
       read: "2026-12-08",
     },
   },
@@ -1205,6 +1778,37 @@ export const firms: Firm[] = [
     },
   },
   {
+    id: "sbs-abogados",
+    name: "SBS Abogados",
+    website: "https://www.sbs.cr/",
+    offices: [
+      { city: "La Unión", region: "central-valley" },
+    ],
+    practiceAreas: ["real-estate", "corporate", "labor"],
+    siteLanguages: ["fr", "es", "en"],
+    statedLanguages: [],
+    listedIn: [
+      {
+        label: "French Embassy list of lawyers (December 2025)",
+        url: "https://cr.diplomatie.gouv.fr/fr/presence-francaise/liste-des-avocatsnotaires-et-medecins-connus-de-lambassade",
+      },
+    ],
+    summary:
+      "Law and notary firm in La Unión, Cartago, with a website in French, Spanish and English, listing foreign investment and real estate, corporate law, labor law, and competition and telecommunications regulation.",
+    sources: [
+      "https://www.sbs.cr/en/contact",
+      "https://www.sbs.cr/en/",
+      "https://www.sbs.cr/fr/domaines-dexpertises",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50640003322",
+      email: "info@sbs.cr",
+      page: "https://www.sbs.cr/en/contact",
+      read: "2026-12-08",
+    },
+  },
+  {
     id: "sfera-global",
     name: "Sfera Global",
     website: "https://sferaglobal.io/",
@@ -1257,6 +1861,10 @@ export const firms: Firm[] = [
       {
         label: "U.S. Embassy list of attorneys (2026)",
         url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
       },
     ],
     summary:
@@ -1360,6 +1968,37 @@ export const firms: Firm[] = [
     },
   },
   {
+    id: "venture-legal",
+    name: "Venture Legal",
+    website: "https://venturelegalcr.com/",
+    offices: [
+      { city: "Escazú", region: "central-valley" },
+      { city: "Puerto Viejo", region: "caribbean" },
+    ],
+    practiceAreas: ["corporate", "real-estate", "banking", "labor", "immigration", "ip", "criminal", "notary", "litigation"],
+    siteLanguages: ["en"],
+    statedLanguages: ["es", "en", "de"],
+    listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
+    summary:
+      "Law firm with an office in San Rafael de Escazú and a by-appointment office in Puerto Viejo, listing corporate, real estate development, banking, labor, immigration, intellectual property, criminal law, notary services and business litigation.",
+    sources: [
+      "https://venturelegalcr.com/",
+      "https://venturelegalcr.com/ignaciogarcia/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50625880860",
+      whatsapp: "+50672263345",
+      email: "info@venturelegalcr.com",
+      read: "2026-12-08",
+    },
+  },
+  {
     id: "z-selva-y-asociados",
     name: "Z Selva y Asociados",
     website: "https://www.zselvayasociados.com/",
@@ -1394,6 +2033,10 @@ export const firms: Firm[] = [
     siteLanguages: ["en", "es"],
     statedLanguages: [],
     listedIn: [
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
       {
         label: "German Embassy list of lawyers and notaries (July 2026)",
         url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
