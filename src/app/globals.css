@@ -172,8 +172,12 @@
    * a sheet along the bottom of a phone screen; from 40rem, a box in the
    * middle of the screen; and where the browser can anchor one element to
    * another, a menu hanging under its button instead of that box.
+   *
+   * Every box rule is tied to :popover-open. A browser without popovers
+   * drops those rules and shows the channels in the entry itself, with the
+   * buttons hidden (see the @supports block further down).
    */
-  .contact-menu {
+  .contact-menu:popover-open {
     position: fixed;
     inset: auto 0.75rem 0.75rem;
     width: auto;
@@ -252,7 +256,7 @@
   }
 
   @media (min-width: 40rem) {
-    .contact-menu {
+    .contact-menu:popover-open {
       inset: 0;
       width: min(24rem, calc(100vw - 2rem));
       height: fit-content;
@@ -261,7 +265,7 @@
 
     @supports (position-area: bottom) and (anchor-name: --a) {
       /* Fixed, so "does it fit" is judged against the window and it can open upward. */
-      .contact-menu {
+      .contact-menu:popover-open {
         inset: auto;
         position-area: bottom span-left;
         position-try-fallbacks: flip-block;
@@ -288,18 +292,25 @@
     background: var(--color-ink);
   }
 
+  /*
+   * No popovers (Safari before 17, Firefox before 125): the header's list and
+   * each listing's contact details are simply shown, so their buttons have
+   * nothing to open or close.
+   */
+  @supports not selector(:popover-open) {
+    .menu-button,
+    .contact-button,
+    .contact-menu .contact-close {
+      display: none;
+    }
+  }
+
   /* Filled while its menu is open, so the same button reads as the way to close it. */
   header:has(.site-menu:popover-open) .menu-button {
     color: var(--color-sheet);
     background: var(--color-ink);
   }
 
-  /* No popovers: the list is always shown, so there is nothing for the button to open. */
-  @supports not selector(:popover-open) {
-    .menu-button {
-      display: none;
-    }
-  }
 
   /* A rubber-stamp impression: the date an entry was last checked. */
   .stamp {

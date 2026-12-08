@@ -15,7 +15,7 @@ The idea and the reasons for it are in [IDEA.md](IDEA.md). This document says ex
   - Alert `#9C2318` (errors and warnings only)
   - Headings and labels in Archivo, set narrow through its width axis; body in Literata. Both through `next/font`. No monospace face.
   - Bold element, used once: the home page hero is a fill-in-the-blank sentence that continues the heading ("Find a lawyer in Costa Rica for ___ in ___ who works in ___") and is a real form that opens the directory.
-  - Quiet recurring details: every listing carries a stamp with the date it was last checked; a guilloche strip (the braided line from security paper) runs under the header; listings are register entries with labelled fields, not cards.
+  - Quiet recurring details: every listing carries the date it was last checked (a note under the firm's name since 2026-12-08; the page or list carries the stamp); a guilloche strip (the braided line from security paper) runs under the header; listings are register entries with labelled fields, not cards.
 
 ## 2. Pages
 
