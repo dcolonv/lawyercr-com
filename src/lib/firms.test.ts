@@ -81,6 +81,28 @@ describe("firm data", () => {
           expect(firm.sponsored.paidThrough).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         }
       });
+
+      it("records contact details in a form the links can use", () => {
+        const contact = firm.contact;
+        if (!contact) return;
+        // A block with nothing to reach the firm by should not exist.
+        expect(contact.phone ?? contact.whatsapp ?? contact.email ?? contact.page).toBeTruthy();
+        // Country code and number, digits only: goes straight into tel: and wa.me links.
+        for (const number of [contact.phone, contact.whatsapp]) {
+          if (number !== undefined) expect(number).toMatch(/^\+[1-9]\d{7,14}$/);
+        }
+        if (contact.email !== undefined) {
+          expect(contact.email).toMatch(/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/);
+        }
+        if (contact.page !== undefined) {
+          expect(new URL(contact.page).protocol).toBe("https:");
+          // The contact page is the firm’s own, not a directory’s.
+          const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+          expect(host(contact.page)).toBe(host(firm.website));
+        }
+        expect(contact.read).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(Number.isNaN(Date.parse(contact.read))).toBe(false);
+      });
     });
   }
 });

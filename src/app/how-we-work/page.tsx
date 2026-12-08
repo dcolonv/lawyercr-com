@@ -51,6 +51,11 @@ export default function HowWeWorkPage() {
         </li>
         <li>The year it says it was founded and other countries where it says it has offices.</li>
         <li>One sentence of our own that describes the firm in neutral words.</li>
+        <li>
+          The phone number, WhatsApp line, email address and contact page its website gives for
+          reaching the office, behind the listing&rsquo;s Contact button. WhatsApp appears only
+          when the site itself says the number is on WhatsApp.
+        </li>
         <li>The pages where we read all of this, and the date.</li>
       </ul>
 
@@ -70,8 +75,10 @@ export default function HowWeWorkPage() {
           no basis for our own.
         </li>
         <li>
-          <strong>Individual lawyers.</strong> Entries are firms. We do not publish the names,
-          emails or phone numbers of individual lawyers.
+          <strong>Individual lawyers.</strong> Entries are firms. The contact details in a
+          listing are the ones a firm&rsquo;s website gives for its office; we take nothing from a
+          lawyer&rsquo;s own profile page. A one-lawyer office sometimes publishes that
+          lawyer&rsquo;s address as the office address, and then that is what its listing shows.
         </li>
         <li>
           <strong>Prices.</strong> Fees depend on the work. The legal minimums are in{" "}

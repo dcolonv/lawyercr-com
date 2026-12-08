@@ -8,7 +8,7 @@ A directory of Costa Rican law firms for foreigners, a notary fee and closing co
 
 - **Nothing invented.** Every fact about a firm was read on the firm's own website. Every legal fact and amount comes from a statute, decree or official page, linked on the page that uses it. If it cannot be verified, leave it out.
 - **No praise, no ratings, no rankings.** A listing states facts. `src/lib/firms.test.ts` rejects advertising words in a summary.
-- **Entries are firms, not people.** Do not add names, emails or phone numbers of individual lawyers.
+- **Entries are firms, not people.** A listing's `contact` block holds only what the firm's own site gives for reaching the office (contact page, header or footer): never a detail from a lawyer's profile page, a directory or an embassy list. WhatsApp only when the site links or labels the number as WhatsApp. If the site states a value two ways (a link that disagrees with its label), leave it out and say why in a comment.
 - **Paid placement is labeled.** A firm with a `sponsored` block is shown first with a "Sponsored" stamp and `rel="sponsored nofollow"`. Never sell leads, take a share of fees, or sell position without the label: the bar's ethics code and the fee decree forbid the first two.
 - **Not legal advice.** Guides and tools carry the `NotLegalAdvice` line and a date.
 
@@ -40,11 +40,12 @@ A directory of Costa Rican law firms for foreigners, a notary fee and closing co
 
 1. Open the firm's own website. Record only what it states: name as written, office towns in Costa Rica, the practice areas it lists (mapped to ids in `taxonomy.ts`), the languages the site is published in, and languages it says it works in.
 2. Write one neutral sentence for `summary`. Put the pages you read in `sources` and today's date in `lastVerified`.
-3. Add `listedIn` only when the firm's web address appears in an embassy's published list.
-4. Keep the array in id order. Run `pnpm test`.
-5. If the change makes a practice area or region reach three firms (or drop below), `route-slugs.test.ts` fails and prints the list to put in `src/data/route-slugs.json`. A new page also needs its text in `src/content/list-pages.tsx`.
+3. Fill `contact` from the firm's contact page (phone and WhatsApp as `+506########`, email in lowercase, the contact page's address) with today's date in `contact.read`, and add that page to `sources`. Leave the block out if the site gives nothing for the office.
+4. Add `listedIn` only when the firm's web address appears in an embassy's published list.
+5. Keep the array in id order. Run `pnpm test`.
+6. If the change makes a practice area or region reach three firms (or drop below), `route-slugs.test.ts` fails and prints the list to put in `src/data/route-slugs.json`. A new page also needs its text in `src/content/list-pages.tsx`.
 
-To recheck a firm, reread its `sources`, fix what changed and update `lastVerified`. To remove one, delete its entry.
+To recheck a firm, reread its `sources`, fix what changed and update `lastVerified` (and `contact.read` if you reread the contact details; rereading only those does not change `lastVerified`). To remove one, delete its entry.
 
 ## Adding a guide
 
@@ -70,6 +71,7 @@ Add its folder under `src/app`, set its metadata with `pageMetadata()`, and add 
 - The menu is `src/components/SiteNav.tsx`, a client component that marks the current section with `aria-current`. It sits in `<Suspense>` in the header because it reads the address.
 - Below 640px the header is one row: the list of sections is a `popover` that the Menu button opens (`.site-menu` in `globals.css`), so it works before scripts load. `SiteNav` closes it when a link is followed, because the header stays in place between pages.
 - Phones come first on list pages: everything above the first firm is a scroll. On `/lawyers` the selects sit behind a bar below 768px (`DirectoryView`; a button in the browser, a checkbox and label in the server-rendered fallback, same height in both). On practice-area and region pages the list comes before the explanation, so the text in `list-pages.tsx` must not say where on the page the firms are ("the firms on this page", never "below").
+- A listing's Contact button opens `ContactMenu`, a `popover` with no client state (it renders on the server and inside the client filter). `.contact-menu` in `globals.css` draws it three ways: a bottom sheet below 640px, a centered box above, and a menu anchored under the button where the browser supports anchor positioning. After changing it, open it at phone and desktop widths.
 - Form controls are at least 44px tall; links that stand alone are at least 24px tall (`inline-block py-1`).
 
 ## Commands

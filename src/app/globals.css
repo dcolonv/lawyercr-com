@@ -167,6 +167,127 @@
     padding-inline: 1rem;
   }
 
+  /*
+   * A listing's Contact menu, a popover. Three drawings, widest support first:
+   * a sheet along the bottom of a phone screen; from 40rem, a box in the
+   * middle of the screen; and where the browser can anchor one element to
+   * another, a menu hanging under its button instead of that box.
+   */
+  .contact-menu {
+    position: fixed;
+    inset: auto 0.75rem 0.75rem;
+    width: auto;
+    max-height: calc(100dvh - 1.5rem);
+    margin: 0;
+    padding: 1rem 1rem 1.1rem;
+    color: var(--color-ink);
+    background: var(--color-sheet);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 3px;
+    box-shadow: 0 10px 28px rgb(20 30 51 / 0.16);
+  }
+
+  .contact-menu::backdrop {
+    background: rgb(20 30 51 / 0.32);
+  }
+
+  /* The menu's contents. Element selectors, because the menu is in the page once per firm. */
+  .contact-menu > p:first-child {
+    font-family: var(--font-display);
+    font-stretch: 86%;
+    font-weight: 700;
+    font-size: 1.1875rem;
+    line-height: 1.2;
+  }
+
+  .contact-menu ul {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .contact-menu li {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .contact-menu li a {
+    display: grid;
+    grid-template-columns: 6.75rem 1fr;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.75rem 0.25rem;
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .contact-menu li a:hover {
+    background: var(--color-wash);
+  }
+
+  .contact-menu li b {
+    font-stretch: 90%;
+    font-weight: 700;
+  }
+
+  .contact-menu li span {
+    min-width: 0;
+    font-size: 1.0625rem;
+    font-stretch: 92%;
+    color: var(--color-stamp);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-menu > .label {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .contact-menu .contact-close {
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  @media (min-width: 40rem) {
+    .contact-menu {
+      inset: 0;
+      width: min(24rem, calc(100vw - 2rem));
+      height: fit-content;
+      margin: auto;
+    }
+
+    @supports (position-area: bottom) and (anchor-name: --a) {
+      /* Fixed, so "does it fit" is judged against the window and it can open upward. */
+      .contact-menu {
+        inset: auto;
+        position-area: bottom span-left;
+        position-try-fallbacks: flip-block;
+        width: max-content;
+        min-width: 18rem;
+        max-width: 26rem;
+        margin: 0.4rem 0;
+      }
+
+      .contact-menu::backdrop {
+        background: transparent;
+      }
+
+      /* A tap outside or Escape closes a menu; only the sheet and the box need a button. */
+      .contact-menu .contact-close {
+        display: none;
+      }
+    }
+  }
+
+  /* Filled while its menu is open, like the header's Menu button. */
+  .contact-button:has(+ .contact-menu:popover-open) {
+    color: var(--color-sheet);
+    background: var(--color-ink);
+  }
+
   /* Filled while its menu is open, so the same button reads as the way to close it. */
   header:has(.site-menu:popover-open) .menu-button {
     color: var(--color-sheet);

@@ -55,6 +55,7 @@ export function firmList(name: string, path: string, list: readonly Firm[]): Rec
         "@type": "LegalService",
         name: firm.name,
         url: firm.website,
+        ...(firm.contact?.phone ? { telephone: firm.contact.phone } : {}),
         address: firm.offices.map((office) => ({
           "@type": "PostalAddress",
           addressLocality: office.city,

@@ -78,6 +78,8 @@ A directory of law firms in Costa Rica for foreigners, with the tools a foreigne
 - **Privacy, Terms and Disclosure are starting points,** not reviewed by a lawyer. The terms name no governing law.
 - **The site calls itself an independent publication** and names no person or company, because no publisher was set. To name one, fill `publisherName` in `src/site.config.ts` and read `/about` again.
 - **Firms were not contacted.** Each is listed from its own public website. A firm may object; the published answer is removal on request, so act on those emails promptly.
+- **Contact details (added 8 December 2026).** Each listing has a Contact button with the phone, WhatsApp line, email and contact page the firm's own site gives for its office: 47 of 48 firms have at least one (43 phone, 16 WhatsApp, 39 email, 38 contact page). BLP has none because its site refuses automated readers and the test browser alike; it shows a plain Website button. Two values were left out because the firm's own page states them two ways: Aguilar Castillo Love's email (the link says info@, the text says inf@) and Kelso.Legal's phone (the text says 2665-0463, the link dials 2666-0463). No number was dialed and no message was sent, so a line that is published but out of service would not have been caught. A one-lawyer office's published address sometimes carries the lawyer's name; that is what the listing shows, and `/how-we-work` says so.
+- **Page weight of `/lawyers`.** The page holds the list twice (the HTML and the data the filter takes over with) and is 573 KB uncompressed, 54 KB compressed. The checker warns at 600 KB, which two or three more firms will reach. When it does, the next step is paging the list or a lighter first render, not trimming entries.
 
 **Not confirmed, and said so on the page**
 
@@ -134,11 +136,12 @@ The next guides worth writing, in order of expected value. Demand is inferred, n
 
 **More firms.** The directory is the reason to come back. Names that came up during research and were not read against the listing rule before launch, to look up and check on their own websites: Caoba Legal, Lexincorp, LatinAlliance, Cordero & Cordero, and any firm with an office in Limón or on the Caribbean coast. Nothing about them has been verified. The embassy lists on `/official-lists` are the best source of further candidates.
 
-**Rechecks.** Reread every firm's `sources` at least twice a year and update `lastVerified`. Recheck the fee decree, the transfer charges and the embassy lists on the same schedule; each has its own "checked" date in the data.
+**Rechecks.** Reread every firm's `sources` at least twice a year and update `lastVerified`, and its contact details with them (`contact.read`): phone numbers and WhatsApp lines change more often than practice areas. Recheck the fee decree, the transfer charges and the embassy lists on the same schedule; each has its own "checked" date in the data.
 
 ## 7. Feature roadmap
 
 - A script that lists firms whose `lastVerified` is older than six months.
+- Counting Contact clicks per firm and channel (Vercel Analytics custom events). It is the number a firm would ask for before paying for a sponsored listing. Off today: it changes what the privacy page has to say, so switch it on deliberately.
 - Mortgage charges in the calculator, once each rate is confirmed against its statute.
 - A second calculator for the lawyers' general fee scale in court cases.
 - Firm-submitted listings with a review step. Needs a form handler or an inbox routine; no paid service is required for the second.

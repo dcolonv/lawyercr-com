@@ -13,6 +13,17 @@ export function formatDate(iso: string, style: "short" | "long" = "short"): stri
   return dateFormats[style].format(date);
 }
 
+/** "https://www.example.com/en/offices/" -> "example.com/en/offices" */
+export function displayUrl(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
+
+/** "+50622570006" -> "+506 2257 0006". A number from another country is printed as stored. */
+export function formatPhone(number: string): string {
+  const local = /^\+506(\d{4})(\d{4})$/.exec(number);
+  return local ? `+506 ${local[1]} ${local[2]}` : number;
+}
+
 /** "a", "a and b", "a, b and c". */
 export function joinList(items: readonly string[], conjunction = "and"): string {
   if (items.length <= 1) return items.join("");

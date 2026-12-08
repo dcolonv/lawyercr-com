@@ -33,8 +33,15 @@ export const firms: Firm[] = [
       "https://aglegal.com/location-costa-rica/",
       "https://aglegal.com/our-services/",
       "https://aglegal.com/history/",
+      "https://aglegal.com/contact/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622570006",
+      email: "info@aglegal.com",
+      page: "https://aglegal.com/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "aguilar-castillo-love",
@@ -68,8 +75,15 @@ export const firms: Firm[] = [
     sources: [
       "https://www.aguilarcastillolove.com/our-offices",
       "https://www.aguilarcastillolove.com/our-practice-areas",
+      "https://www.aguilarcastillolove.com/contact",
     ],
     lastVerified: "2026-12-07",
+    // No email: the firm's page links info@ but prints inf@, so neither is recorded.
+    contact: {
+      phone: "+50622223838",
+      page: "https://www.aguilarcastillolove.com/contact",
+      read: "2026-12-08",
+    },
   },
   {
     id: "alta",
@@ -89,6 +103,12 @@ export const firms: Firm[] = [
       "https://altalegal.com/areasdepractica/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50640362000",
+      email: "costarica@altalegal.com",
+      page: "https://altalegal.com/contacto/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "american-law-partners",
@@ -109,8 +129,16 @@ export const firms: Firm[] = [
       "https://americanlawpartners.com/legal-services-law-offices-in-costa-rica/",
       "https://americanlawpartners.com/",
       "https://americanlawpartners.com/about-american-law-partners/",
+      "https://americanlawpartners.com/contact-american-law-partners/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50660100003",
+      whatsapp: "+50660100003",
+      email: "info@americanlawpartners.com",
+      page: "https://americanlawpartners.com/contact-american-law-partners/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "angulo-ruiz-law",
@@ -126,6 +154,11 @@ export const firms: Firm[] = [
       "Law office in Playa Sámara serving expatriates, listing immigration, business formation, real estate and legal document services in Spanish, English and French.",
     sources: ["https://guanacastelaw.com/"],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50660408395",
+      email: "info@guanacastelaw.com",
+      read: "2026-12-08",
+    },
   },
   {
     id: "arias",
@@ -152,6 +185,12 @@ export const firms: Firm[] = [
       "https://ariaslaw.com/en/about-us",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50640362800",
+      email: "contact.costarica@ariaslaw.com",
+      page: "https://ariaslaw.com/en/contact-us",
+      read: "2026-12-08",
+    },
   },
   {
     id: "arturo-blanco-law-office",
@@ -170,6 +209,12 @@ export const firms: Firm[] = [
       "https://arturoblancolaw.com/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622832020",
+      email: "ablanco@arturoblancolaw.com",
+      page: "https://arturoblancolaw.com/contact-us/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "bga-abogados",
@@ -184,8 +229,17 @@ export const firms: Firm[] = [
     founded: 1997,
     summary:
       "Curridabat firm that describes itself as focused on corporate law and litigation and also lists family, inheritance and probate, immigration, criminal, labor and notary services.",
-    sources: ["https://bgacorp.com/en/contact/", "https://bgacorp.com/en/home/"],
+    sources: [
+      "https://bgacorp.com/en/contact/",
+      "https://bgacorp.com/en/home/",
+    ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622800606",
+      email: "info@bgacorp.com",
+      page: "https://bgacorp.com/en/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "blp",
@@ -236,6 +290,13 @@ export const firms: Firm[] = [
       "https://brigliaabogados.com/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622534228",
+      whatsapp: "+50688509898",
+      email: "gregoriodirector@brigliaabogados.com",
+      page: "https://brigliaabogados.com/contacto/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "bufete-de-costa-rica",
@@ -251,6 +312,10 @@ export const firms: Firm[] = [
       "Heredia office of lawyers and notaries litigating criminal, civil, family, labor, commercial and tax matters and offering notarial acts such as deeds, powers of attorney and wills.",
     sources: ["https://bufetedecostarica.com/"],
     lastVerified: "2026-12-07",
+    contact: {
+      whatsapp: "+50663931738",
+      read: "2026-12-08",
+    },
   },
   {
     id: "central-law",
@@ -283,8 +348,15 @@ export const firms: Firm[] = [
     sources: [
       "https://central-law.com/portfolio/central-law-costa-rica/",
       "https://central-law.com/practice-area/",
+      "https://central-law.com/contact-us/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622247800",
+      email: "info@central-law.com",
+      page: "https://central-law.com/contact-us/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "clare-facio-legal",
@@ -300,8 +372,17 @@ export const firms: Firm[] = [
     founded: 2019,
     summary:
       "Law firm with offices in San José and Tamarindo listing business, real estate, tax, intellectual property, criminal, labor, family, immigration and notarial services, with a site in three languages.",
-    sources: ["https://clarefacio.com/en/", "https://clarefacio.com/en/our-team/"],
+    sources: [
+      "https://clarefacio.com/en/",
+      "https://clarefacio.com/en/our-team/",
+    ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50640520600",
+      whatsapp: "+50640520600",
+      email: "info@clarefacio.com",
+      read: "2026-12-08",
+    },
   },
   {
     id: "consortium-legal",
@@ -330,6 +411,12 @@ export const firms: Firm[] = [
       "https://consortiumlegal.com/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622890750",
+      email: "costarica@consortiumlegal.com",
+      page: "https://consortiumlegal.com/contacto/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "cpg-legal",
@@ -343,8 +430,18 @@ export const firms: Firm[] = [
     statedLanguages: ["en", "es"],
     summary:
       "Bilingual Escazú law firm centered on family and civil litigation, also listing criminal and labor litigation, corporate, real estate, immigration, notary services and wills and probate.",
-    sources: ["https://pirielegal.com/contact/", "https://pirielegal.com/"],
+    sources: [
+      "https://pirielegal.com/contact/",
+      "https://pirielegal.com/",
+    ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50688372631",
+      whatsapp: "+50688372631",
+      email: "cpirie@pirielegal.com",
+      page: "https://pirielegal.com/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "dentons",
@@ -365,6 +462,10 @@ export const firms: Firm[] = [
       "https://www.dentons.com/en/global-presence/latin-america-and-the-caribbean/costa-rica",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50625039800",
+      read: "2026-12-08",
+    },
   },
   {
     id: "despacho-tiffer",
@@ -392,6 +493,12 @@ export const firms: Firm[] = [
       "https://www.doctortiffer.com/index2.html",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622335359",
+      email: "carlos@doctortiffer.com",
+      page: "https://www.doctortiffer.com/contactenos.htm",
+      read: "2026-12-08",
+    },
   },
   {
     id: "ecija-costa-rica",
@@ -428,8 +535,15 @@ export const firms: Firm[] = [
     sources: [
       "https://www.ecija.com/presencia-internacional/costa-rica/",
       "https://www.ecija.com/cr/nuestros-servicios/",
+      "https://www.ecija.com/cr/contacto-costa-rica/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50640001141",
+      email: "hola.costarica@ecija.com",
+      page: "https://www.ecija.com/cr/contacto-costa-rica/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "erp-lawyers-associates",
@@ -447,8 +561,16 @@ export const firms: Firm[] = [
     sources: [
       "https://erplawyers.com/en/home",
       "https://erplawyers.com/en/companies",
+      "https://erplawyers.com/contacto",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50625201122",
+      whatsapp: "+50687231122",
+      email: "info@erplawyers.com",
+      page: "https://erplawyers.com/contacto",
+      read: "2026-12-08",
+    },
   },
   {
     id: "facio-canas",
@@ -471,6 +593,12 @@ export const firms: Firm[] = [
       "https://www.fayca.com/legacy",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622833030",
+      email: "contacto@fayca.com",
+      page: "https://www.fayca.com/contact-us",
+      read: "2026-12-08",
+    },
   },
   {
     id: "fortuna-lawyer",
@@ -490,6 +618,13 @@ export const firms: Firm[] = [
       "https://fortunalawyer.com/about",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50686572662",
+      whatsapp: "+50686572662",
+      email: "berlan@fortunalawyer.com",
+      page: "https://fortunalawyer.com/contact",
+      read: "2026-12-08",
+    },
   },
   {
     id: "fragomen",
@@ -539,6 +674,10 @@ export const firms: Firm[] = [
       "Costa Rica office of an international immigration-only firm, handling residency, work permits, visas and citizenship matters for companies and individuals.",
     sources: ["https://www.fragomen.com/offices/san-jose.html"],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50641056500",
+      read: "2026-12-08",
+    },
   },
   {
     id: "garciabodan",
@@ -558,6 +697,11 @@ export const firms: Firm[] = [
       "https://garciabodan.com/areas-de-practica/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50640016878",
+      page: "https://garciabodan.com/contactanos/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "glc-abogados",
@@ -582,6 +726,13 @@ export const firms: Firm[] = [
       "https://glcabogados.com/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50621053100",
+      whatsapp: "+50671785533",
+      email: "info@glcabogados.com",
+      page: "https://glcabogados.com/solicitar-informacion/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "gm-attorneys",
@@ -602,8 +753,16 @@ export const firms: Firm[] = [
     sources: [
       "https://gmattorneyscr.com/",
       "https://gmattorneyscr.com/practice-areas",
+      "https://gmattorneyscr.com/contact-us",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50641084070",
+      whatsapp: "+50626532155",
+      email: "info@gmattorneyscr.com",
+      page: "https://gmattorneyscr.com/contact-us",
+      read: "2026-12-08",
+    },
   },
   {
     id: "guanacaste-legal",
@@ -622,6 +781,11 @@ export const firms: Firm[] = [
       "https://www.guanacastelegal.com/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50689647536",
+      email: "info@guanacastelegal.com",
+      read: "2026-12-08",
+    },
   },
   {
     id: "invicta-legal",
@@ -651,6 +815,11 @@ export const firms: Firm[] = [
       "https://www.invicta.legal/contact/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50640565050",
+      page: "https://www.invicta.legal/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "jara-rico",
@@ -669,6 +838,12 @@ export const firms: Firm[] = [
       "https://jararicofirm.com/en/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622210122",
+      whatsapp: "+50687462888",
+      page: "https://jararicofirm.com/contactenos/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "kelso-legal",
@@ -690,6 +865,12 @@ export const firms: Firm[] = [
       "Law firm in Liberia, Guanacaste, listing real estate, business structuring, contracts, employment, intellectual property and notary services, with a site in English, Spanish and French.",
     sources: ["https://www.kelso.legal/"],
     lastVerified: "2026-12-07",
+    // No phone: the firm's page prints 2665-0463 but its link dials 2666-0463, so neither is recorded.
+    contact: {
+      whatsapp: "+50683435353",
+      email: "info@kelso.legal",
+      read: "2026-12-08",
+    },
   },
   {
     id: "lang-asociados",
@@ -715,6 +896,12 @@ export const firms: Firm[] = [
       "https://langcr.com/the-firm/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50621036000",
+      email: "info@langcr.com",
+      page: "https://langcr.com/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "law-costa-rica",
@@ -733,6 +920,12 @@ export const firms: Firm[] = [
       "https://www.law-costarica.com/en/index.php",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50683328787",
+      email: "fm@law-costarica.com",
+      page: "https://www.law-costarica.com/en/law-costa-rica-lawyers-notaries.php",
+      read: "2026-12-08",
+    },
   },
   {
     id: "libre-verdad",
@@ -749,8 +942,16 @@ export const firms: Firm[] = [
     sources: [
       "https://www.libreverdad.com/",
       "https://www.libreverdad.com/about-us/",
+      "https://www.libreverdad.com/contact/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50686813150",
+      whatsapp: "+50686813150",
+      email: "info@libreverdad.com",
+      page: "https://www.libreverdad.com/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "melendez-bonilla",
@@ -767,8 +968,16 @@ export const firms: Firm[] = [
     sources: [
       "https://www.costaricalawyer.com/",
       "https://www.costaricalawyer.com/firm.html",
+      "https://www.costaricalawyer.com/contact.html",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622242800",
+      whatsapp: "+50660814545",
+      email: "lawyer@costaricalawyer.com",
+      page: "https://www.costaricalawyer.com/contact.html",
+      read: "2026-12-08",
+    },
   },
   {
     id: "nassar-abogados",
@@ -794,6 +1003,11 @@ export const firms: Firm[] = [
       "https://www.nassarabogados.com/en/our-areas",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622572929",
+      email: "info@nassarabogados.com",
+      read: "2026-12-08",
+    },
   },
   {
     id: "ncc-abogados",
@@ -814,8 +1028,15 @@ export const firms: Firm[] = [
       "https://nccabogados.com/branches/",
       "https://nccabogados.com/practice-areas/",
       "https://nccabogados.com/about-us/",
+      "https://nccabogados.com/contact/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50683050652",
+      email: "info@nccabogados.com",
+      page: "https://nccabogados.com/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "oller-abogados",
@@ -836,8 +1057,18 @@ export const firms: Firm[] = [
     ],
     summary:
       "San José firm focused on corporate and public law, listing commercial law, mergers and acquisitions, litigation and arbitration, tax strategy, immigration, public procurement, real estate and labor services.",
-    sources: ["https://ollerabogados.com/contact/", "https://ollerabogados.com/"],
+    sources: [
+      "https://ollerabogados.com/contact/",
+      "https://ollerabogados.com/",
+    ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622571290",
+      whatsapp: "+50622571290",
+      email: "info@ollerabogados.com",
+      page: "https://ollerabogados.com/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "p-law-group",
@@ -856,6 +1087,11 @@ export const firms: Firm[] = [
       "https://plawcr.com/practice-areas/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622882189",
+      page: "https://plawcr.com/contact-us/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "pacific-coast-law",
@@ -872,8 +1108,15 @@ export const firms: Firm[] = [
     sources: [
       "https://pacificcoastlawcostarica.com/",
       "https://pacificcoastlawcostarica.com/our-services/",
+      "https://pacificcoastlawcostarica.com/contact-us/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50627870446",
+      email: "info@pacificcoastlawcostarica.com",
+      page: "https://pacificcoastlawcostarica.com/contact-us/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "quatro-legal",
@@ -892,8 +1135,17 @@ export const firms: Firm[] = [
     statedLanguages: [],
     summary:
       "Multidisciplinary firm headquartered in Escazú with five further offices around Costa Rica, listing real estate, immigration, labor, corporate, intellectual property, estate planning, family law and dispute resolution services.",
-    sources: ["https://quatro.legal/contact/", "https://quatro.legal/services/"],
+    sources: [
+      "https://quatro.legal/contact/",
+      "https://quatro.legal/services/",
+    ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50621037294",
+      email: "info@quatro.legal",
+      page: "https://quatro.legal/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "reb-abogados",
@@ -917,6 +1169,13 @@ export const firms: Firm[] = [
       "https://rebabogados.com/en/nosotros/",
     ],
     lastVerified: "2026-12-07",
+    // No WhatsApp: the firm publishes one per office (Jacó, Atenas), not a general one.
+    contact: {
+      phone: "+50622047080",
+      email: "info@rebabogados.com",
+      page: "https://rebabogados.com/en/contactenos/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "sap-legal",
@@ -934,8 +1193,16 @@ export const firms: Firm[] = [
       "https://www.sap.cr/",
       "https://www.sap.cr/servicios/",
       "https://www.sap.cr/nosotros/",
+      "https://www.sap.cr/contacto/",
     ],
     lastVerified: "2026-12-07",
+    // The WhatsApp line is the one the firm labels for English.
+    contact: {
+      whatsapp: "+50688217744",
+      email: "info@sap.cr",
+      page: "https://www.sap.cr/contacto/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "sfera-global",
@@ -967,8 +1234,14 @@ export const firms: Firm[] = [
     sources: [
       "https://sferaglobal.io/offices/",
       "https://sferaglobal.io/services/",
+      "https://sferaglobal.io/contact-us/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      email: "infoes@sferaglobal.io",
+      page: "https://sferaglobal.io/contact-us/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "simple-legal-consulting",
@@ -991,8 +1264,15 @@ export const firms: Firm[] = [
     sources: [
       "https://www.simple-legal.consulting/offices",
       "https://www.simple-legal.consulting/",
+      "https://www.simple-legal.consulting/contact",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50661826836",
+      email: "hd@simple-legal.consulting",
+      page: "https://www.simple-legal.consulting/contact",
+      read: "2026-12-08",
+    },
   },
   {
     id: "soley-saborio-abogados",
@@ -1013,6 +1293,12 @@ export const firms: Firm[] = [
       "https://www.soley-saborio.com/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50640002729",
+      email: "info@soley-saborio.com",
+      page: "https://www.soley-saborio.com/Contact",
+      read: "2026-12-08",
+    },
   },
   {
     id: "tactic",
@@ -1040,6 +1326,12 @@ export const firms: Firm[] = [
       "https://tactic.legal/en/services/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50640524676",
+      email: "contact@tactic.legal",
+      page: "https://tactic.legal/en/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "uvita-law-firm",
@@ -1059,6 +1351,13 @@ export const firms: Firm[] = [
       "https://uvitalawfirm.com/about-us/",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50627438416",
+      whatsapp: "+50684347459",
+      email: "info@uvitalawfirm.com",
+      page: "https://uvitalawfirm.com/contact/",
+      read: "2026-12-08",
+    },
   },
   {
     id: "z-selva-y-asociados",
@@ -1077,6 +1376,11 @@ export const firms: Firm[] = [
       "https://en.zselvayasociados.com/areas-de-practicas",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50627770049",
+      email: "zuleykaselva@gmail.com",
+      read: "2026-12-08",
+    },
   },
   {
     id: "zurcher-odio-raven",
@@ -1102,5 +1406,11 @@ export const firms: Firm[] = [
       "https://www.zurcherodioraven.com/en-us/practice-areas",
     ],
     lastVerified: "2026-12-07",
+    contact: {
+      phone: "+50622013800",
+      email: "info@zurcherodioraven.com",
+      page: "https://www.zurcherodioraven.com/en-us/contact-us",
+      read: "2026-12-08",
+    },
   },
 ];

@@ -1,15 +1,11 @@
 import type { Firm } from "@/data/firm-types";
 import { languageNames, practiceAreaById } from "@/data/taxonomy";
 import { isSponsored, officeCities } from "@/lib/directory";
-import { joinList } from "@/lib/format";
-import { CheckedStamp, SponsoredStamp } from "@/components/Stamp";
+import { displayUrl, formatDate, joinList } from "@/lib/format";
+import { SponsoredStamp } from "@/components/Stamp";
+import { ContactMenu } from "./ContactMenu";
 
 const names = (codes: readonly string[]) => codes.map((code) => languageNames[code] ?? code);
-
-/** "https://www.example.com/en/offices/" -> "example.com/en/offices" */
-export function displayUrl(url: string): string {
-  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-}
 
 /** Short lists are named; long ones are counted, so one entry does not fill the page. */
 function abroad(countries: readonly string[] | undefined): string {
@@ -36,11 +32,16 @@ export function FirmEntry({ firm }: { firm: Firm }) {
   const sponsored = isSponsored(firm);
   return (
     <li id={firm.id} className="border-t border-rule py-7 first:border-t-0 first:pt-2">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h3 className="text-[1.625rem]">{firm.name}</h3>
-        <div className="flex flex-wrap items-center gap-4 pr-1">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <h3 className="text-[1.625rem]">{firm.name}</h3>
+          <p className="label mt-1">
+            Checked <time dateTime={firm.lastVerified}>{formatDate(firm.lastVerified)}</time>
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
           {sponsored ? <SponsoredStamp /> : null}
-          <CheckedStamp date={firm.lastVerified} />
+          <ContactMenu firm={firm} />
         </div>
       </div>
       <p className="mt-3 max-w-text">{firm.summary}</p>

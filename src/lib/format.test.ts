@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatColones, formatDate, joinList, latestDate } from "./format";
+import { displayUrl, formatColones, formatDate, formatPhone, joinList, latestDate } from "./format";
 
 describe("formatDate", () => {
   it("prints day, month and year without shifting the day", () => {
@@ -34,5 +34,19 @@ describe("formatColones", () => {
   it("groups thousands and keeps cents only when there are any", () => {
     expect(formatColones(1178750)).toContain("1,178,750");
     expect(formatColones(153237.5)).toContain("153,237.5");
+  });
+});
+
+describe("formatPhone", () => {
+  it("groups a Costa Rican number and leaves any other as stored", () => {
+    expect(formatPhone("+50622570006")).toBe("+506 2257 0006");
+    expect(formatPhone("+13056713768")).toBe("+13056713768");
+  });
+});
+
+describe("displayUrl", () => {
+  it("drops the scheme, www and a trailing slash", () => {
+    expect(displayUrl("https://www.example.com/en/offices/")).toBe("example.com/en/offices");
+    expect(displayUrl("https://example.cr/")).toBe("example.cr");
   });
 });

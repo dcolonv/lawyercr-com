@@ -73,8 +73,10 @@ export default function PrivacyPage() {
 
       <h2>Links to other sites</h2>
       <p>
-        Listings link to law firms&rsquo; own websites, and guides link to official sources. Those
-        sites have their own privacy practices.
+        Listings link to law firms&rsquo; own websites, and guides link to official sources. A
+        listing&rsquo;s Contact button opens your phone, your email program, WhatsApp or the
+        firm&rsquo;s contact page. What you say or send there goes to the firm, not to us, and
+        those sites and apps have their own privacy practices.
       </p>
       {affiliateOn ? (
         <p>
