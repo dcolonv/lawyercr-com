@@ -56,7 +56,9 @@ export const FirmEntry = memo(function FirmEntry({ firm, scope }: { firm: Firm; 
       <p className="mt-3 max-w-text">{firm.summary}</p>
       <dl className="mt-4 space-y-1.5 text-[1.0625rem] leading-[1.5]">
         <Field label="Offices">
-          {joinList(officeCities(firm))}
+          {firm.offices.length > 0
+            ? joinList(officeCities(firm))
+            : "No office address on the firm’s website"}
           {abroad(firm.otherCountries)}
         </Field>
         <Field label="Works on">

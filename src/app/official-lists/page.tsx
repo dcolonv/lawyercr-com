@@ -126,10 +126,10 @@ export default function OfficialListsPage() {
           <h2>Embassy lists and this directory</h2>
           <p>
             In <Link href="/lawyers">the directory</Link>, the line &ldquo;Also listed in&rdquo;
-            appears on {listedHere} firms. We add it only when the firm&rsquo;s own web address
-            appears in one of the five lists we compared the directory against: the U.S., U.K.,
-            German, French and Italian ones. An email address alone does not count. It is a fact
-            about the list, not a rating.
+            appears on {listedHere} firms. We add it only when the firm&rsquo;s own web address,
+            or an email address at the firm&rsquo;s own domain, appears in one of the five lists
+            we compared the directory against: the U.S., U.K., German, French and Italian ones.
+            It is a fact about the list, not a rating.
           </p>
           <p>
             The pages above were read on {formatDate(officialListsCheckedOn, "long")}. Embassies

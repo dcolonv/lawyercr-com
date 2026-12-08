@@ -129,6 +129,40 @@ export const firms: Firm[] = [
     },
   },
   {
+    id: "allan-garro-law",
+    name: "Allan Garro Law",
+    website: "https://garrolaw.com/",
+    // The site gives no office address, only the areas it covers, so no office is recorded.
+    offices: [],
+    practiceAreas: ["real-estate", "estate", "litigation", "corporate", "notary"],
+    siteLanguages: ["en"],
+    statedLanguages: [],
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+      {
+        label: "U.K. government list of lawyers (checked December 2026)",
+        url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+    ],
+    summary:
+      "Law office of attorney and notary Allan Garro, listing real estate, wills and probate, litigation, corporate law, credit and collections, and notary services; its site gives no office address and names the Central Valley and both coasts as coverage areas.",
+    sources: [
+      "https://garrolaw.com/contact-us/",
+      "https://garrolaw.com/practice-areas/",
+      "https://garrolaw.com/about-us/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50621001150",
+      email: "allan@garrolaw.com",
+      page: "https://garrolaw.com/contact-us/",
+      read: "2026-12-08",
+    },
+  },
+  {
     id: "alta",
     name: "ALTA",
     website: "https://altalegal.com/",
@@ -143,6 +177,10 @@ export const firms: Firm[] = [
       {
         label: "U.K. government list of lawyers (checked December 2026)",
         url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
+      },
+      {
+        label: "French Embassy list of lawyers (December 2025)",
+        url: "https://cr.diplomatie.gouv.fr/fr/presence-francaise/liste-des-avocatsnotaires-et-medecins-connus-de-lambassade",
       },
     ],
     summary:
@@ -325,6 +363,12 @@ export const firms: Firm[] = [
     siteLanguages: ["es", "en"],
     statedLanguages: [],
     otherCountries: ["El Salvador", "Panama", "Dominican Republic", "Honduras", "Guatemala", "Nicaragua"],
+    listedIn: [
+      {
+        label: "Italian Embassy list of reference lawyers",
+        url: "https://ambsanjose.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/lista-dei-legali-di-riferimento/",
+      },
+    ],
     summary:
       "Labor and employment law firm with its Costa Rica office in Colima de Tibás, advising private employers and public institutions and handling labor litigation, with offices in six other countries of the region.",
     sources: [
@@ -547,6 +591,10 @@ export const firms: Firm[] = [
         label: "U.K. government list of lawyers (checked December 2026)",
         url: "https://find-a-professional-service-abroad.service.csd.fcdo.gov.uk/find/lawyers",
       },
+      {
+        label: "French Embassy list of lawyers (December 2025)",
+        url: "https://cr.diplomatie.gouv.fr/fr/presence-francaise/liste-des-avocatsnotaires-et-medecins-connus-de-lambassade",
+      },
     ],
     summary:
       "Regional law firm with offices in Los Yoses, San José, and Escazú, listing corporate, tax, labor, immigration, banking, real estate, intellectual property, arbitration and litigation, and economic criminal law.",
@@ -728,6 +776,12 @@ export const firms: Firm[] = [
     siteLanguages: ["es", "de"],
     statedLanguages: ["es", "de", "en"],
     founded: 1983,
+    listedIn: [
+      {
+        label: "German Embassy list of lawyers and notaries (July 2026)",
+        url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
+      },
+    ],
     summary:
       "Small San José law office devoted mainly to criminal law, including defense, private prosecutions, appeals, extradition and prison matters, with a Spanish and German website.",
     sources: [
@@ -1212,6 +1266,12 @@ export const firms: Firm[] = [
     practiceAreas: ["real-estate", "immigration", "banking", "litigation", "corporate"],
     siteLanguages: ["en"],
     statedLanguages: [],
+    listedIn: [
+      {
+        label: "U.S. Embassy list of attorneys (2026)",
+        url: "https://cr.usembassy.gov/services/legal-assistance/",
+      },
+    ],
     summary:
       "Law firm, in full Investment Law Associates, with offices in San José and Playas del Coco, listing real estate, immigration, investment and banking transactions, litigation and dispute resolution, and corporate law.",
     sources: [
@@ -1608,6 +1668,41 @@ export const firms: Firm[] = [
       phone: "+50683050652",
       email: "info@nccabogados.com",
       page: "https://nccabogados.com/contact/",
+      read: "2026-12-08",
+    },
+  },
+  {
+    id: "niehaus-abogados",
+    name: "Niehaus Abogados",
+    website: "https://www.niehausabogados.com/",
+    offices: [
+      { city: "San José", region: "central-valley" },
+    ],
+    practiceAreas: ["corporate", "banking", "real-estate", "tax", "labor", "immigration", "ip", "litigation"],
+    siteLanguages: ["es"],
+    statedLanguages: ["es", "en"],
+    founded: 1974,
+    listedIn: [
+      // The German list names Dr. Walter Niehaus, who the site says directs the firm, with an email
+      // address at ninclaw.com, an earlier address of the firm that forwards to this site.
+      {
+        label: "German Embassy list of lawyers and notaries (July 2026)",
+        url: "https://san-jose.diplo.de/cr-de/service/anwaltsliste-2752696",
+      },
+    ],
+    summary:
+      "San José law firm in Barrio Dent, founded in 1974, listing commercial and corporate advice, banking and securities, real estate and project development, tax, labor, immigration, intellectual property, public contracting and dispute resolution.",
+    // The site is one page that draws its sections in the browser: their own addresses
+    // (/preguntas-frecuentes/, /nuestro-equipo/, /contacto/) open for a visitor but answer 404
+    // to a plain request, so only the home page is linked. The office is in an answer under
+    // "Preguntas frecuentes" that stays closed until clicked; the languages are under "Nuestro equipo".
+    sources: [
+      "https://www.niehausabogados.com/",
+    ],
+    lastVerified: "2026-12-08",
+    contact: {
+      phone: "+50672822426",
+      email: "info@niehausabogados.com",
       read: "2026-12-08",
     },
   },

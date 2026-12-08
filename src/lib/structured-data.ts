@@ -56,11 +56,15 @@ export function firmList(name: string, path: string, list: readonly Firm[]): Rec
         name: firm.name,
         url: firm.website,
         ...(firm.contact?.phone ? { telephone: firm.contact.phone } : {}),
-        address: firm.offices.map((office) => ({
-          "@type": "PostalAddress",
-          addressLocality: office.city,
-          addressCountry: "CR",
-        })),
+        ...(firm.offices.length > 0
+          ? {
+              address: firm.offices.map((office) => ({
+                "@type": "PostalAddress",
+                addressLocality: office.city,
+                addressCountry: "CR",
+              })),
+            }
+          : {}),
       },
     })),
   };

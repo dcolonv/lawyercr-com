@@ -38,10 +38,10 @@ A directory of Costa Rican law firms for foreigners, a notary fee and closing co
 
 ## Adding or changing a firm
 
-1. Open the firm's own website. Record only what it states: name as written, office towns in Costa Rica, the practice areas it lists (mapped to ids in `taxonomy.ts`), the languages the site is published in, and languages it says it works in.
+1. Open the firm's own website. Record only what it states: name as written, office towns in Costa Rica (if the site gives no office address, leave `offices` empty and say "no office address" in the summary; never take a town from an embassy list or a directory), the practice areas it lists (mapped to ids in `taxonomy.ts`), the languages the site is published in, and languages it says it works in.
 2. Write one neutral sentence for `summary`. Put the pages you read in `sources` and today's date in `lastVerified`.
 3. Fill `contact` from the firm's contact page (phone and WhatsApp as `+506########`, email in lowercase, the contact page's address) with today's date in `contact.read`, and add that page to `sources`. Leave the block out if the site gives nothing for the office.
-4. Add `listedIn` only when the firm's web address appears in an embassy's published list. An email address alone does not count. The lists compared, and the firms on them that were not added, are in `docs/LAUNCH.md`; copy the label and address from an entry that already carries that list.
+4. Add `listedIn` only when an embassy's published list prints the firm's web address or an email address at the firm's own domain (a Gmail-type address does not count, nor does a name alone). The lists compared, and the firms on them that were not added, are in `docs/LAUNCH.md`; copy the label and address from an entry that already carries that list.
 5. Keep the array in id order. Run `pnpm test`.
 6. If the change makes a practice area or region reach three firms (or drop below), `route-slugs.test.ts` fails and prints the list to put in `src/data/route-slugs.json`. A new page also needs its text in `src/content/list-pages.tsx`.
 

@@ -21,10 +21,11 @@ export function ListingNotes() {
           number two different ways, the button leaves that detail out.
         </p>
         <p>
-          &ldquo;Also listed in&rdquo; appears when the firm&rsquo;s web address is in a list of
-          lawyers published by an embassy. Embassies say plainly that their lists are not
-          endorsements, and neither is this one. A firm pays nothing to be listed. If a firm pays
-          to be shown first, its entry carries a Sponsored stamp.
+          &ldquo;Also listed in&rdquo; appears when the firm&rsquo;s web address, or an email
+          address at its own domain, is in a list of lawyers published by an embassy. Embassies
+          say plainly that their lists are not endorsements, and neither is this one. A firm pays
+          nothing to be listed. If a firm pays to be shown first, its entry carries a Sponsored
+          stamp.
         </p>
         <p>
           Before you hire anyone, <Link href="/verify-a-lawyer">check the lawyer&rsquo;s license</Link>{" "}

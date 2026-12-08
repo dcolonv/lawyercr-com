@@ -30,8 +30,9 @@ describe("firm data", () => {
         expect(new URL(firm.website).protocol).toBe("https:");
       });
 
-      it("has at least one office in a known region, without repeats", () => {
-        expect(firm.offices.length).toBeGreaterThan(0);
+      it("has its offices in known regions, without repeats, or says it has no office address", () => {
+        // An empty list is allowed only for a site that gives no office address, and the reader is told.
+        if (firm.offices.length === 0) expect(firm.summary).toMatch(/no office address/);
         for (const office of firm.offices) {
           expect(office.city.trim()).not.toBe("");
           expect(isRegionId(office.region)).toBe(true);

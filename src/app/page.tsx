@@ -238,8 +238,8 @@ export default function HomePage() {
             <p>
               {siteConfig.name} is an independent publication. It is not a law firm, does not give
               legal advice and takes no commission from any firm for sending it clients. Firms are
-              listed free of charge when their own website states an office in Costa Rica and the
-              work they do, and every entry shows the date we last read those pages.
+              listed free of charge when their own website shows they practice in Costa Rica and
+              states the work they do, and every entry shows the date we last read those pages.
             </p>
             <p>
               <Link href="/about">About {siteConfig.name}</Link>,{" "}

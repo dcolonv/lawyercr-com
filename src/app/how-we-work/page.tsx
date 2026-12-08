@@ -30,10 +30,17 @@ export default function HowWeWorkPage() {
       <h2>Which firms are listed</h2>
       <p>A firm is listed when all of these are true:</p>
       <ul>
-        <li>It is a law firm or law office with an office in Costa Rica.</li>
+        <li>It is a law firm or law office in Costa Rica.</li>
         <li>It has a working website of its own.</li>
-        <li>That website states where the firm is and what legal work it does.</li>
+        <li>
+          That website shows the firm practices in Costa Rica and states what legal work it does.
+        </li>
       </ul>
+      <p>
+        Most firms&rsquo; websites also give an office address, and the listing names the town.
+        Where a website gives none, the listing says so, and that firm does not appear when you
+        filter by region.
+      </p>
       <p>
         Listing is free. Nobody has paid to be included, and a firm cannot pay to be included. The
         directory has {firms.length} firms today, last read on {formatDate(lastRead, "long")}. It
@@ -104,9 +111,9 @@ export default function HowWeWorkPage() {
 
       <h2>&ldquo;Also listed in&rdquo;</h2>
       <p>
-        This line appears when a firm&rsquo;s web address is in a list of lawyers published by an
-        embassy. We compared the directory with the U.S., U.K., German, French and Italian lists.
-        An email address alone does not count. Embassies say
+        This line appears when a firm&rsquo;s web address, or an email address at the firm&rsquo;s
+        own domain, is in a list of lawyers published by an embassy. We compared the directory with
+        the U.S., U.K., German, French and Italian lists. Embassies say
         their lists are not endorsements. <Link href="/official-lists">See the embassy lists</Link>.
       </p>
 

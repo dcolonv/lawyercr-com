@@ -85,7 +85,7 @@ export default function AdvertisePage() {
       <h2>Who can sponsor</h2>
       <p>
         A firm that meets <Link href="/how-we-work">the listing rule</Link>: a law firm or law
-        office in Costa Rica with its own website that states where it is and what it does. If
+        office in Costa Rica with its own website that states what legal work it does. If
         your firm is not listed yet, send us its website. That part is free.
       </p>
 

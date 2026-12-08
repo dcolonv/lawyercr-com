@@ -214,6 +214,24 @@ describe("widerFilters", () => {
   });
 });
 
+describe("a firm whose site gives no office address", () => {
+  const nowhere = firm({ id: "n", name: "Nowhere Legal", offices: [], siteLanguages: ["en"] });
+  const list = [...sample, nowhere];
+
+  it("is in the full list and found by name, matter and language", () => {
+    expect(findFirms(list, {})).toContain(nowhere);
+    expect(findFirms(list, { q: "nowhere" })).toEqual([nowhere]);
+    expect(findFirms(list, { matter: "corporate", lang: "en" })).toContain(nowhere);
+  });
+
+  it("matches no region, because the filter is about offices", () => {
+    for (const region of ["central-valley", "guanacaste", "central-pacific", "south-pacific", "caribbean", "northern"] as const) {
+      expect(findFirms(list, { region })).not.toContain(nowhere);
+    }
+    expect(officeCities(nowhere)).toEqual([]);
+  });
+});
+
 describe("officeCities", () => {
   it("keeps the order given and drops repeats", () => {
     expect(

@@ -31,7 +31,11 @@ export type Firm = {
   name: string;
   /** The firm’s home page, https. */
   website: string;
-  /** Offices in Costa Rica, as stated on the firm’s site. */
+  /**
+   * Offices in Costa Rica, as stated on the firm’s site. Empty when the site gives no
+   * office address: the listing then says so and the firm matches no region. A town is
+   * never taken from an embassy list or a directory.
+   */
   offices: { city: string; region: RegionId }[];
   /** Only the practice areas the firm’s site lists. */
   practiceAreas: PracticeAreaId[];
@@ -43,7 +47,10 @@ export type Firm = {
   founded?: number;
   /** Other countries where the firm says it has offices. */
   otherCountries?: string[];
-  /** Independent listings confirmed by loading the page. No rank or score is recorded. */
+  /**
+   * Embassy lists that print the firm’s web address, or an email address at the firm’s
+   * own domain, confirmed by loading the list. No rank or score is recorded.
+   */
   listedIn?: { label: string; url: string }[];
   /** One neutral sentence in our own words. No praise. */
   summary: string;
