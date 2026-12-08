@@ -11,6 +11,7 @@ const groups: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/notary-fee-calculator", label: "Notary fee calculator" },
       { href: "/official-lists", label: "Embassy lawyer lists" },
       { href: "/guides", label: "Guides" },
+      { href: "/agents", label: "Connect an AI assistant" },
     ],
   },
   {

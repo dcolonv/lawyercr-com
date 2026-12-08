@@ -24,6 +24,8 @@ export const siteConfig = {
     { href: "/verify-a-lawyer", label: "Verify a lawyer" },
     { href: "/notary-fee-calculator", label: "Fee calculator" },
     { href: "/guides", label: "Guides" },
+    // "AI" is in the label on purpose: on this site "agents" alone reads as real-estate agents.
+    { href: "/agents", label: "Try with AI" },
   ],
   monetization: {
     /** Google AdSense publisher ID, e.g. "ca-pub-1234567890123456". Empty = no ads, no ads.txt. */

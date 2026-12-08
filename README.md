@@ -9,6 +9,7 @@ The source of [lawyercr.com](https://lawyercr.com): a directory of law firms in 
 - **How to check a lawyer's license.** The two official registers, with the Spanish screens explained.
 - **Embassy lists of lawyers.** Which embassies publish one and where.
 - **Nine guides** on what lawyers and notaries do in Costa Rica, what the law lets them charge and when one is needed, each linked to its sources.
+- **An MCP server for AI agents** at `https://lawyercr.com/mcp`: an assistant such as Claude or ChatGPT can search the firms by matter, region, language or embassy list, read an entry with its contact details and sources, and work out closing costs. Read-only, no sign-in. [lawyercr.com/agents](https://lawyercr.com/agents) explains how to connect.
 - **Trust pages:** about, how firms are chosen and checked, contact, privacy, terms, how the site earns money, and sponsored listings.
 
 ## Rules for the content
@@ -45,6 +46,7 @@ pnpm build && pnpm start
 | Practice areas, regions, languages | `src/data/taxonomy.ts` |
 | Guides | `src/content/guides/` |
 | Fee scale and transfer costs | `src/lib/notary-fee.ts`, `src/lib/transfer-costs.ts` |
+| MCP server: endpoint, protocol, tools, setup steps shown on `/agents` | `src/app/mcp/route.ts`, `src/lib/mcp/` |
 | Every indexable page (sitemap and `llms.txt`) | `src/lib/site-pages.ts` |
 | Design tokens | `src/app/globals.css` |
 

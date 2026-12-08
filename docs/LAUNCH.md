@@ -30,8 +30,9 @@ A directory of law firms in Costa Rica for foreigners, with the tools a foreigne
 | Embassy lists | `/official-lists` |
 | Guides | 9, hub at `/guides` |
 | Trust pages | About, How we work, Contact, Privacy, Terms, Disclosure, Advertise |
+| For AI assistants | `/agents` (how to connect), and the MCP server itself at `/mcp` |
 
-38 indexable pages in all, plus `/sitemap.xml`, `/robots.txt`, `/feed.xml` and `/llms.txt`.
+39 indexable pages in all, plus `/sitemap.xml`, `/robots.txt`, `/feed.xml` and `/llms.txt`.
 
 ## 3. Changing the site
 
@@ -42,6 +43,7 @@ A directory of law firms in Costa Rica for foreigners, with the tools a foreigne
 - **Guides:** metadata in `src/content/guides/registry.ts`, text in `src/content/guides/<slug>.mdx`, slug in `src/data/route-slugs.json`. The guide then appears in the hub, the sitemap, the feed and `llms.txt`.
 - **Fee scale and transfer charges:** `src/lib/notary-fee.ts` and `src/lib/transfer-costs.ts`. Tests hold the worked examples.
 - **Commercial links:** `src/data/affiliates.ts`
+- **MCP server:** tools in `src/lib/mcp/tools.ts`, the setup steps printed on `/agents` in `src/lib/mcp/connect.ts`. New firms and guides reach the server by themselves: it reads the same data files.
 - Push to `main` and Vercel deploys.
 - Run locally: `pnpm install`, `pnpm dev`. Check before pushing: `pnpm lint && pnpm test && pnpm build`.
 
@@ -80,6 +82,15 @@ A directory of law firms in Costa Rica for foreigners, with the tools a foreigne
 - **Firms were not contacted.** Each is listed from its own public website. A firm may object; the published answer is removal on request, so act on those emails promptly.
 - **Contact details (added 8 December 2026).** Each listing has a Contact button with the phone, WhatsApp line, email and contact page the firm's own site gives for its office: 67 of 68 firms have at least one (63 phone, 21 WhatsApp, 59 email, 54 contact page). BLP has none because its site refuses automated readers and the test browser alike; it shows a plain Website button. Two values were left out because the firm's own page states them two ways: Aguilar Castillo Love's email (the link says info@, the text says inf@) and Kelso.Legal's phone (the text says 2665-0463, the link dials 2666-0463). No number was dialed and no message was sent, so a line that is published but out of service would not have been caught. A one-lawyer office's published address sometimes carries the lawyer's name; that is what the listing shows, and `/how-we-work` says so.
 - **Page weight of `/lawyers`.** 409,594 bytes uncompressed with 68 firms, about 6 KB a firm; the checker warns above 600,000. It was 591,605 until 8 December 2026, when the firm list became a client boundary (`FirmEntry.tsx`): the page used to carry every drawn entry twice, once as HTML and once in the data React starts from. The practice-area and region pages halved the same way. If the list ever approaches the limit again, the next step is paging it.
+
+**MCP server for AI assistants (added 8 December 2026)**
+
+- **What it is.** `https://lawyercr.com/mcp` answers AI agents: search firms by name, matter, office region, language or embassy list; read entries with contact details and sources; embassy lists; closing costs; guides; an overview. Read-only, no sign-in, no state, nothing logged by the site. `/agents` ("Try with AI" in the menu, a section on the home page, a footer link) explains it to a person. The tools are specified in `docs/SPEC.md` 3.3.
+- **Needs you: connect it once in your own Claude account.** The steps on `/agents` for Claude and ChatGPT were copied from Anthropic's and OpenAI's help pages on 8 December 2026 and were not clicked through, because that needs a signed-in account. In Claude: Customize, Connectors, "+ Add", "Add custom connector", paste the address, "No sign-in". If a menu reads differently, correct `src/lib/mcp/connect.ts`. The ChatGPT path needs a Business, Enterprise or Edu workspace.
+- **Decision to confirm: a sponsor gets no better place in agent answers.** The server returns every match A to Z and marks a sponsor with `sponsored: true`. `/advertise` and `/how-we-work` say so. Putting a paying firm first in what an AI assistant reads would be selling position where the reader cannot see the label, so it was left out; changing it means changing those two pages and `/agents` too.
+- **Not done: a listing in the MCP Registry.** It would make the server findable from inside some clients. It publishes under your identity and needs proof that you control the domain (a DNS TXT record on `lawyercr.com`, or a file served by the site), then a `server.json` with a `remotes` entry of type `streamable-http` and `mcp-publisher publish`. The steps are at https://modelcontextprotocol.io/registry/quickstart and https://modelcontextprotocol.io/registry/remote-servers.
+- **No rate limit.** The endpoint is the site's only request handler; each call is a small computation over data in memory, and a request body over 64 KB is refused. If it is ever abused, add a rate-limit rule for the path `/mcp` in the Vercel project's Firewall settings rather than in code, and say so on `/privacy` if the rule identifies callers.
+- **Recheck with the rest.** The setup steps carry their own date (`CONNECT_CHECKED_ON`). Reread each vendor page when rechecking firms. The MCP specification changes too: the server answers revision 2026-07-28 and the four before it; a client built for a later revision is told which ones are supported.
 
 **Not confirmed, and said so on the page**
 
@@ -149,6 +160,7 @@ The next guides worth writing, in order of expected value. Demand is inferred, n
 ## 7. Feature roadmap
 
 - A script that lists firms whose `lastVerified` is older than six months.
+- A listing for the MCP server in the MCP Registry (see section 5).
 - Counting Contact clicks per firm and channel (Vercel Analytics custom events). It is the number a firm would ask for before paying for a sponsored listing. Off today: it changes what the privacy page has to say, so switch it on deliberately.
 - Mortgage charges in the calculator, once each rate is confirmed against its statute.
 - A second calculator for the lawyers' general fee scale in court cases.

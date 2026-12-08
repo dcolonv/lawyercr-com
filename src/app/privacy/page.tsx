@@ -32,8 +32,8 @@ export default function PrivacyPage() {
         <li>There is nothing to sign up for, so we hold no names, passwords or profiles.</li>
         <li>
           There are no forms to send. The directory’s name search and filters and the fee
-          calculator run in your browser, on data already in the page. What you choose or type is
-          not sent to us.
+          calculator run in your browser, on data already in the page. What you choose or type
+          there is not sent to us.
         </li>
         <li>
           The search, the filters and the calculator keep their state in the page address, so
@@ -43,6 +43,21 @@ export default function PrivacyPage() {
           as part of the page request, like any address (see Hosting).
         </li>
       </ul>
+
+      <h2>AI assistants</h2>
+      <p>
+        The site has an address that AI assistants can connect to and search the directory through
+        (<Link href="/agents">how it works</Link>). If you connect yours, it sends this site the
+        search it decides to run: a legal matter, a region, a language, a firm&rsquo;s name, or a
+        property value for the fee calculation. It does not send your conversation.
+      </p>
+      <p>
+        The site answers and keeps none of it. There is no account and no cookie, and we do not
+        record what was asked. The request does pass through the host like any other (see
+        Hosting), and depending on the assistant it arrives from that company&rsquo;s servers or
+        from your own computer. What you type to the assistant, and what it does with the answer,
+        is governed by the company that runs it.
+      </p>
 
       <h2>Counting visits</h2>
       <p>

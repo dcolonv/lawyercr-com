@@ -232,6 +232,25 @@ export default function HomePage() {
       ) : null}
 
       <div className="border-t border-rule">
+        <Container className="grid gap-x-16 gap-y-6 py-14 lg:grid-cols-[1fr_1.15fr]">
+          <SectionHeading id="with-ai">Ask your AI assistant to search it</SectionHeading>
+          <div>
+            <p className="max-w-text">
+              Claude, ChatGPT and other assistants can connect to this directory and search it for
+              you: by legal matter, region, language or embassy list, with each firm&rsquo;s phone
+              number and the date its entry was checked. It is free and there is nothing to sign
+              up for.
+            </p>
+            <p className="mt-6">
+              <Link href="/agents" className="btn">
+                Try with AI
+              </Link>
+            </p>
+          </div>
+        </Container>
+      </div>
+
+      <div className="border-t border-rule">
         <Container className="py-14">
           <SectionHeading id="about">Who is behind this directory</SectionHeading>
           <div className="prose mt-4">

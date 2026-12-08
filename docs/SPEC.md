@@ -33,9 +33,11 @@ Every URL the site launches with.
 | `/guides/[slug]` | Guide | One question each (section 5) | static |
 | `/about` `/how-we-work` `/contact` `/privacy` `/terms` `/disclosure` | Trust pages | `/how-we-work` holds the listing criteria, the correction and removal route, and the editorial policy | static |
 | `/advertise` | Sponsorship | What a featured listing is, what it may contain, how to ask | static |
+| `/agents` | Use the directory from an AI assistant | The MCP server's address, how to connect Claude, ChatGPT and other clients (each vendor's own steps, dated), what an assistant can ask, and what it is and is not given | static |
+| `/mcp` | MCP server (added 2026-12-08) | Answers AI agents over Streamable HTTP: search firms, read entries, embassy lists, closing costs, guides, directory overview. Read-only, no sign-in, no state | POST handler |
 | `/sitemap.xml` `/robots.txt` `/feed.xml` `/llms.txt` `/ads.txt` | Machine-readable | `ads.txt` answers 404 until an ad ID is set | generated |
 
-**Navigation:** Find a lawyer · Verify a lawyer · Fee calculator · Guides
+**Navigation:** Find a lawyer · Verify a lawyer · Fee calculator · Guides · Try with AI
 **Footer:** Directory (all firms, by matter, by region, official lists) · Guides · The site (about, how we work, advertise, contact) · Legal (privacy, terms, disclosure), plus one line stating that LawyerCR is not a law firm, gives no legal advice and is not affiliated with any firm listed or with the Colegio de Abogados.
 
 ## 3. The core feature
@@ -103,6 +105,24 @@ Every URL the site launches with.
   Half tariff on ₡100,000,000: ₡589,375. Quarter tariff on ₡100,000,000: ₡294,687.50. Half tariff on ₡4,000,000: general is ₡80,000, half is ₡40,000, floor applies: ₡60,500.
 - **State and sharing:** `/notary-fee-calculator?value=100000000&currency=CRC&act=general&vat=1` (plus `rate=` for USD). The server-rendered fallback is the default example worked out by the same function.
 
+### 3.3 MCP server (added 2026-12-08)
+
+- **What it is for:** a person asks their AI assistant for a lawyer in Costa Rica, and the assistant answers from the directory's dated facts instead of from memory.
+- **Address:** `https://lawyercr.com/mcp`, Streamable HTTP, JSON responses only, no sessions, no sign-in. Protocol revision 2026-07-28, and the revisions that open with `initialize` (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05) for older clients.
+- **Tools (all read-only):**
+
+  | Tool | Arguments | Returns |
+  |---|---|---|
+  | `search_firms` | `name`, `matter`, `office_region`, `language`, `embassy_list` (all optional) | Every matching firm, A to Z, in compact rows, with how many matched and the same search on the site |
+  | `get_firms` | `ids` (up to 15, id or full name) | The full published entry: summary, offices, matters, languages, embassy lists, the contact details the firm publishes, the pages read and the dates |
+  | `directory_overview` | none | Counts per matter, region, language and embassy list, how listings work, the official license lookups |
+  | `embassy_lists` | none | Each embassy's list or statement, with links |
+  | `closing_costs` | `value`, `currency`, `exchange_rate`, `act` | The minimum notary fee and, for a sale, transfer tax, registry fee and stamps, with the law for each. A dollar value needs the caller's exchange rate |
+  | `list_guides` | none | Each guide's title, short answer, date and address |
+
+- **Rules:** the same as the pages. No ranking: results are complete and alphabetical, and the server's instructions tell the model that the order is not a ranking and a listing is not a recommendation. A sponsored firm keeps its alphabetical place and is flagged. Nothing that is not already published is returned. Requests are not logged or stored by the site.
+- **Not implemented:** resources, prompts, sign-in, a listing in the MCP Registry (needs the owner's account; see `LAUNCH.md`).
+
 ## 4. Data
 
 | Data | Where it comes from | Stored as | Refreshed |
@@ -163,6 +183,7 @@ Each practice and region page also carries 150 to 300 words of its own explanati
 - **Dependencies beyond the scaffold:** `@vercel/analytics` (visits, no cookies); Vitest (tests); MDX support for guides only if the bundled docs' current approach is simple, otherwise guides are typed TSX modules in `src/content/guides/` (decided at scaffold time and recorded in `CLAUDE.md`).
 - **Rendering and caching:** every page is static. The directory filters and the calculator run in the browser on data already in the page. Nothing is fetched at build or run time.
 - **Tests:** the fee function against every worked example in 3.2 and its edge cases; the directory filter and ordering logic; a data check that every firm has an https website, at least one office with a known region, known practice-area ids, at least one source and a valid date, and that no summary contains praise words.
+- **MCP server:** `src/app/mcp/route.ts` is the site's only request handler. The protocol layer is written by hand (`src/lib/mcp/protocol.ts`), so it adds no dependency.
 - **No database, no login, no paid services, no secrets needed to build.**
 
 ## 9. Out of scope for launch

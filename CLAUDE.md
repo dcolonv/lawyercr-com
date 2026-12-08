@@ -9,7 +9,7 @@ A directory of Costa Rican law firms for foreigners, a notary fee and closing co
 - **Nothing invented.** Every fact about a firm was read on the firm's own website. Every legal fact and amount comes from a statute, decree or official page, linked on the page that uses it. If it cannot be verified, leave it out.
 - **No praise, no ratings, no rankings.** A listing states facts. `src/lib/firms.test.ts` rejects advertising words in a summary.
 - **Entries are firms, not people.** A listing's `contact` block holds only what the firm's own site gives for reaching the office (contact page, header or footer): never a detail from a lawyer's profile page, a directory or an embassy list. WhatsApp only when the site links or labels the number as WhatsApp. If the site states a value two ways (a link that disagrees with its label), leave it out and say why in a comment.
-- **Paid placement is labeled.** A firm with a `sponsored` block is shown first with a "Sponsored" stamp and `rel="sponsored nofollow"`. Never sell leads, take a share of fees, or sell position without the label: the bar's ethics code and the fee decree forbid the first two.
+- **Paid placement is labeled.** A firm with a `sponsored` block is shown first on the website with a "Sponsored" stamp and `rel="sponsored nofollow"`. In the answers the MCP server gives to AI agents it keeps its alphabetical place and carries `sponsored: true`. Never sell leads, take a share of fees, or sell position without the label: the bar's ethics code and the fee decree forbid the first two.
 - **Not legal advice.** Guides and tools carry the `NotLegalAdvice` line and a date.
 
 ## Where things are
@@ -30,6 +30,9 @@ A directory of Costa Rican law firms for foreigners, a notary fee and closing co
 | Notary fee scale and calculation | `src/lib/notary-fee.ts` |
 | Transfer tax, registry fee and stamps | `src/lib/transfer-costs.ts` |
 | Directory filtering and ordering | `src/lib/directory.ts` |
+| MCP server for AI agents: endpoint / protocol / tools | `src/app/mcp/route.ts` / `src/lib/mcp/protocol.ts` / `src/lib/mcp/tools.ts` |
+| The server's address, each client's setup steps and the date they were read | `src/lib/mcp/connect.ts` |
+| What `/agents` says the tools do, and the questions it suggests | `src/lib/mcp/examples.ts` |
 | Affiliate links | `src/data/affiliates.ts`, rendered only by `src/components/AffiliateLink.tsx` |
 | Ad positions | `src/components/AdSlot.tsx` |
 | Page metadata helper (title, canonical, share image) | `src/lib/metadata.ts` |
@@ -53,6 +56,21 @@ To recheck a firm, reread its `sources`, fix what changed and update `lastVerifi
 2. Write `src/content/guides/<slug>.mdx`. Start with the answer. Link every legal fact to its source. No em dashes, no filler.
 3. Commercial links go through `<AffiliateLink id="...">`. List the ids in the guide's `affiliates` field: the template then prints the disclosure above the text, and `guides.test.ts` fails if the two disagree.
 4. `pnpm test && pnpm build`.
+
+## The MCP server (`/mcp`) and its page (`/agents`)
+
+AI agents query the directory at `https://lawyercr.com/mcp`. It is public, read-only, has no sign-in and keeps no state. `/agents` ("Try with AI" in the menu) tells a person how to connect and what to ask.
+
+- **Same rules as the pages.** A tool returns only fields that are already published, built field by field in `tools.ts` (never spread a `Firm` into an answer: `sponsored.since` and `paidThrough` must not leave). Results are every match, A to Z, with no limit and no score: a server that returned "the top five" would be ranking. Tool descriptions and the server's `instructions` tell the model the order is not a ranking and a listing is not a recommendation; `tools.test.ts` rejects praise words in them.
+- **The office filter means "has an office in".** A firm whose site gives no office address matches no region and says so in `office_note`.
+- **The fee tool calls the same functions as the calculator** and refuses a dollar value without an exchange rate from the caller.
+- **The listing rules are written twice:** on `/how-we-work` and in `directory_overview` in `tools.ts`. Change both.
+- **Protocol.** `protocol.ts` is written by hand with no SDK, so the server has no dependencies and no state. It answers two generations of MCP: revision 2026-07-28 (no `initialize`; the version, method and tool name travel in headers and in `_meta`) and the older revisions that open with `initialize`. When the specification publishes a new revision, read its changelog at modelcontextprotocol.io and add it; do not edit from memory. A GET answers 405 on purpose (no event stream).
+- **Nothing is logged.** The route does not write requests anywhere, and the privacy page says so. If logging, rate limiting by caller or analytics is ever added there, change `/privacy` and `/agents` in the same commit.
+- **Adding or changing a tool:** definition and handler in `tools.ts`, a line in `toolSummaries` in `examples.ts` (a test fails without it), tests in `tools.test.ts`. Refusals the model can fix come back as a result with `isError`, with the valid values in the text.
+- **Setup steps on `/agents` come from each vendor's own documentation** and carry the date in `CONNECT_CHECKED_ON`. To recheck: reread every `source` in `connect.ts`, change only what the page says, update the date. Never add a client or a menu name from memory.
+- **Text to copy** (the address, commands, config files) lives in `connect.ts`, is printed in a `.copy-block` with a `CopyButton`, and must stay plain ASCII: `connect.test.ts` fails on a curly quote or a long dash. The site still has no monospace face; `.copy-block` uses the display face with ligatures off.
+- **Testing it:** `pnpm test` covers tools and protocol. Against a running server: `npx @modelcontextprotocol/inspector --cli http://localhost:<port>/mcp --transport http --method tools/list` (add `--protocol-era legacy` or `modern` to force one generation).
 
 ## Adding a page
 
@@ -81,7 +99,7 @@ Add its folder under `src/app`, set its metadata with `pageMetadata()`, and add 
 
 ```bash
 pnpm dev            # development server (pick a free port: pnpm exec next dev --port 4321)
-pnpm test           # vitest: fee math, transfer costs, directory logic, firm data, route slugs
+pnpm test           # vitest: fee math, transfer costs, directory logic, firm data, route slugs, MCP tools and protocol
 pnpm lint
 pnpm typecheck
 pnpm build && pnpm start

@@ -91,6 +91,11 @@ export function isSponsored(firm: Firm): boolean {
   return firm.sponsored !== undefined;
 }
 
+/** Alphabetical by name ignoring case and accents, with no place for a sponsor. */
+export function sortByName(list: readonly Firm[]): Firm[] {
+  return [...list].sort((a, b) => collator.compare(a.name, b.name));
+}
+
 /** Sponsored firms first, then alphabetical by name ignoring case and accents. */
 export function sortFirms(list: readonly Firm[]): Firm[] {
   return [...list].sort((a, b) => {

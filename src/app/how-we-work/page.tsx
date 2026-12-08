@@ -108,6 +108,11 @@ export default function HowWeWorkPage() {
         same facts as everyone else&rsquo;s. There are no sponsored listings today unless you see
         that stamp.
       </p>
+      <p>
+        An AI assistant connected to the site gets every matching firm in alphabetical order. A
+        sponsor gets no better place there, only a mark that says it is one.{" "}
+        <Link href="/agents">How assistants use the directory</Link>.
+      </p>
 
       <h2>&ldquo;Also listed in&rdquo;</h2>
       <p>

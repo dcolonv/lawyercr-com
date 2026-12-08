@@ -4,6 +4,7 @@ import { officialListsCheckedOn } from "../data/official-lists";
 import { practiceAreaById, regionById } from "../data/taxonomy";
 import { firmRegions, listPages } from "./directory";
 import { latestDate } from "./format";
+import { CONNECT_CHECKED_ON, MCP_URL } from "./mcp/connect";
 import { NOTARY_TARIFF } from "./notary-fee";
 
 /**
@@ -38,7 +39,7 @@ export function sitePages(): SitePage[] {
     {
       path: "/lawyers",
       title: "Directory of law firms in Costa Rica",
-      summary: `${firms.length} law firms with offices in Costa Rica, searchable by name and filterable by legal matter, region and language. Each entry states only what the firm’s own website says, with the date it was read.`,
+      summary: `${firms.length} law firms and law offices in Costa Rica, searchable by name and filterable by legal matter, region and language. Each entry states only what the firm’s own website says, with the date it was read.`,
       lastModified: directoryDate,
       section: "tools",
     },
@@ -64,6 +65,13 @@ export function sitePages(): SitePage[] {
       summary:
         "Which embassies publish a list of local lawyers, where each list is, and what each embassy says about relying on it.",
       lastModified: officialListsCheckedOn,
+      section: "tools",
+    },
+    {
+      path: "/agents",
+      title: "Use LawyerCR from an AI agent (MCP server)",
+      summary: `How to connect Claude, ChatGPT or another AI assistant to the site’s MCP server at ${MCP_URL}, and what it can ask: firms by matter, region, language or embassy list, contact details, and closing costs. Free, read-only, no sign-in.`,
+      lastModified: CONNECT_CHECKED_ON,
       section: "tools",
     },
   ];

@@ -77,6 +77,12 @@ export default function TermsPage() {
         directory or the guides wholesale. Firm names and marks belong to their owners, and the
         laws we cite are public.
       </p>
+      <p>
+        AI assistants may search the directory through <Link href="/agents">the address we publish
+        for them</Link> and pass the answers on, with a link to {siteConfig.name} and the date each
+        entry was checked. The same limit applies: it is not for copying the directory wholesale.
+        The address is offered as it is, and we may limit or withdraw it.
+      </p>
 
       <h2>Changes</h2>
       <p>

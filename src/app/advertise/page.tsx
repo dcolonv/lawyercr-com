@@ -50,6 +50,11 @@ export default function AdvertisePage() {
           search engines require for paid links.
         </li>
         <li>It runs for a fixed period, for a flat fee agreed in advance.</li>
+        <li>
+          It applies to the pages of this website. In the answers the site gives to{" "}
+          <Link href="/agents">AI assistants</Link>, your firm keeps its alphabetical place and is
+          marked as a sponsor.
+        </li>
       </ul>
 
       <h2>What it is not</h2>
