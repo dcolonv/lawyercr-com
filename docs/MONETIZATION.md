@@ -17,7 +17,7 @@ Costa Rican lawyers may not obtain clients through third parties (bar ethics cod
 
 ## 1. Sponsored listings (the main stream)
 
-`/advertise` describes it: a firm's entry is shown first in the directory and in every practice-area and region page it matches, with a "Sponsored" stamp, for a fixed period at a flat fee. The entry shows the same facts as every other one. No price is printed on the page; set one when the site has traffic figures to show.
+`/advertise` describes it: a firm's entry is shown first in the directory and in every practice-area and region page it matches, with a "Sponsored" stamp, for a fixed period at a flat fee. It buys no better place in what AI agents get from the MCP server; `/advertise` says so. The entry shows the same facts as every other one. No price is printed on the page; set one when the site has traffic figures to show.
 
 To switch one on, add a `sponsored` block to the firm in `src/data/firms.ts`:
 
@@ -25,7 +25,7 @@ To switch one on, add a `sponsored` block to the firm in `src/data/firms.ts`:
 sponsored: { since: "2027-03-01", paidThrough: "2027-08-31" },
 ```
 
-What then happens by itself: the firm moves to the top of the lists it matches, the stamp appears, its website link gets `rel="sponsored nofollow"`, the directory's status line says that sponsored listings come first, and `/disclosure` changes from "Not active" to "Active". `paidThrough` is a note for you; nothing removes the listing on that date, so delete the block when the period ends.
+What then happens by itself: the firm moves to the top of the lists it matches on the website (in the answers the MCP server gives to AI agents it keeps its alphabetical place and is flagged `sponsored: true`), the stamp appears, its website link gets `rel="sponsored nofollow"`, the directory's status line says that sponsored listings come first, and `/disclosure` changes from "Not active" to "Active". `paidThrough` is a note for you; nothing removes the listing on that date, so delete the block when the period ends.
 
 Worth offering to: firms already listed whose practice pages get the most visits (see Vercel Analytics once there is traffic), and firms that advertise to foreigners elsewhere, such as in expat publications and relocation sites. Start with the practice areas this audience searches for most: real estate, immigration and company formation.
 

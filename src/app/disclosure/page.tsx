@@ -50,9 +50,11 @@ export default function DisclosurePage() {
       </h2>
       <p>
         A law firm that already meets <Link href="/how-we-work">the listing rule</Link> can pay a
-        flat fee to be shown first in the lists it matches. A sponsored entry carries a Sponsored
-        stamp, its link to the firm is marked as paid for search engines, and it holds the same
-        facts as every other entry: no extra praise, no rating.{" "}
+        flat fee to be shown first in the lists it matches on this website. A sponsored entry
+        carries a Sponsored stamp, its link to the firm is marked as paid for search engines, and
+        it holds the same facts as every other entry: no extra praise, no rating. In the answers
+        the site gives to <Link href="/agents">AI assistants</Link>, a sponsor keeps its
+        alphabetical place and is marked as one.{" "}
         {sponsoredCount > 0
           ? `${sponsoredCount} of ${firms.length} listings are sponsored today.`
           : "No listing is sponsored today."}{" "}

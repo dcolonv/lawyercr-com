@@ -171,7 +171,7 @@ Each practice and region page also carries 150 to 300 words of its own explanati
 
 ## 7. Monetization
 
-- **Sponsorship (main stream):** featured listings, described on `/advertise`. A featured firm appears first in the lists it matches with a "Sponsored" label, its website link carries `rel="sponsored nofollow"`, and it shows the same factual fields as everyone else. No praise, no ranking claims, flat fee, never a share of legal fees and never payment per client (bar ethics code arts. 29 and 30; fee decree art. 4). Placement is switched on per firm in `src/data/firms.ts`.
+- **Sponsorship (main stream):** featured listings, described on `/advertise`. A featured firm appears first in the lists it matches on the website with a "Sponsored" label (in MCP answers it keeps its alphabetical place and is flagged; see 3.3), its website link carries `rel="sponsored nofollow"`, and it shows the same factual fields as everyone else. No praise, no ranking claims, flat fee, never a share of legal fees and never payment per client (bar ethics code arts. 29 and 30; fee decree art. 4). Placement is switched on per firm in `src/data/firms.ts`.
 - **Affiliate programs:** Wise (international transfers; buying-property guide) and SafetyWing (insurance for a remote-worker application; residency guide). Links go through the registry and `AffiliateLink`; plain URLs until an ID is set.
 - **Ad slots:** `guide-mid` (after the first section of a guide), `guide-end`, `directory-end` (below the results), `calculator-end` (below the explanation, never between the inputs and the result). Nothing on `/verify-a-lawyer` above the steps.
 - **Newsletter:** not included at launch.
