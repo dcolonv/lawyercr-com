@@ -26,7 +26,7 @@ export type SitePage = {
 };
 
 /** The date the trust pages were last edited. Change it when you change them. */
-export const TRUST_PAGES_UPDATED = "2026-12-07";
+export const TRUST_PAGES_UPDATED = "2026-12-08";
 /** The date /verify-a-lawyer was last checked against the two lookups. */
 export const VERIFY_PAGE_UPDATED = "2026-12-07";
 

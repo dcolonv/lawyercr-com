@@ -1,14 +1,19 @@
 import { describe, expect, it } from "vitest";
 import type { Firm } from "../data/firm-types";
+import { firms } from "../data/firms";
 import {
+  MAX_NAME_QUERY,
   filterFromParams,
   findFirms,
   firmLanguages,
   languagesInUse,
   listPages,
   matchesFilter,
+  matchesName,
+  nameQuery,
   officeCities,
   paramsFromFilter,
+  searchWords,
   sortFirms,
   widerFilters,
 } from "./directory";
@@ -65,6 +70,61 @@ describe("matchesFilter", () => {
   });
 });
 
+describe("searching by name", () => {
+  const found = (typed: string) => findFirms(firms, { q: typed }).map((f) => f.name);
+
+  it("reads words without case, accents or punctuation", () => {
+    expect(searchWords("  Meléndez & Bonilla ")).toEqual(["melendez", "bonilla"]);
+    expect(searchWords("Kelso.Legal")).toEqual(["kelso", "legal"]);
+    expect(searchWords("& . -")).toEqual([]);
+  });
+  it("finds a name typed without its accents or in another case", () => {
+    expect(found("melendez")).toEqual(["Meléndez & Bonilla"]);
+    expect(found("CANAS")).toEqual(["Facio & Cañas"]);
+    expect(found("Cañas")).toEqual(["Facio & Cañas"]);
+  });
+  it("finds part of a word, and words in any order", () => {
+    expect(found("zurch")).toEqual(["Zurcher Odio & Raven"]);
+    expect(found("raven odio")).toEqual(["Zurcher Odio & Raven"]);
+    expect(found("tiffer")).toEqual(["Despacho Legal del Prof. Dr. Carlos Tiffer"]);
+  });
+  it("finds a name however its punctuation and spacing are typed", () => {
+    for (const typed of ["reb", "reb abogados", "re&b abog"]) expect(found(typed)).toEqual(["RE&B Abogados"]);
+    // Two very short words are each inside other names too ("Libre Verdad"); the firm is still found.
+    for (const typed of ["re&b", "RE & B"]) expect(found(typed)).toContain("RE&B Abogados");
+    for (const typed of ["kelso legal", "kelsolegal", "kelso.legal"]) expect(found(typed)).toEqual(["Kelso.Legal"]);
+    for (const typed of ["garcia bodan", "garciabodan"]) expect(found(typed)).toEqual(["GarciaBodan"]);
+    expect(found("aglegal")).toEqual(["AG Legal"]);
+  });
+  it("needs every typed word", () => {
+    expect(found("arias")).toEqual(["Arias"]);
+    expect(found("arias legal")).toEqual([]);
+    expect(found("no such firm")).toEqual([]);
+  });
+  it("keeps the list in order and combines with the other filters", () => {
+    const legal = found("legal");
+    expect(legal.length).toBeGreaterThan(3);
+    expect(legal).toEqual(sortFirms(firms).map((f) => f.name).filter((name) => legal.includes(name)));
+    expect(findFirms(sample, { q: "abogados", matter: "immigration" }).map((f) => f.id)).toEqual(["alfa"]);
+    expect(findFirms(sample, { q: "abogados", matter: "notary" })).toEqual([]);
+  });
+  it("matches everything when nothing searchable was typed", () => {
+    expect(matchesName("Arias", "")).toBe(true);
+    expect(matchesName("Arias", " & ")).toBe(true);
+    expect(nameQuery("  ")).toBeUndefined();
+    expect(nameQuery(" & ")).toBeUndefined();
+    expect(nameQuery(undefined)).toBeUndefined();
+  });
+  it("tidies what was typed and caps its length", () => {
+    expect(nameQuery("  Facio   &  Cañas ")).toBe("Facio & Cañas");
+    expect(nameQuery("x".repeat(200))).toHaveLength(MAX_NAME_QUERY);
+  });
+  it.each(firms.map((f) => [f.name]))("finds %s by its own name", (name) => {
+    expect(found(name)).toContain(name);
+    expect(found(name.toUpperCase())).toContain(name);
+  });
+});
+
 describe("sortFirms", () => {
   it("puts sponsored firms first, then orders by name ignoring case and accents", () => {
     expect(sortFirms(sample).map((f) => f.id)).toEqual(["paid", "alfa", "beta", "zeta"]);
@@ -104,6 +164,17 @@ describe("URL state", () => {
     expect(filterFromParams(new URLSearchParams(paramsFromFilter(filter)), sample)).toEqual(filter);
     expect(paramsFromFilter({})).toBe("");
   });
+  it("round-trips a typed name with its accents and punctuation", () => {
+    const filter = { q: "RE&B Cañas", matter: "real-estate" } as const;
+    expect(paramsFromFilter(filter)).toBe("q=RE%26B+Ca%C3%B1as&matter=real-estate");
+    expect(filterFromParams(new URLSearchParams(paramsFromFilter(filter)), sample)).toEqual(filter);
+  });
+  it("tidies a name read from the address and drops one with nothing to search for", () => {
+    expect(filterFromParams(new URLSearchParams("q=++arias++law+"), sample)).toEqual({ q: "arias law" });
+    expect(filterFromParams(new URLSearchParams("q=%26%26"), sample)).toEqual({});
+    expect(filterFromParams(new URLSearchParams(`q=${"x".repeat(500)}`), sample).q).toHaveLength(MAX_NAME_QUERY);
+    expect(paramsFromFilter({ q: " & " })).toBe("");
+  });
 });
 
 describe("listPages", () => {
@@ -131,6 +202,15 @@ describe("widerFilters", () => {
     expect(widerFilters({ matter: "tax" })).toEqual([]);
     expect(widerFilters({ lang: "de" })).toEqual([]);
     expect(widerFilters({ matter: "tax", lang: "de" })).toEqual([{ matter: "tax" }]);
+  });
+  it("offers the typed name alone first, and nothing wider for a name by itself", () => {
+    expect(widerFilters({ q: "arias", matter: "tax" })).toEqual([{ q: "arias" }]);
+    expect(widerFilters({ q: "arias", matter: "tax", region: "caribbean" })).toEqual([
+      { q: "arias" },
+      { matter: "tax" },
+      { region: "caribbean" },
+    ]);
+    expect(widerFilters({ q: "arias" })).toEqual([]);
   });
 });
 

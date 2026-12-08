@@ -24,7 +24,7 @@ Every URL the site launches with.
 | URL | Page | Purpose | Rendering |
 |---|---|---|---|
 | `/` | Home | Says what the site is in one line, lets the visitor pick a legal matter or region and go straight to matching firms, and points to the license check and the fee calculator | static |
-| `/lawyers` | Directory | All listed firms with filters for matter, region and language | static shell + client filters |
+| `/lawyers` | Directory | All listed firms with a search by firm name and filters for matter, region and language | static shell + client filters |
 | `/lawyers/[slug]` | Practice-area and region lists | One page per practice area and per region that has at least three listed firms (for example `/lawyers/real-estate`, `/lawyers/guanacaste`): what that kind of lawyer does for a foreigner, what to check, and the matching firms | static |
 | `/verify-a-lawyer` | License check guide | Step by step through the bar association and notary authority lookups, with the Spanish field labels translated | static |
 | `/notary-fee-calculator` | Calculator | Minimum notary fee for a transaction value under the fee decree, with the working shown | static shell + client tool |
@@ -47,7 +47,8 @@ Every URL the site launches with.
   - Matter: single choice from the practice areas below, default "Any matter"
   - Region: single choice from the regions below, default "Anywhere in Costa Rica"
   - Language: "Any", "English" (the firm's site is published in English or it states that it works in English), and every other language at least one listed firm states
-  - A "Clear filters" control when any filter is set. No free-text search at launch (the list is short enough to scan).
+  - Firm name: free text matched against firm names only, ignoring case, accents, punctuation and spacing ("melendez" finds Meléndez & Bonilla, "reb" finds RE&B Abogados). Every typed word has to be in the name. It combines with the three selects. Added 2026-12-08 at the owner's request; the launch spec had left search out because the list is short enough to scan.
+  - A "Clear filters" control when any filter or a name is set.
 - **Data model** (`src/data/firms.ts`, one typed object per firm):
   - `id`, `name`, `website`
   - `offices`: list of `{ city, region }`, Costa Rican offices only, as stated on the firm's site
@@ -65,8 +66,8 @@ Every URL the site launches with.
 - **Logic:** a firm matches when it lists the chosen matter, has an office in the chosen region, and satisfies the chosen language. Order is alphabetical by name, ignoring case and accents. A sponsored firm, when one exists, is shown first within the results it matches, labelled "Sponsored", and is otherwise identical. The page states the ordering rule.
 - **Outputs:** per firm: name, a note "Checked <date>" under it, a Contact button (a menu of Call, WhatsApp, Email, Contact page and Website, whichever the firm publishes), office cities, practice areas as plain labels, languages (worded as "Website in English and Spanish" or "States it works in German"), independent listings as links, the one-sentence summary, a "Visit website" link, and "Sources" (the pages the facts were read on). Above the list: the count of matching firms and the ordering rule. Below: how firms get listed, and the reminder to verify.
 - **Inclusion rule (shown on `/how-we-work`):** a firm is listed when it is a law firm or law office in Costa Rica with a working website that states where it is and what it does. Listing is free, is not a recommendation, and says nothing about quality. A firm is removed if its site disappears, on its own request, or if it turns out not to be a law practice.
-- **Edge cases:** no firm matches (say so, show the nearest wider result: the same matter in any region, with a one-tap way to switch); unknown filter value in the URL (ignored, treated as "any"); JavaScript disabled or a crawler (the full unfiltered list is in the HTML, and practice and region pages are plain static lists).
-- **State and sharing:** `/lawyers?matter=real-estate&region=guanacaste&lang=en`. Practice and region pages are the indexable versions of single filters; `/lawyers` with a query string is canonical to `/lawyers`.
+- **Edge cases:** no firm matches (say so, show the nearest wider result: the same matter in any region, with a one-tap way to switch); a typed name that no listed firm has (say that the directory lists N firms, not every firm in the country, and point to `/verify-a-lawyer`); a name plus a choice that match nothing (offer the name alone first); unknown filter value in the URL (ignored, treated as "any"); JavaScript disabled or a crawler (the full unfiltered list is in the HTML, and practice and region pages are plain static lists).
+- **State and sharing:** `/lawyers?q=arias&matter=real-estate&region=guanacaste&lang=en`. The list answers each keystroke from state held in the page; the address is a copy written when typing pauses. Practice and region pages are the indexable versions of single filters; `/lawyers` with a query string is canonical to `/lawyers`.
 - **Launch size of the dataset:** every firm that passes verification from the research set, expected 30 to 45. Fewer verified entries is acceptable; unverified entries are not.
 
 ### 3.2 Notary fee calculator

@@ -31,13 +31,16 @@ export default function PrivacyPage() {
       <ul>
         <li>There is nothing to sign up for, so we hold no names, passwords or profiles.</li>
         <li>
-          There are no forms. The directory filters and the fee calculator run in your browser, on
-          data already in the page. What you choose or type is not sent to us.
+          There are no forms to send. The directory’s name search and filters and the fee
+          calculator run in your browser, on data already in the page. What you choose or type is
+          not sent to us.
         </li>
         <li>
-          The filters and the calculator keep their state in the page address, so that you can
-          bookmark or share a result. That part of the address is removed before a visit is
-          counted (see below), so we do not see the property value you entered.
+          The search, the filters and the calculator keep their state in the page address, so
+          that you can bookmark or share a result. That part of the address is removed before a
+          visit is counted (see below), so we do not see the firm name you searched for or the
+          property value you entered. If you reload or share such an address, it reaches the host
+          as part of the page request, like any address (see Hosting).
         </li>
       </ul>
 

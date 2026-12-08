@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { Firm } from "@/data/firm-types";
 import { languageNames, practiceAreaById } from "@/data/taxonomy";
 import { isSponsored, officeCities } from "@/lib/directory";
@@ -26,9 +27,11 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 /**
  * One firm as a register entry: labelled facts, each read on the firm’s own
  * site. No "use client": rendered on the server for static lists and inside
- * the client-side filter alike.
+ * the client-side filter alike. Memoized: while a name is typed into the
+ * filter the list is redrawn on every key, and an entry that stays in it has
+ * nothing to redo.
  */
-export function FirmEntry({ firm }: { firm: Firm }) {
+export const FirmEntry = memo(function FirmEntry({ firm, scope }: { firm: Firm; scope: string }) {
   const sponsored = isSponsored(firm);
   return (
     <li id={firm.id} className="border-t border-rule py-7 first:border-t-0 first:pt-2">
@@ -41,7 +44,7 @@ export function FirmEntry({ firm }: { firm: Firm }) {
         </div>
         <div className="flex flex-wrap items-center gap-4">
           {sponsored ? <SponsoredStamp /> : null}
-          <ContactMenu firm={firm} />
+          <ContactMenu firm={firm} scope={scope} />
         </div>
       </div>
       <p className="mt-3 max-w-text">{firm.summary}</p>
@@ -97,13 +100,14 @@ export function FirmEntry({ firm }: { firm: Firm }) {
       </dl>
     </li>
   );
-}
+});
 
-export function FirmList({ firms }: { firms: readonly Firm[] }) {
+/** `scope` is a short name for the list, unique among the site's lists (see `ContactMenu`). */
+export function FirmList({ firms, scope }: { firms: readonly Firm[]; scope: string }) {
   return (
     <ul>
       {firms.map((firm) => (
-        <FirmEntry key={firm.id} firm={firm} />
+        <FirmEntry key={firm.id} firm={firm} scope={scope} />
       ))}
     </ul>
   );

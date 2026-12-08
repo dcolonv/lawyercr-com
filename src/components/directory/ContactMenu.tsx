@@ -56,7 +56,7 @@ function Breakable({ text }: { text: string }) {
  *
  * A firm with no recorded contact gets a plain link to its website instead.
  */
-export function ContactMenu({ firm }: { firm: Firm }) {
+export function ContactMenu({ firm, scope }: { firm: Firm; scope: string }) {
   const list = channels(firm);
   if (!firm.contact) {
     const website = list[list.length - 1];
@@ -67,7 +67,10 @@ export function ContactMenu({ firm }: { firm: Firm }) {
     );
   }
 
-  const id = `contact-${firm.id}`;
+  // `scope` names the list this entry is in. Pages the visitor has left stay
+  // in the document, hidden, so the same firm can be there more than once and
+  // each copy's button has to find its own menu.
+  const id = `contact-${scope}-${firm.id}`;
   const anchor = `--${id}`;
   // The menu is in the page once per firm, so its markup is kept bare: the
   // elements below are styled from `.contact-menu` in globals.css, not with classes.

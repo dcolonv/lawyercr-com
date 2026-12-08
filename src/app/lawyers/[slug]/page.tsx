@@ -78,12 +78,13 @@ export default async function ListPage({ params }: PageProps<"/lawyers/[slug]">)
           .
         </p>
         <div className="mt-2">
-          <FirmList firms={list} />
+          <FirmList firms={list} scope={slug} />
         </div>
       </Container>
       <Container className="pt-12">
-        <section aria-labelledby="before-you-hire">
-          <h2 id="before-you-hire" className="max-w-[24ch]">
+        {/* The id carries the slug: a list page the visitor has left stays in the document, hidden. */}
+        <section aria-labelledby={`before-you-hire-${slug}`}>
+          <h2 id={`before-you-hire-${slug}`} className="max-w-[24ch]">
             Before you hire a lawyer{" "}
             {"need" in taxon ? `for ${taxon.need}` : taxon.listTitle.replace(/^Lawyers /, "")}
           </h2>

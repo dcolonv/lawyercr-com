@@ -496,6 +496,12 @@
     padding: 0.4rem 0.7rem;
   }
 
+  /* A hint, not a value: lighter than what is typed, still readable on the sheet. */
+  .field::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
   select.field {
     appearance: none;
     padding-right: 2.2rem;
