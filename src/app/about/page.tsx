@@ -28,9 +28,9 @@ export default function AboutPage() {
       <h2>What you can do here</h2>
       <ul>
         <li>
-          <Link href="/lawyers">Search {firms.length} law firms</Link> by legal matter, region and
-          language. Each entry states only what the firm says on its own website, and the date we
-          read it.
+          <Link href="/lawyers">Search {firms.length} law firms</Link> by name, legal matter,
+          region and language. Each entry states only what the firm says on its own website, and
+          the date we read it.
         </li>
         <li>
           <Link href="/verify-a-lawyer">Check a lawyer&rsquo;s or notary&rsquo;s license</Link>{" "}

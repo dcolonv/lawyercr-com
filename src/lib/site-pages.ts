@@ -38,7 +38,7 @@ export function sitePages(): SitePage[] {
     {
       path: "/lawyers",
       title: "Directory of law firms in Costa Rica",
-      summary: `${firms.length} law firms with offices in Costa Rica, filterable by legal matter, region and language. Each entry states only what the firm’s own website says, with the date it was read.`,
+      summary: `${firms.length} law firms with offices in Costa Rica, searchable by name and filterable by legal matter, region and language. Each entry states only what the firm’s own website says, with the date it was read.`,
       lastModified: directoryDate,
       section: "tools",
     },

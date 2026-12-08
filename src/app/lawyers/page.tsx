@@ -22,7 +22,7 @@ const trail = [
 
 export const metadata = pageMetadata({
   title: "Law firms in Costa Rica: a checked directory",
-  description: `A directory of ${firms.length} law firms in Costa Rica you can filter by legal matter, region and language. Each listing is read on the firm’s own site and dated.`,
+  description: `${firms.length} law firms in Costa Rica to search by name or filter by legal matter, region and language. Each listing is read on the firm’s own site and dated.`,
   path,
 });
 

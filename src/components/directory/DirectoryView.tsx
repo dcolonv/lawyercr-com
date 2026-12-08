@@ -108,7 +108,7 @@ export function DirectoryView({
       : { defaultValue: filter[key] ?? "" };
 
   return (
-    <div>
+    <div data-directory="">
       <div
         role="search"
         aria-label="Listed firms"
@@ -139,8 +139,16 @@ export function DirectoryView({
                     value: name,
                     onChange: (event: React.ChangeEvent<HTMLInputElement>) => onName(event.target.value),
                     onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => {
-                      // The list is already filtered. On a phone, Search or Enter puts the keyboard away so it can be read.
-                      if (event.key === "Enter") event.currentTarget.blur();
+                      // The list is already filtered, so Enter or a phone's Search key goes to it:
+                      // focus moves to the list's heading, which puts the phone keyboard away and
+                      // leaves the next Tab on the first result.
+                      if (event.key === "Enter") {
+                        const list = event.currentTarget
+                          .closest("[data-directory]")
+                          ?.querySelector<HTMLElement>("[data-results]");
+                        if (list) list.focus({ preventScroll: true });
+                        else event.currentTarget.blur();
+                      }
                       if (event.key === "Escape" && name) onName("");
                     },
                   }
@@ -267,7 +275,10 @@ export function DirectoryView({
       </p>
 
       <div className="mt-4 [--stamp-gap:var(--color-paper)]">
-        <h2 className="sr-only">Listed firms</h2>
+        {/* Takes focus when Enter is pressed in the name field. */}
+        <h2 className="sr-only" tabIndex={-1} data-results="">
+          Listed firms
+        </h2>
         {results.length > 0 ? <FirmList firms={results} scope="all" /> : empty}
       </div>
     </div>

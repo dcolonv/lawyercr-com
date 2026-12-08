@@ -4,7 +4,7 @@ The source of [lawyercr.com](https://lawyercr.com): a directory of law firms in 
 
 ## What is on the site
 
-- **A directory of 48 law firms.** Each entry records only what the firm says on its own website (name, offices, the work it lists, its languages), links the pages that were read and shows the date they were read. It can be filtered by legal matter, region and language. There are no ratings and no rankings.
+- **A directory of 48 law firms.** Each entry records only what the firm says on its own website (name, offices, the work it lists, its languages), links the pages that were read and shows the date they were read. It can be searched by firm name and filtered by legal matter, region and language. There are no ratings and no rankings.
 - **A notary fee and closing cost calculator.** It works out the legal minimum notary fee from the fee schedule in force (Decreto Ejecutivo 41457-JP, articles 74 to 76) and the taxes, registry fee and stamps on a property transfer. Every rate links to the law it comes from.
 - **How to check a lawyer's license.** The two official registers, with the Spanish screens explained.
 - **Embassy lists of lawyers.** Which embassies publish one and where.
